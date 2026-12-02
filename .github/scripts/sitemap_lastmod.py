@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SITEMAP = ROOT / "sitemap.xml"
 HOME = "https://connabyss.github.io/"
-LOCAL = {HOME: "index.html"}  # URLs served from this repo -> their file
+LOCAL = {HOME: "index.html", HOME + "repairs/": "repairs/index.html"}  # URLs served from this repo -> their file
 
 
 def local_date(path):

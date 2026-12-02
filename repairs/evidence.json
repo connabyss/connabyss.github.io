@@ -1,0 +1,17 @@
+[
+  {
+    "project": "RetroArch",
+    "repo": "libretro/RetroArch",
+    "pr": 20220,
+    "what": "RetroArch read 16-bit TGA pixels as grey plus see-through, so color art came out as a ghost.",
+    "before": "img/retroarch-tga-before.webp",
+    "after": "img/retroarch-tga-after.webp",
+    "before_note": "RetroArch's TGA reader, 16-bit color. 1,065,065 of 1,123,200 pixels wrong (checked against Pillow).",
+    "after_note": "Same file, patched reader. 0 pixels wrong.",
+    "how": "Test image: my own banner, saved as a 16-bit TGA and run through RetroArch's real decoder from its main branch, before and after the patch.",
+    "alt_before": "The Past Forever machine photo decoded wrong: grey, washed out, with blotchy see-through patches.",
+    "alt_after": "The same photo decoded right: a cream machine with orange lamps and digit wheels on a dark wood desk.",
+    "title": "rtga: decode 15/16-bit colour as A1R5G5B5",
+    "date": "2026-12-02"
+  }
+]
