@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Shop: the machines that run my GitHub</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ink:#1b1712; --ink2:#4a4237; --ink3:#6b6152; --paper:#f4e8cd; --red:#a82c1a; --rule:rgba(27,23,18,.28); --shade:none;
+  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+  --serif:Newsreader,Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#efe3c8; --ink2:#cbbd9f; --ink3:#a89c84; --paper:#1d1912; --red:#ec7a5c;
+    --rule:rgba(239,227,200,.25); --shade:linear-gradient(rgba(24,20,14,.9),rgba(24,20,14,.9))}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:19px/1.5 var(--serif);background:var(--paper);background-image:var(--shade),url(../img/paper.webp);background-size:640px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:30px 32px 64px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.top h1{font:900 clamp(40px,5.2vw,64px)/.9 var(--display);margin:0}
+.top a{font:500 16px var(--display);letter-spacing:.06em;color:var(--ink3);text-decoration:none}
+.top a:hover{color:var(--ink)}
+.intro{max-width:46em;margin:16px 0 30px;font-size:20px;color:var(--ink2)}
+h2{font:900 34px/1 var(--display);margin:44px 0 0;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.count{font:14px var(--mono);color:var(--ink3);margin:8px 0 0}
+/* the judge: the program and what it printed, side by side like the repair log's before and after */
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);margin:0}
+.judge pre{margin:0;padding:18px 20px;font:15px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.judge .src{border-right:2px solid var(--ink)}
+.judge .src i{font-style:normal;color:var(--ink3)}
+.judge .out b{font-weight:500;color:var(--red)}
+.judge .lab{display:block;font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.cap{font-style:italic;color:var(--ink2);margin:12px 0 0;max-width:62em}
+.cap a{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font:15px/1.45 var(--mono)}
+th{font:700 14px var(--display);letter-spacing:.12em;text-transform:uppercase;text-align:left;border-bottom:2px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:11px 8px;vertical-align:top}
+td.n{color:var(--ink3);white-space:nowrap}
+td.m{font:700 22px/1.1 var(--display)}
+td.m small{display:block;font:13px/1.4 var(--mono);color:var(--ink3);margin-top:4px;font-weight:400}
+td.w b{font:500 26px/1 var(--mono);display:block}
+td.w span{color:var(--ink3);font-size:13px}
+td.v{max-width:22em}
+td.v .keep{font-weight:500;white-space:nowrap}
+td.v .why{color:var(--ink3);font-size:13px;display:block}
+td.r a{color:var(--ink3);text-decoration:none;border-bottom:1px solid var(--rule);white-space:nowrap}
+tr.wait td.w b{color:var(--ink3)}
+.plot{border:2px dashed var(--rule);padding:22px 24px;margin-top:14px;font-style:italic;color:var(--ink2);max-width:46em}
+.plot b{font:700 16px var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:6px}
+.foot{margin-top:40px;font:14px/1.6 var(--mono);color:var(--ink3);border-top:1px solid var(--rule);padding-top:14px}
+@media (max-width:760px){
+  .wrap{padding:22px 16px 48px}
+  .top{flex-direction:column;gap:6px}
+  .judge{grid-template-columns:1fr}.judge .src{border-right:0;border-bottom:2px solid var(--ink)}
+  table,tbody,tr,td{display:block}thead{display:none}
+  tr{border-bottom:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px}
+  td{border:0;padding:0}
+  td.n{grid-area:1/1}td.m{grid-area:1/2;white-space:normal}td.w{grid-area:1/3;text-align:right}
+  td.v{grid-area:2/1/3/4;max-width:none}td.w span{display:block;max-width:9em;font-size:12px;line-height:1.35}.judge pre{font-size:13px;padding:14px}td.r{grid-area:3/1/4/4;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>Machine Shop</h1><a href="../">CH · the machines that run my GitHub</a></header>
+<p class="intro">Each machine here does one chore by itself, on a clock. Every Monday a ten-line program in
+<a href="https://github.com/connabyss/past-forever">Past Forever</a>, my own language, reads its week and decides
+whether it keeps its job. The program and its reasons are printed below. Run it yourself and you get the same answer.</p>
+
+<figure class="judge" style="margin:0">
+<pre class="src"><span class="lab">The judge · examples/machine_judge.txt</span>input runs = 12    <i># times it ran this week</i>
+input moved = 0    <i># the one number it exists to move</i>
+input idle = 3     <i># weeks in a row it moved nothing</i>
+
+retire = runs > 0 and moved = 0 and idle > 2
+show retire
+why retire</pre>
+<pre class="out"><span class="lab">This Monday, fan radar · --set runs=6 moved=4 idle=0</span><b>no</b>
+retire: moved (4) is not 0
+
+<span class="lab">A machine nobody needs · the numbers above</span><b>yes</b>
+retire: runs (12) > 0, and moved (0) = 0, and idle (3) > 2</pre>
+</figure>
+<p class="cap">A script reads GitHub and turns the week into numbers. The judge decides. The Action does what it said.
+Nothing here merges itself: a new machine, or a firing, waits for my yes. <a href="#">Rerun this decision in the playground</a>.</p>
+
+<h2>The register</h2>
+<p class="count">6 machines working. Week ending 12-02, their first. Newest numbers on top each Monday.</p>
+<table>
+<thead><tr><th>No.</th><th>Machine</th><th>This week</th><th>The judge said</th><th>Receipts</th></tr></thead>
+<tbody>
+<tr><td class="n">001</td><td class="m">Fan radar<small>new followers and stars · Mondays 4:23 PM ET</small></td><td class="w"><b>4</b><span>first count: 4 followers, 3 stars</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">moved (4) is not 0</span></td><td class="r"><a href="https://github.com/connabyss/connabyss/actions/runs/46818637055">run</a> <a href="https://github.com/connabyss/connabyss/blob/main/fans/WEEK.md">file</a></td></tr>
+<tr class=wait><td class="n">002</td><td class="m">Bug radar<small>provable bugs queued for a fix · Sundays 10:37 PM ET</small></td><td class="w"><b>—</b><span>first run Sunday 12-06</span></td><td class="v"><span class="keep">not started yet</span></td><td class="r"><span style="color:var(--ink3)">after its first run</span></td></tr>
+<tr><td class="n">003</td><td class="m">PR babysitter<small>open outside PRs watched to merge · 3 times a day</small></td><td class="w"><b>30</b><span>30 open PRs on other people&#x27;s repos under watch</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">moved (30) is not 0</span></td><td class="r"><span style="color:var(--ink3)">private list</span></td></tr>
+<tr><td class="n">004</td><td class="m">Repair log<small>merged fixes on the public ledger · daily 5:41 AM ET</small></td><td class="w"><b>47</b><span>47 rows on the ledger</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">moved (47) is not 0</span></td><td class="r"><a href="https://github.com/connabyss/connabyss.github.io/actions/runs/46820331923">run</a> <a href="https://connabyss.github.io/repairs/">page</a></td></tr>
+<tr class=wait><td class="n">005</td><td class="m">Monday digest<small>one weekly digest with DEV drafts and the shop&#x27;s pitch · Mondays 7:47 PM ET</small></td><td class="w"><b>—</b><span>first run Monday 12-07</span></td><td class="v"><span class="keep">not started yet</span></td><td class="r"><span style="color:var(--ink3)">after its first run</span></td></tr>
+<tr><td class="n">006</td><td class="m">Demo recorder<small>fresh playground GIF PRs · on each release</small></td><td class="w"><b>1</b><span>PR #75 merged (the recorder itself)</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">moved (1) is not 0</span></td><td class="r"><a href="https://github.com/connabyss/past-forever/actions/runs/46823635814">run</a> <a href="https://github.com/connabyss/past-forever/pull/75">PR</a></td></tr>
+</tbody>
+</table>
+
+<h2>On the drawing board</h2>
+<p class="count">The first blueprint lands Monday 12-07: the chore that came up most this week, drawn up as a machine with a ready pull request. I say yes or no.</p>
+
+<h2>Retired</h2>
+<div class="plot"><b>Plot 1 · empty</b>A machine is let go after three weeks in a row of moving nothing, so the earliest
+obituary is Monday 12-21. It will say what the machine did, what it never did, and what it cost.</div>
+
+<p class="foot">Eyes: a script that reads GitHub. Brain: the Past Forever program above. Hands: a GitHub Action.<br>
+Machines run on github.com/connabyss and in scheduled tasks. Every number with a public run links to it.</p>
+</div>
+</body>
+</html>
