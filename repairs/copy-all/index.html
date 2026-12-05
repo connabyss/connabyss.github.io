@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair Log No. 2</title>
+<meta name="description" content="IfcGraphViewer's Copy All button rewrote every line of the building file. The fix, with real before and after numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f1e9d8; --paper2:#e8dcc3; --ink:#221d17; --muted:#6b5f4e; --rule:#b9a888;
+  --red:#a8321f; --green:#2f6b3a; --term:#1d1b17; --termtext:#e9e1cc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper2);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.55}
+.sheet{max-width:880px;margin:32px auto;background:var(--paper);padding:56px 64px 48px;
+  box-shadow:0 1px 0 #cdbfa3,0 12px 40px rgba(60,40,10,.18);position:relative}
+.sheet:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px)}
+.mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double var(--ink);padding-bottom:10px;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.stamp{color:var(--red);border:2px solid var(--red);padding:2px 8px;transform:rotate(-2deg);display:inline-block}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:54px;line-height:1.02;margin:26px 0 8px;letter-spacing:-.01em}
+.dek{font-size:21px;color:var(--muted);margin:0 0 22px;max-width:40em}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;margin:0 0 28px}
+.facts div{padding:10px 12px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:25px;margin:30px 0 8px}
+h2 span{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--red);letter-spacing:.1em;margin-right:10px;vertical-align:3px}
+p{margin:0 0 14px}
+.cols{columns:2;column-gap:36px}
+.cols p{break-inside:avoid}
+.term{background:var(--term);color:var(--termtext);font-family:"IBM Plex Mono",monospace;font-size:13.5px;
+  padding:18px 20px;border-radius:3px;line-height:1.7;margin:12px 0 6px;overflow-x:auto}
+.term .k{color:#9c917c}
+.bad{color:#ff8a70}.good{color:#9fd99a}
+.caption{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);margin-bottom:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair .label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.pair .label.b{color:var(--red)} .pair .label.a{color:var(--green)}
+pre.diff{background:#fbf6ea;border:1px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:13px;padding:14px 16px;margin:10px 0 6px;overflow-x:auto;line-height:1.6}
+.add{color:var(--green)}
+.tbl{white-space:pre;line-height:1.55}
+@media (max-width:700px){.tbl{font-size:11.5px;padding:14px 12px}}
+.note{border-left:3px solid var(--red);padding:4px 0 4px 16px;color:var(--muted);font-style:italic}
+footer{margin-top:34px;border-top:1px solid var(--rule);padding-top:12px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:700px){
+  .sheet{margin:0;padding:28px 16px}
+  .mast{flex-wrap:wrap;gap:8px}
+  .mast .stamp{order:3;flex-basis:auto}
+  h1{font-size:36px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(2){border-right:0}
+  .cols{columns:1}
+  .pair{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<article class="sheet">
+  <div class="mast"><span>Repair Log &middot; No. 2</span><span class="stamp">Fixed &amp; proven</span><a href="../" style="color:inherit">Repair log</a></div>
+
+  <h1>The Copy button that rewrote the whole building</h1>
+  <p class="dek">A building-file viewer built with Lovable had a "Copy All" button. It handed back a file with every line changed and a header that read [object Object]. The fix reuses what the app already had.</p>
+
+  <div class="facts">
+    <div><b>App</b>IfcGraphViewer</div>
+    <div><b>Built with</b>Lovable, React, web-ifc</div>
+    <div><b>Used for</b>Teaching openBIM</div>
+    <div><b>Change</b>3 files, 4 new tests</div>
+  </div>
+
+  <h2><span>01</span>What was wrong</h2>
+  <div class="cols">
+    <p>IfcGraphViewer opens IFC files, the open format architects and engineers use to swap building models. Its IFC Browser lists every line of the file, and a "Copy All" button copies the lot.</p>
+    <p>The browser showed the real lines, but the button didn't copy them. It rebuilt each line from what the parser had pulled out, and that dropped links between parts (#2 became $), lost names, and slipped in internal type codes like 1207048766.</p>
+    <p>The header was worse. The code expected plain text but got an object, so the copy began with FILE_SCHEMA(('[object Object]')). No IFC tool can tell which schema that file uses.</p>
+    <p class="note">Classic AI-built gap: the screen looks right, the export path never got checked against the file it came from.</p>
+  </div>
+
+  <h2><span>02</span>The proof, before and after</h2>
+  <p>I loaded the five sample buildings that ship with the app, clicked Copy All in a real browser, and compared the clipboard with the original file, line by line.</p>
+  <div class="term tbl"><span class="k">building           lines before    after</span>
+wall + window        127 <span class="bad">     0</span> <span class="good">     127</span>
+Infra bridge         883 <span class="bad">     0</span> <span class="good">     808</span>
+Solibri struct.    2,474 <span class="bad">     0</span> <span class="good">   2,385</span>
+FZK Haus          44,249 <span class="bad">     0</span> <span class="good">  43,751</span>
+Solibri bldg.    237,927 <span class="bad">     0</span> <span class="good"> 236,749</span>
+<span class="k">[object Object] in header</span><span class="bad">    3x</span> <span class="good">   never</span></div>
+  <div class="caption">Real output of the round-trip script. Every line it copies now matches the file exactly.</div>
+  <div class="pair">
+    <div>
+      <div class="label b">Before: the first lines it copied</div>
+<pre class="diff">FILE_SCHEMA(('[object Object]'));
+#2= IfcOwnerHistory(1207048766,2);
+#4= IfcPerson(2077209135,4);</pre>
+    </div>
+    <div>
+      <div class="label a">After: the file's own lines</div>
+<pre class="diff">FILE_SCHEMA (('IFC4'));
+#2= IFCOWNERHISTORY(#3, #6, $, ...);
+#4= IFCPERSON($, 'Bonsma', 'Peter', ...);</pre>
+    </div>
+  </div>
+
+  <h2><span>03</span>The fix</h2>
+  <p>Each entry in the browser already kept its original line, and the parser kept the original header. The button now copies those, and only rebuilds a line when there is no original to copy.</p>
+<pre class="diff"><span class="add">+ copyToClipboard(buildIfcExport(metadata?.ifcHeader, sortedNodes, buildPlainIFCLine));</span>
+
+  lines.push(typeof raw === 'string' &amp;&amp; raw ? raw : rebuildLine(node));</pre>
+  <div class="caption">40 lines of hand-built export replaced by one small shared helper. The header view stopped printing HEADER; twice, too.</div>
+
+  <h2><span>04</span>What's left, honestly</h2>
+  <div class="cols">
+    <p>The 0.6% of lines still missing are color and style records, such as IFCSTYLEDITEM. The browser never lists them in the first place, because it only follows links outward from the building parts and nothing links to a style.</p>
+    <p>That's a separate fix in how the list is built, and I'll flag it for the owner. Everything the browser shows, it now copies exactly, and four new tests keep it that way.</p>
+  </div>
+
+  <p class="what" id="status">The fix went to the app's owner as <!-- pr -->.</p>
+
+  <footer><span>Need this for your Lovable, Bolt or Replit app? <a href="https://www.fiverr.com/s/L3vKXm0" style="color:inherit">Hire me on Fiverr</a></span><span>Repair Log No. 2 &middot; December 2026</span></footer>
+</article>
+</body>
+</html>
