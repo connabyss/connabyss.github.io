@@ -78,3 +78,11 @@ def test_build_says_merged_once_the_evidence_pr_merges():
 def test_evidence_images_exist():
     for ev in json.loads((ROOT / "repairs" / "evidence.json").read_text(encoding="utf-8")):
         assert (ROOT / "repairs" / ev["before"]).exists() and (ROOT / "repairs" / ev["after"]).exists()
+
+
+def test_case_study_page_is_linked_and_has_its_pr_filled_in():
+    page = (ROOT / "repairs" / "copy-all" / "index.html").read_text(encoding="utf-8")
+    assert "<!-- pr -->" not in page, "fill in the pull request link"
+    assert "github.com/CarefreeAnil/IfcGraphViewer/pull/" in page
+    for name in ("template.html", "index.html"):
+        assert 'href="copy-all/"' in (ROOT / "repairs" / name).read_text(encoding="utf-8")
