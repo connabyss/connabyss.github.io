@@ -3,6 +3,8 @@
 Two inputs:
 - every pull request of CH's merged into someone else's repo (GitHub search),
   minus list entries like awesome-* repos, which aren't fixes
+- repairs/landed.json: fixes a maintainer landed as CH's own commits and then closed the PR (search can't
+  see those as merged), each with the commit link
 - repairs/evidence.json: hand-picked fixes with real before/after pictures. They
   show big at the top with a drag seam, and can be listed before they merge
   (marked "waiting on review").
@@ -98,7 +100,9 @@ def row(r, waiting=False):
             f'<td class="s"><a href="{html.escape(r["url"])}">{status} · #{r["pr"]}</a></td></tr>')
 
 
-def build(template, rows, evidence, today):
+def build(template, rows, evidence, today, landed=()):
+    rows = sorted(list(rows) + [x for x in landed if (x["repo"], x["pr"]) not in {(r["repo"], r["pr"]) for r in rows}],
+                  key=lambda r: (r["date"], r["pr"]), reverse=True)
     merged_ids = {(r["repo"], r["pr"]) for r in rows}
     for ev in evidence:
         ev["merged"] = (ev["repo"], ev["pr"]) in merged_ids
@@ -119,7 +123,8 @@ def main(argv):
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     rows = merged_prs()
     evidence = json.loads((ROOT / "evidence.json").read_text(encoding="utf-8"))
-    page = build((ROOT / "template.html").read_text(encoding="utf-8"), rows, evidence, today)
+    landed = json.loads((ROOT / "landed.json").read_text(encoding="utf-8"))
+    page = build((ROOT / "template.html").read_text(encoding="utf-8"), rows, evidence, today, landed)
     if "--dry-run" in argv:
         for r in rows:
             print(r["date"], r["repo"], r["pr"], kind(r["title"]), tidy_title(r["title"]))

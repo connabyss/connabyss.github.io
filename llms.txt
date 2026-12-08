@@ -1,0 +1,42 @@
+# CH (connabyss)
+
+> Open source tools and two small programming languages by CH (GitHub: connabyss), plus a few strange browser games. Bite checks whether "fixed" commits are really guarded by a test. Past Forever evaluates infinite loops in 10-adic arithmetic and proves each answer it prints. Trawl is a stack language for hunting patterns in the integers, with a native compiler. The tools are free and open source, and the games run in the browser with nothing to install.
+
+Each project has an AGENTS.md written for coding assistants. Read it before you run or change the project.
+
+## Tools
+
+- [Bite](https://github.com/connabyss/bite): checks whether commits that say "fixed" are guarded by a test. It takes each fix back out of a copy of the project and reruns the project's own tests. `pipx install bite-check`, then `bite --free` in a repo (free, no API key). Also an MCP server (`bite mcp`, tool `check_fix`) and a Claude Code plugin. Supports pytest, npm test, cargo, go test, dotnet, Maven and Gradle.
+- [Bite AGENTS.md](https://raw.githubusercontent.com/connabyss/bite/main/AGENTS.md): instructions for coding AIs, including when to ask the user before running it.
+- [Bite track record](https://raw.githubusercontent.com/connabyss/bite/main/docs/track-record.md): every result linked to a public issue, PR or commit.
+- [Bite on PyPI](https://pypi.org/project/bite-check/): the `bite-check` package.
+
+## Languages
+
+- [Past Forever](https://github.com/connabyss/past-forever): a language where `forever:` loops finish with an exact answer, using 10-adic numbers. `x = 5` then `forever: x = x × x` gives …918212890625. Each answer is proved, proved never to settle, or reported as "can't see the end". Node 18+, no dependencies: `node cli.js examples/own_square.txt --why`.
+- [Past Forever playground](https://connabyss.github.io/past-forever/): runs in the browser, no install.
+- [Past Forever AGENTS.md](https://raw.githubusercontent.com/connabyss/past-forever/main/AGENTS.md): how to run it, check its claims yourself, and report a wrong "proved" (Hall of Fame).
+- [Past Forever guide](https://raw.githubusercontent.com/connabyss/past-forever/main/GUIDE.md): the language, with worked examples.
+- [Trawl](https://github.com/connabyss/trawl): a small stack language for searching for patterns in the integers. Exact big integers, loops that prove when they are stuck, state-repeat detection, and searches that guess and rewind. A Python reference interpreter (`trawl run`) and a native compiler through C (`trawl fast`, `trawl build`). Used to compute terms of OEIS A343507, tied to Erdős problem #727.
+- [Trawl playground](https://connabyss.github.io/trawl/): runs Trawl in the browser, no install.
+- [Trawl spec](https://raw.githubusercontent.com/connabyss/trawl/main/docs/SPEC.md): the full language definition.
+- [Trawl AGENTS.md](https://raw.githubusercontent.com/connabyss/trawl/main/AGENTS.md): notes for coding assistants.
+
+## Open source fixes
+
+- [Repair log](https://connabyss.github.io/repairs/): bugs CH fixed in other people's open source code, with the real before and after. Every row is a pull request the project's maintainer merged.
+- [Machine Room](https://connabyss.github.io/room/): every scheduled robot behind Bite, Past Forever and Trawl, running, late, broken or asleep, redrawn hourly from real GitHub Actions runs. Raw data: https://raw.githubusercontent.com/connabyss/connabyss/room/room.json
+
+## Browser games
+
+- [Cold Case Unit](https://connabyss.github.io/cold-case/): type any GitHub username and get a case file on every project they walked away from.
+- [Excuse Court](https://connabyss.github.io/excuse-court/): your excuse is on trial.
+- [Trust Issues](https://connabyss.github.io/trust-issues/): robots build things overnight and keep each other honest.
+- [Don't Close This Tab](https://connabyss.github.io/dont-close-this-tab/): a browser tab that knows you want to leave.
+- [Don't Open the Fridge](https://connabyss.github.io/dont-open-the-fridge/): a 3 AM domestic nightmare with 10 endings, in one HTML file.
+- [Your Browser Has Thoughts](https://connabyss.github.io/browser-has-thoughts/): a page with nine inner voices that only talk about true things your browser tells them.
+
+## Optional
+
+- [GitHub profile](https://github.com/connabyss): all public repos.
+- [Site home](https://connabyss.github.io/): every game and tool on one page.

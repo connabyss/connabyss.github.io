@@ -78,3 +78,33 @@ def test_build_says_merged_once_the_evidence_pr_merges():
 def test_evidence_images_exist():
     for ev in json.loads((ROOT / "repairs" / "evidence.json").read_text(encoding="utf-8")):
         assert (ROOT / "repairs" / ev["before"]).exists() and (ROOT / "repairs" / ev["after"]).exists()
+
+
+def test_case_study_page_is_linked_and_has_its_pr_filled_in():
+    page = (ROOT / "repairs" / "copy-all" / "index.html").read_text(encoding="utf-8")
+    assert "<!-- pr -->" not in page, "fill in the pull request link"
+    assert "github.com/CarefreeAnil/IfcGraphViewer/pull/" in page
+    for name in ("template.html", "index.html"):
+        assert 'href="copy-all/"' in (ROOT / "repairs" / name).read_text(encoding="utf-8")
+
+
+def test_landed_fixes_count_as_merged_even_when_the_pr_was_closed():
+    # RetroArch's maintainer pushed CH's commits to master and closed the PRs, so search never sees them as merged.
+    template = (ROOT / "repairs" / "template.html").read_text(encoding="utf-8")
+    evidence = json.loads((ROOT / "repairs" / "evidence.json").read_text(encoding="utf-8"))
+    landed = [{"date": "2026-12-05", "repo": "libretro/RetroArch", "pr": 20220, "title": "rtga: decode 15/16-bit colour",
+               "url": "https://github.com/libretro/RetroArch/commit/22c363e73"},
+              {"date": "2026-12-05", "repo": "libretro/RetroArch", "pr": 20219, "title": "rbmp: start pixels at the offset",
+               "url": "https://github.com/libretro/RetroArch/commit/b79bcf4ff"}]
+    page = r.build(template, [], evidence, "2026-12-08", landed=landed)
+    body = page.split("<tbody>")[1]
+    assert "waiting" not in body and "waiting on review" not in page
+    assert "pull request #20220</a>, merged." in page
+    assert "merged · #20219" in body and "commit/b79bcf4ff" in body
+    assert "2 merged pull requests in 1 projects" in page
+
+
+def test_landed_json_is_valid():
+    rows = json.loads((ROOT / "repairs" / "landed.json").read_text(encoding="utf-8"))
+    for x in rows:
+        assert {"date", "repo", "pr", "title", "url"} <= set(x) and "/commit/" in x["url"]

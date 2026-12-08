@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Room: the machine behind Past Forever, Bite and Trawl, live</title>
+<meta name="description" content="Every GitHub Actions run of the last 24 hours behind Past Forever, Bite and Trawl, live: loops attacked, fixes put on trial, the hunt for a(13). Every mark links to the real run.">
+<link rel="canonical" href="https://connabyss.github.io/room/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://connabyss.github.io/room/">
+<meta property="og:title" content="Machine Room: the machine, live">
+<meta property="og:description" content="Every run of the last 24 hours behind Past Forever, Bite and Trawl. Every mark links to the real run.">
+<meta property="og:image" content="https://raw.githubusercontent.com/connabyss/connabyss/room/room-strip.png">
+<meta name="theme-color" content="#0c2c1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c2c1f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23040a08' stroke='%23c4eed6' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--base:#0c2c1f;--grid:#3e7c64;--mint:#c4eed6;--cya:#28d6e2;--mag:#de2878;--dim:#5f9c80;--soft:#a9d8bf;--wh:#e6fff1}
+*{box-sizing:border-box}
+html{background:#0c2c1f}
+body{margin:0;color:var(--mint);font:15px/1.5 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;min-height:100vh;
+ background:
+ radial-gradient(ellipse 70% 420px at 92% 430px,rgba(62,124,100,.32),transparent 70%),
+ linear-gradient(rgba(62,124,100,.16) 1px,transparent 1px) 0 0/40px 40px,
+ linear-gradient(90deg,rgba(62,124,100,.16) 1px,transparent 1px) 0 0/40px 40px,
+ linear-gradient(rgba(62,124,100,.34) 1px,transparent 1px) 0 0/200px 200px,
+ linear-gradient(90deg,rgba(62,124,100,.34) 1px,transparent 1px) 0 0/200px 200px,#0c2c1f}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 35%,transparent 55%,rgba(3,14,9,.7))}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-color:rgba(196,238,214,.5)}
+.wrap{max-width:1640px;margin:0 auto;padding:22px 20px 40px}
+.top{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;color:#7fb79c;font-size:14px}
+.top b{color:var(--mint);letter-spacing:.32em;font-size:16px}
+.dim{color:var(--dim)}.mag{color:var(--mag)}.cya{color:var(--cya)}.wh{color:var(--wh)}.soft{color:var(--soft)}
+#art{display:none;margin:14px -20px 0;line-height:0}#art.on{display:block}#art img{width:100%;height:auto;display:block}
+#hero{position:relative;margin:0 -20px 0;min-height:360px}
+#hero svg{display:block}
+#hero .tk{font:12px "JetBrains Mono",monospace;fill:#5f9c80;text-anchor:middle}
+#hero .ln{font:700 14px "JetBrains Mono",monospace;fill:var(--mint);letter-spacing:.14em}
+#hero .ls{font:11.5px "JetBrains Mono",monospace;fill:#5f9c80}
+#hero .co{font:12.5px "JetBrains Mono",monospace;fill:var(--mint)}
+#hero a:hover line.m{stroke-opacity:1!important;stroke-width:3}
+.legend{font-size:12px;color:var(--dim);margin:2px 0 18px}
+.panes{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:22px}
+.pane{background:rgba(5,22,14,.88);border:1px solid rgba(62,124,100,.55);border-radius:14px;padding:18px 20px 16px 24px;position:relative;min-height:400px;display:flex;flex-direction:column}
+.pane:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:2px;background:var(--bar)}
+.ph{font-size:13px;color:var(--dim);margin-bottom:4px}
+.pt{font-weight:700;font-size:22px;margin-bottom:12px;color:var(--mint)}
+.rows{font-size:13.2px;line-height:1.62;color:var(--soft);flex:1}
+.r{display:grid;gap:10px;white-space:nowrap}
+.siege .r{grid-template-columns:2.4em 1fr 11.5em 3.4em}
+.bite .r{grid-template-columns:7.5em auto 1fr}
+.r>*{overflow:hidden;text-overflow:ellipsis}
+.why{white-space:normal;color:var(--mag);padding-left:3.2em;margin-bottom:2px}
+.foot{border-top:1px solid rgba(62,124,100,.5);padding-top:10px;margin-top:12px;font-size:14px}
+.bot{display:flex;gap:10px 30px;flex-wrap:wrap;align-items:center;font-size:14px;color:#7fb79c;margin:22px 0 0}
+.cur{display:inline-block;width:9px;height:16px;background:var(--mint);vertical-align:-3px;animation:b 1.1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+#now{color:var(--cya)}
+h2{font-size:14px;letter-spacing:.14em;color:var(--dim);border-bottom:1px solid rgba(196,238,214,.18);padding-bottom:6px;margin:34px 0 8px}
+ul{list-style:none;padding:0;margin:0;columns:2 520px;column-gap:40px}
+li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;padding:7px 0;border-bottom:1px solid rgba(196,238,214,.07);font-size:13.5px}
+.lamp{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--cya);box-shadow:0 0 8px var(--cya)}
+.broken .lamp{background:var(--mag);box-shadow:0 0 8px var(--mag)}
+.late .lamp{background:none;border:2px solid var(--mint);box-shadow:none}
+.asleep .lamp{background:none;border:2px solid #5a8270;box-shadow:none}
+.name{font-weight:700;color:var(--wh)}.broken .name{color:#f078aa}
+.what{color:var(--dim)}.note{grid-column:2;color:var(--cya)}.broken .note{color:var(--mag)}.asleep .note{color:#5a8270}
+.end{color:#5a8270;margin-top:26px;font-size:13px}
+@media (max-width:1100px){.panes{grid-template-columns:1fr}.pane{min-height:0}}
+@media (max-width:760px){body{font-size:14px}.wrap{padding:16px 14px 30px}#hero{margin:6px -14px 0}#art{margin:10px -14px 0}.rows{font-size:12.4px}
+ .siege .r{grid-template-columns:2.2em 1fr 3.2em}.siege .r .said{display:none}.pt{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+ <span><b>MACHINE ROOM</b> &nbsp; <a class="dim" href="https://github.com/connabyss">connabyss</a><span class="dim">@room:~$</span> watch --last 24h</span>
+ <span><span class="cya">●</span> live · <a id="count" href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json" title="the raw data">… runs</a> in the last 24 h · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">every mark is one real run</a> · <span id="clock"></span></span>
+</div>
+<a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers that drew this picture: today's runs, failures and commits"><picture><source id="art-phone" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-phone.png"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-pulse.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/art.png" alt="Black Sun currents: today's runs and commits across Past Forever, Bite and Trawl, drawn as flowing light. Failures glow magenta." width="1680" height="760" onload="this.closest('a').classList.add('on')"></picture></a>
+<div id="hero" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl and the house. Each mark links to its run."></div>
+<div class="legend">tall = long run · <span class="soft">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span>)</span> · <span class="dim">▮ skipped / cancelled</span> · <span class="cya">▮ running now</span> · tap a mark for its run <span id="now"></span></div>
+
+<div class="panes">
+ <section class="pane siege" style="--bar:#de2878">
+  <div class="ph"><a href="https://github.com/connabyss/past-forever/tree/main/siege">past-forever · siege</a> · <span id="s-when">…</span></div>
+  <div class="pt" id="s-title"><a href="https://github.com/connabyss/past-forever/tree/main/siege">loops thrown at it</a></div>
+  <div class="rows" id="s-rows"></div>
+  <div class="foot" id="s-foot"></div>
+ </section>
+ <section class="pane bite" style="--bar:#28d6e2">
+  <div class="ph"><a href="https://github.com/connabyss/bite">bite</a> · fixes put on trial · newest pull requests</div>
+  <div class="pt"><a href="https://github.com/connabyss/bite#readme">does a test notice?</a></div>
+  <div class="rows" id="b-rows"></div>
+  <div class="foot" id="b-foot"></div>
+ </section>
+ <section class="pane trawl" style="--bar:#c4eed6">
+  <div class="ph"><a href="https://github.com/connabyss/trawl">trawl</a> · hunting a(13) of <a href="https://oeis.org/A343507">OEIS A343507</a></div>
+  <div class="pt"><a href="https://oeis.org/A343507">12 terms known. 13th: open.</a></div>
+  <div id="t-line"></div>
+  <div class="rows" id="t-rows"></div>
+  <div class="foot" id="t-foot"></div>
+ </section>
+</div>
+
+<div class="bot" id="bot"></div>
+
+<div id="list"><noscript><p>This page draws itself from <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json">live.json</a> and <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/room.json">room.json</a>, which needs JavaScript.</p></noscript></div>
+<p class="end">Built from real data, no AI: a GitHub Action reads every run every half hour (<a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">live.py</a>), and this page asks GitHub for runs that are going right now. A broken robot in Bite, Trawl or Past Forever files itself as a <b>good first issue</b>; fix it and it shows here with your name. Robots on CH's PC sleep when he does: grey, not red.</p>
+</div>
+<script>
+"use strict";
+const RAW = "https://raw.githubusercontent.com/connabyss/connabyss/room/";
+const GH = "https://github.com/";
+const PLAY = "https://connabyss.github.io/past-forever/#code=";
+const LANES = [["PAST FOREVER", "loops attacked, proved, checked", "connabyss/past-forever"],
+               ["BITE", "fix claims put on trial", "connabyss/bite"],
+               ["TRAWL", "terms hunted, engines compared", "connabyss/trawl"],
+               ["THE HOUSE", "profile, site, the room itself", "connabyss/connabyss"]];
+const TERMS = [5, 208, 3475, 8174, 252965, 3648835, 72286092, 159329607, 2935782889, 19295451536, 91328826321, 1490709825264];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+let live = null, room = null, extra = {};  // extra: runs going right now, by id, from GitHub's API
+
+function et(t, opt) { return t.toLocaleTimeString("en-US", Object.assign({timeZone: "America/New_York", hour: "numeric"}, opt || {})).toLowerCase().replace(" ", " "); }
+function ago(ms) { const m = Math.round(ms / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 2880 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; }
+function short(t) { t = String(t || ""); return t.length > 28 ? t.slice(0, 27).trimEnd() + "…" : t; }
+function dur(s) { return s < 90 ? s + " s" : s < 5400 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h"; }
+
+function allMarks(now) {
+  // [time ms, lane, seconds, code, repo, run id, name]
+  const out = [];
+  if (live) {
+    const from = Date.parse(live.from);
+    for (const m of live.runs) {
+      if (extra[m[5]]) continue;
+      out.push([from + m[1] * 1000, m[0], m[2], m[3], live.repos[m[4]], m[5], live.names[m[6]]]);
+    }
+  }
+  for (const id in extra) { const x = extra[id]; out.push([x.t, x.lane, Math.max(1, (now - x.t) / 1000 | 0), "r", x.repo, x.id, x.name]); }
+  return out.filter(m => m[0] >= now - 864e5 && m[0] <= now + 6e4);
+}
+
+function draw() {
+  const box = $("hero"), W = box.clientWidth, phone = W < 760, now = Date.now();
+  const H = phone ? 360 : 410, base = H - 12;
+  const X0 = phone ? 14 : 200, X1 = W - (phone ? 46 : 160);
+  const top = phone ? 92 : 122, gap = phone ? 66 : 62;
+  const X = t => X0 + (t - (now - 864e5)) / 864e5 * (X1 - X0);
+  const r = phone ? 150 : Math.min(250, W * .16), cx = X1 + (phone ? 40 : 12);
+  let s = `<svg xmlns="${NS}" width="${W}" height="${H + 22}" role="img"><defs><clipPath id="cl"><rect width="${W}" height="${base}"/></clipPath></defs>`;
+  s += `<g clip-path="url(#cl)"><circle cx="${cx - 4}" cy="${base}" r="${r}" fill="none" stroke="#de2878" stroke-width="2.5"/><circle cx="${cx + 4}" cy="${base}" r="${r}" fill="none" stroke="#28d6e2" stroke-width="2.5"/>` +
+       `<circle cx="${cx}" cy="${base}" r="${r}" fill="#020806"/><rect x="${cx - r - 14}" y="${base - r * .3}" width="46" height="3" fill="#de2878" opacity=".6"/>` +
+       `<rect x="${cx - r - 4}" y="${base - r * .14}" width="80" height="4" fill="#020806"/><rect x="${cx + r * .82}" y="${base - r * .42}" width="40" height="3" fill="#28d6e2"/></g>`;
+  s += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#3e7c64"/>`;
+  // hour ticks, CH's time (ET)
+  const step = (phone ? 6 : 3) * 36e5, first = Math.ceil((now - 864e5) / 36e5) * 36e5;
+  for (let t = first; t < now - 36e5; t += 36e5) {
+    const h = Number(et(new Date(t), {hour: "numeric", hour12: false}));
+    if (h % (step / 36e5)) continue;
+    const x = X(t);
+    s += `<line x1="${x}" x2="${x}" y1="${top - 40}" y2="${base - 22}" stroke="#3e7c64" stroke-opacity=".35" stroke-dasharray="2 4"/><text x="${x}" y="${base + 18}" class="tk">${esc(et(new Date(t)))}</text>`;
+  }
+  LANES.forEach((l, i) => {
+    const y = top + i * gap;
+    s += `<line x1="${X0}" x2="${X1 + 30}" y1="${y}" y2="${y}" stroke="#3e7c64" stroke-opacity=".5"/>`;
+    const href = GH + l[2] + "/actions";
+    s += phone ? `<a href="${href}"><text x="${X0}" y="${y - 22}" class="ln" style="font-size:12px">${l[0]}</text></a>`
+               : `<a href="${href}"><text x="40" y="${y - 2}" class="ln">${l[0]}</text><text x="40" y="${y + 15}" class="ls">${l[1]}</text></a>`;
+  });
+  const marks = allMarks(now);
+  let fails = 0;
+  for (const m of marks) {
+    const x = X(m[0]).toFixed(1), y = top + m[1] * gap, h = 6 + Math.min(phone ? 30 : 38, 6 * Math.log2(1 + m[2] / 15));
+    const c = m[3], col = c === "p" ? "#c4eed6" : c === "f" ? "#de2878" : c === "r" ? "#28d6e2" : "#3e7c64";
+    const op = c === "p" ? .55 : c === "s" ? .6 : 1, w = c === "f" || c === "r" ? 2.4 : 1.6;
+    if (c === "f") fails++;
+    const what = {p: "passed", f: "failed", s: "skipped or cancelled", r: "running now"}[c];
+    const tip = `${m[6]} · ${m[4].split("/")[1]} · ${et(new Date(m[0]), {hour: "numeric", minute: "2-digit"})} ET · ${dur(m[2])} · ${what}`;
+    s += `<a href="${GH}${esc(m[4])}/actions/runs/${m[5]}"><title>${esc(tip)}</title><rect x="${x - 2.5}" y="${y - h / 2}" width="5" height="${h}" fill="transparent"/>` +
+         `<line class="m" x1="${x}" x2="${x}" y1="${(y - h / 2).toFixed(1)}" y2="${(y + h / 2).toFixed(1)}" stroke="${col}" stroke-opacity="${op}" stroke-width="${w}"/></a>`;
+  }
+  // the Siege's last attack round, ringed on its lane, linked to what needs a person (or the board)
+  if (live && live.siege && live.siege.attacks.length) {
+    const at = live.siege.attacks, t = Date.parse(at[at.length - 1].at);
+    if (t >= now - 864e5) {
+      const look = at.filter(a => a.issue), x = X(t), y = top;
+      const href = look.length ? GH + "connabyss/past-forever/issues/" + look[look.length - 1].issue : GH + "connabyss/past-forever/tree/main/siege";
+      const right = !phone && x > W * .55, tx = phone ? X0 : right ? x - 8 : x + 8;
+      s += `<a href="${href}"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${y - 40}" stroke="#de2878"/>` +
+           `<text x="${tx}" y="${y - 46}" class="co" text-anchor="${right ? "end" : "start"}">${phone ? "" : esc(et(new Date(t), {hour: "numeric", minute: "2-digit"})) + " · "}the house threw ${at.length} loops` +
+           (look.length ? ` · <tspan fill="#de2878">${look.length} need${look.length > 1 ? "" : "s"} a look</tspan>` : "") + `</text></a>`;
+    }
+  }
+  s += `<line x1="${X1}" x2="${X1}" y1="${top - 40}" y2="${base - 22}" stroke="#c4eed6" stroke-opacity=".7"/><text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">now</text></svg>`;
+  box.innerHTML = s;
+  $("count").textContent = marks.length.toLocaleString("en-US") + " runs";
+  $("nfail").textContent = fails;
+  $("clock").textContent = et(new Date(now), {hour: "numeric", minute: "2-digit"}) + " ET";
+  const going = Object.values(extra);
+  $("now").innerHTML = going.length ? " · going now: " + going.slice(0, 3).map(x => `<a href="${GH}${esc(x.repo)}/actions/runs/${x.id}" title="${esc(x.name)}">${esc(short(x.name))} (${esc(x.repo.split("/")[1])})</a>`).join(", ") : "";
+}
+
+function siege() {
+  const sg = live && live.siege;
+  if (!sg) { $("s-rows").innerHTML = '<span class="dim">The Siege log could not be read this time.</span>'; return; }
+  const at = sg.attacks, last = at[at.length - 1];
+  $("s-when").textContent = "newest " + at.length + " · last " + ago(Date.now() - Date.parse(last.at));
+  $("s-title").innerHTML = `<a href="${GH}connabyss/past-forever/tree/main/siege">${at.length} loops thrown at it</a>`;
+  let h = "";
+  for (const a of at) {
+    const loop = (a.src || "").split("\n").find(l => l.startsWith("forever:")) || a.src || "";
+    const held = /^held|unchecked|no claim/.test(a.verdict || "");
+    const said = String(a.engine || "").length > 18 ? String(a.engine).slice(0, 17) + "…" : a.engine;
+    const play = PLAY + encodeURIComponent(a.src || "");
+    const href = a.issue ? GH + "connabyss/past-forever/issues/" + a.issue : play;
+    const tip = held ? "open this loop in the playground and run it yourself" : "open the issue";
+    h += `<a class="r${held ? "" : " wh"}" href="${esc(href)}" title="${tip}"><span class="dim">#${String(a.n).padStart(2, "0")}</span><span>${esc(loop.replace("forever: ", ""))}</span><span class="said">${esc(said)}</span>` +
+         `<span class="${held ? "dim" : "mag"}">${held ? "held" : "LOOK"}</span></a>`;
+    if (!held) h += `<a class="why" href="${esc(href)}">python: ${esc(a.py)}${a.detail ? ", " + esc(a.detail) : ""}${a.issue ? " → issue #" + a.issue : ""}</a>`;
+  }
+  $("s-rows").innerHTML = h;
+  const looks = at.filter(a => !/^held|unchecked|no claim/.test(a.verdict || "")).length, st = sg.stats || {};
+  $("s-foot").innerHTML = `${at.length - looks} held` + (looks ? ` · <a class="mag" href="${GH}connabyss/past-forever/issues?q=is%3Aopen+label%3Asiege">${looks} need${looks > 1 ? "" : "s"} a person</a>` : "") +
+    (st.days != null ? ` · <a href="${GH}connabyss/past-forever/blob/main/HALL_OF_FAME.md">unbroken ${st.days} days</a>` : "") +
+    ` · <a class="cya" href="${GH}connabyss/past-forever/issues/new?template=siege.yml">attack it →</a>`;
+}
+
+function bite() {
+  const rows = (live && live.bite) || [];
+  const sym = {y: '<span class="cya">✓</span>', h: '<span class="mag">½</span>', s: '<span class="dim">–</span>', x: '<span class="mag">✕</span>'};
+  const n = {y: 0, h: 0, s: 0, x: 0};
+  let h = "";
+  for (const r of rows) {
+    for (const c of r.marks) n[c]++;
+    const short = r.repo === "past-forever" ? "pf" : r.repo;
+    h += `<a class="r" href="${GH}connabyss/${esc(r.repo)}/pull/${r.n}" title="${esc(r.title)}"><span>${esc(short)}#${r.n}</span><span>${[...r.marks].map(c => sym[c]).join(" ")}</span>` +
+         `<span class="dim">${esc(r.title.replace(/^\w+(\([^)]*\))?!?:\s*/, ""))}</span></a>`;
+  }
+  $("b-rows").innerHTML = h || '<span class="dim">No verdicts this time.</span>';
+  $("b-foot").innerHTML = `<span class="cya">${n.y} guarded</span>` + (n.h ? ` · <span class="mag">${n.h} half</span>` : "") + (n.s ? ` · <span class="dim">${n.s} skipped</span>` : "") +
+    (n.x ? ` · <span class="mag">${n.x} tests red</span>` : "") + ` · <a class="cya" href="${GH}connabyss/bite/blob/main/docs/track-record.md">track record →</a>`;
+}
+
+function trawl() {
+  const W = Math.min(440, $("t-line").clientWidth || 440), L = 14, R = W - 24;
+  const X = v => L + Math.log10(Math.max(v, 1)) / 14 * (R - L);
+  let s = `<svg xmlns="${NS}" width="${W}" height="128" style="display:block;margin:2px 0 6px"><line x1="4" x2="${W - 4}" y1="62" y2="62" stroke="#3e7c64"/>`;
+  TERMS.forEach((v, i) => {
+    const x = X(v).toFixed(1);
+    s += `<a href="https://oeis.org/A343507"><title>a(${i + 1}) = ${v.toLocaleString("en-US")}</title><rect x="${x - 4}" y="48" width="8" height="28" fill="transparent"/><line x1="${x}" x2="${x}" y1="50" y2="74" stroke="#c4eed6" stroke-width="2"/></a>`;
+    if ([0, 4, 8, 11].includes(i)) s += `<text x="${x}" y="94" style="font:12px 'JetBrains Mono',monospace;fill:#7fb79c;text-anchor:middle">a(${i + 1})</text>`;
+  });
+  const hu = live && live.hunt, a = X(TERMS[11]), b = X(1e14);
+  const cleared = hu && hu.cleared_to ? X(hu.cleared_to) : a;
+  const hunt = live && live.hunt_issue ? GH + "connabyss/trawl/issues/" + live.hunt_issue : GH + "connabyss/trawl";
+  s += `<a href="${hunt}"><rect x="${a}" y="54" width="${b - a}" height="16" fill="#28d6e2" fill-opacity=".08" stroke="#28d6e2" stroke-opacity=".5" stroke-dasharray="3 3"/>` +
+       `<rect x="${a}" y="54" width="${Math.max(3, cleared - a)}" height="16" fill="#28d6e2" fill-opacity=".75"/>` +
+       `<text x="${b}" y="40" style="font:12px 'JetBrains Mono',monospace;fill:#28d6e2;text-anchor:end">search window, up to 1e14</text></a>`;
+  for (const e of [0, 4, 8, 12, 14]) s += `<text x="${X(10 ** e)}" y="118" style="font:12px 'JetBrains Mono',monospace;fill:#4f8a6f;text-anchor:middle">1e${e}</text>`;
+  $("t-line").innerHTML = s + "</svg>";
+  let h = `<a class="r" style="grid-template-columns:4em 1fr" href="https://oeis.org/A343507"><span class="dim">a(12)</span><span>1,490,709,825,264</span></a>` +
+          `<a class="r" style="grid-template-columns:4em 1fr" href="${hunt}"><span class="dim">a(13)</span><span class="wh">somewhere past that</span></a>`;
+  if (hu) {
+    const pct = hu.chunks ? hu.chunks_done / hu.chunks : 0, bars = 20, on = Math.max(1, Math.round(pct * bars));
+    h += `<a href="${hunt}"><div class="dim" style="padding-left:4.6em">${hu.workers || "?"} workers on CH's PC · ${hu.per_hour ? (hu.per_hour / 1e12).toFixed(2) + " trillion numbers an hour" : ""}</div>` +
+         `<div style="padding-left:4.6em">chunk <span class="wh">${String(hu.chunks_done).padStart(4, "0")}</span> / ${hu.chunks} <span class="cya">${"▮".repeat(on)}</span><span class="dim">${"▯".repeat(bars - on)}</span></div>` +
+         `<div class="dim" style="padding-left:4.6em">no a(13) below ${Number(hu.cleared_to).toLocaleString("en-US")}</div></a>`;
+  } else {
+    h += `<div class="dim" style="padding-left:4.6em">the hunt runs on CH's PC; its counter shows here once it posts</div>`;
+  }
+  $("t-rows").innerHTML = h;
+  const seen = hu && hu.seen ? Date.now() - Date.parse(hu.seen) : null;
+  $("t-foot").innerHTML = hu ? `<a href="${hunt}">${hu.state === "running" && seen < 3 * 36e5 ? "hunting · " : "PC asleep · "}posted ${ago(seen)}</a> · <span class="dim">every chunk keeps a receipt</span>`
+                             : `<a href="${GH}connabyss/trawl/blob/main/examples/a343507.trawl">the program →</a> · <span class="dim">every chunk keeps a receipt</span>`;
+}
+
+function robots() {
+  if (!room) return;
+  const c = room.count, broken = room.robots.filter(r => r.state === "broken"), pc = room.robots.filter(r => r.group === "On CH's PC");
+  let h = `<a href="#robots"><span class="wh">${room.robots.length} robots</span></a><a href="#robots"><span class="cya">●</span> ${c.running} on schedule</a>`;
+  if (c.late) h += `<a href="#robots"><span class="wh">○</span> ${c.late} late</a>`;
+  if (pc.length) h += `<a href="#pc">○ ${pc.length} on CH's PC (${c.awake ? "awake" : "asleep"})</a>`;
+  for (const r of broken) {
+    const href = r.issue_url || r.run || GH + r.repo + "/blob/HEAD/" + r.path;
+    h += `<a href="${esc(href)}"><span class="mag">✕ broken:</span> ${esc(r.group.toLowerCase())} ${esc(r.name.toLowerCase())}${r.issue ? " · issue #" + r.issue : ""}</a>`;
+  }
+  $("bot").innerHTML = h + '<span style="margin-left:auto"><span class="cur"></span></span>';
+  let list = "", group = null;
+  for (const r of room.robots) {
+    if (r.group !== group) { list += (group ? "</ul>" : "") + `<h2${group ? "" : ' id="robots"'}${r.group === "On CH's PC" ? ' id="pc"' : ""}>${esc(r.group).toUpperCase()}</h2><ul>`; group = r.group; }
+    const link = r.issue_url ? ` · <a href="${esc(r.issue_url)}">open the issue</a>` : r.run ? ` · <a href="${esc(r.run)}">failed run</a>` : "";
+    const wf = r.repo ? `<a class="name" href="${GH}${esc(r.repo)}/actions/workflows/${esc(r.path.split("/").pop())}">${esc(r.name)}</a>` : `<span class="name">${esc(r.name)}</span>`;
+    list += `<li class="${esc(r.state)}"><span class="lamp"></span><span>${wf} <span class="what">${esc(r.what)}</span></span><span class="note">${esc(r.note)}${link}</span></li>`;
+  }
+  $("list").innerHTML = list + "</ul>";
+}
+
+function all() { draw(); siege(); bite(); trawl(); }
+
+function load() {
+  fetch(RAW + "live.json", {cache: "no-store"}).then(r => r.json()).then(d => { live = d; all(); }).catch(() => {});
+  fetch(RAW + "room.json", {cache: "no-store"}).then(r => r.json()).then(d => { room = d; robots(); }).catch(() => {});
+}
+
+// Runs going right now: ask GitHub, one repo at a time, without a key (60 asks an hour is GitHub's limit, so one a
+// minute and a bit, and none while the tab is hidden).
+let turn = 0;
+function poll() {
+  if (document.hidden) return;
+  const l = turn++ % 4, repo = LANES[l][2];
+  fetch(`https://api.github.com/repos/${repo}/actions/runs?status=in_progress&per_page=20`).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    for (const id in extra) if (extra[id].repo === repo) delete extra[id];
+    for (const r of d.workflow_runs || []) extra[r.id] = {id: r.id, repo, lane: l, name: r.name, t: Date.parse(r.run_started_at || r.created_at)};
+    draw();
+  }).catch(() => {});
+}
+
+load();
+let artAt = null;  // the art redraws after every Machine Room run: swap the picture in when art.json says "now" moved
+function art() {
+  fetch(RAW.replace("/room/", "/art/") + "art.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(a => {
+    if (!a || !a.now || a.now === artAt) return;
+    const first = artAt === null; artAt = a.now;
+    if (first) return;
+    const q = "?v=" + encodeURIComponent(a.now);
+    for (const id of ["art-phone", "art-pulse"]) $(id).srcset = $(id).srcset.split("?")[0] + q;
+    $("art-img").src = $("art-img").src.split("?")[0] + q;
+  }).catch(() => {});
+}
+art();
+setInterval(() => { if (!document.hidden) art(); }, 2 * 6e4);
+setInterval(load, 10 * 6e4);
+setInterval(draw, 6e4);
+setInterval(poll, 75e3);
+setTimeout(poll, 1500);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(all, 150); });
+</script>
+</body>
+</html>
