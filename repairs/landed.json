@@ -1,0 +1,23 @@
+[
+  {
+    "date": "2026-12-05",
+    "repo": "libretro/RetroArch",
+    "pr": 20221,
+    "title": "rpng: honour tRNS colour keys on greyscale and truecolour images",
+    "url": "https://github.com/libretro/RetroArch/commit/1270b191b"
+  },
+  {
+    "date": "2026-12-05",
+    "repo": "libretro/RetroArch",
+    "pr": 20220,
+    "title": "rtga: decode 15/16-bit colour as A1R5G5B5",
+    "url": "https://github.com/libretro/RetroArch/commit/22c363e73"
+  },
+  {
+    "date": "2026-12-05",
+    "repo": "libretro/RetroArch",
+    "pr": 20219,
+    "title": "rbmp: start BI_BITFIELDS pixels at the file's pixel offset",
+    "url": "https://github.com/libretro/RetroArch/commit/b79bcf4ff"
+  }
+]
