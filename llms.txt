@@ -25,6 +25,7 @@ Each project has an AGENTS.md written for coding assistants. Read it before you 
 ## Open source fixes
 
 - [Repair log](https://connabyss.github.io/repairs/): bugs CH fixed in other people's open source code, with the real before and after. Every row is a pull request the project's maintainer merged.
+- [Machine Room](https://connabyss.github.io/room/): every scheduled robot behind Bite, Past Forever and Trawl, running, late, broken or asleep, redrawn hourly from real GitHub Actions runs. Raw data: https://raw.githubusercontent.com/connabyss/connabyss/room/room.json
 
 ## Browser games
 
