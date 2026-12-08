@@ -34,6 +34,7 @@ a:hover{text-decoration:underline;text-decoration-color:rgba(196,238,214,.5)}
 .top{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;color:#7fb79c;font-size:14px}
 .top b{color:var(--mint);letter-spacing:.32em;font-size:16px}
 .dim{color:var(--dim)}.mag{color:var(--mag)}.cya{color:var(--cya)}.wh{color:var(--wh)}.soft{color:var(--soft)}
+#art{display:none;margin:14px -20px 0;line-height:0}#art.on{display:block}#art img{width:100%;height:auto;display:block}
 #hero{position:relative;margin:0 -20px 0;min-height:360px}
 #hero svg{display:block}
 #hero .tk{font:12px "JetBrains Mono",monospace;fill:#5f9c80;text-anchor:middle}
@@ -69,7 +70,7 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
 .what{color:var(--dim)}.note{grid-column:2;color:var(--cya)}.broken .note{color:var(--mag)}.asleep .note{color:#5a8270}
 .end{color:#5a8270;margin-top:26px;font-size:13px}
 @media (max-width:1100px){.panes{grid-template-columns:1fr}.pane{min-height:0}}
-@media (max-width:760px){body{font-size:14px}.wrap{padding:16px 14px 30px}#hero{margin:6px -14px 0}.rows{font-size:12.4px}
+@media (max-width:760px){body{font-size:14px}.wrap{padding:16px 14px 30px}#hero{margin:6px -14px 0}#art{margin:10px -14px 0}.rows{font-size:12.4px}
  .siege .r{grid-template-columns:2.2em 1fr 3.2em}.siege .r .said{display:none}.pt{font-size:19px}}
 </style>
 </head>
@@ -79,6 +80,7 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
  <span><b>MACHINE ROOM</b> &nbsp; <a class="dim" href="https://github.com/connabyss">connabyss</a><span class="dim">@room:~$</span> watch --last 24h</span>
  <span><span class="cya">●</span> live · <a id="count" href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json" title="the raw data">… runs</a> in the last 24 h · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">every mark is one real run</a> · <span id="clock"></span></span>
 </div>
+<a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers that drew this picture: today's runs, failures and commits"><picture><source id="art-phone" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-phone.png"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-pulse.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/art.png" alt="Black Sun currents: today's runs and commits across Past Forever, Bite and Trawl, drawn as flowing light. Failures glow magenta." width="1680" height="760" onload="this.closest('a').classList.add('on')"></picture></a>
 <div id="hero" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl and the house. Each mark links to its run."></div>
 <div class="legend">tall = long run · <span class="soft">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span>)</span> · <span class="dim">▮ skipped / cancelled</span> · <span class="cya">▮ running now</span> · tap a mark for its run <span id="now"></span></div>
 
@@ -126,6 +128,7 @@ let live = null, room = null, extra = {};  // extra: runs going right now, by id
 
 function et(t, opt) { return t.toLocaleTimeString("en-US", Object.assign({timeZone: "America/New_York", hour: "numeric"}, opt || {})).toLowerCase().replace(" ", " "); }
 function ago(ms) { const m = Math.round(ms / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 2880 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; }
+function short(t) { t = String(t || ""); return t.length > 28 ? t.slice(0, 27).trimEnd() + "…" : t; }
 function dur(s) { return s < 90 ? s + " s" : s < 5400 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h"; }
 
 function allMarks(now) {
@@ -199,7 +202,7 @@ function draw() {
   $("nfail").textContent = fails;
   $("clock").textContent = et(new Date(now), {hour: "numeric", minute: "2-digit"}) + " ET";
   const going = Object.values(extra);
-  $("now").innerHTML = going.length ? " · going now: " + going.slice(0, 3).map(x => `<a href="${GH}${esc(x.repo)}/actions/runs/${x.id}">${esc(x.name)} (${esc(x.repo.split("/")[1])})</a>`).join(", ") : "";
+  $("now").innerHTML = going.length ? " · going now: " + going.slice(0, 3).map(x => `<a href="${GH}${esc(x.repo)}/actions/runs/${x.id}" title="${esc(x.name)}">${esc(short(x.name))} (${esc(x.repo.split("/")[1])})</a>`).join(", ") : "";
 }
 
 function siege() {
@@ -319,6 +322,19 @@ function poll() {
 }
 
 load();
+let artAt = null;  // the art redraws after every Machine Room run: swap the picture in when art.json says "now" moved
+function art() {
+  fetch(RAW.replace("/room/", "/art/") + "art.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(a => {
+    if (!a || !a.now || a.now === artAt) return;
+    const first = artAt === null; artAt = a.now;
+    if (first) return;
+    const q = "?v=" + encodeURIComponent(a.now);
+    for (const id of ["art-phone", "art-pulse"]) $(id).srcset = $(id).srcset.split("?")[0] + q;
+    $("art-img").src = $("art-img").src.split("?")[0] + q;
+  }).catch(() => {});
+}
+art();
+setInterval(() => { if (!document.hidden) art(); }, 2 * 6e4);
 setInterval(load, 10 * 6e4);
 setInterval(draw, 6e4);
 setInterval(poll, 75e3);
