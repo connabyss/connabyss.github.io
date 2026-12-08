@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Room: every robot that keeps CH's projects running, live</title>
+<meta name="description" content="Every scheduled robot behind Bite, Past Forever and Trawl, running, late, broken or asleep, redrawn every hour from real GitHub Actions runs. A broken robot files itself as a starter issue.">
+<link rel="canonical" href="https://connabyss.github.io/room/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://connabyss.github.io/room/">
+<meta property="og:title" content="Machine Room: every robot, live">
+<meta property="og:description" content="The robots behind Bite, Past Forever and Trawl, checked every hour. Broken ones become starter issues.">
+<meta property="og:image" content="https://raw.githubusercontent.com/connabyss/connabyss/room/room-strip.png">
+<meta name="theme-color" content="#0c2c1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c2c1f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23040a08' stroke='%23c4eed6' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+:root{--base:#0c2c1f;--grid:#3e7c64;--mint:#c4eed6;--cya:#28d6e2;--mag:#de2878;--bad:#f0468c;--dim:#8cc4aa;--sleep:#5a8270}
+*{box-sizing:border-box}
+body{margin:0;background:#081d15;color:var(--mint);font:16px/1.5 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+a{color:var(--cya)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top a{color:var(--dim);text-decoration:none}
+picture img{display:block;width:100%;height:auto;border-radius:14px;margin:18px 0}
+h2{font-size:15px;letter-spacing:.12em;color:var(--dim);border-bottom:1px solid rgba(196,238,214,.2);padding-bottom:6px;margin:34px 0 10px}
+ul{list-style:none;padding:0;margin:0}
+li{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;padding:8px 0;border-bottom:1px solid rgba(196,238,214,.08)}
+.lamp{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--cya);box-shadow:0 0 8px var(--cya)}
+.broken .lamp{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.late .lamp{background:none;border:3px solid var(--mint);box-shadow:none}
+.asleep .lamp{background:none;border:2px solid var(--sleep);box-shadow:none}
+.name{font-weight:700;color:#ecfff4}.broken .name{color:#f078aa}
+.what{color:var(--dim)}.note{grid-column:2;color:var(--cya)}
+.broken .note{color:var(--bad)}.asleep .note{color:var(--sleep)}
+.foot{color:var(--sleep);margin-top:30px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="https://github.com/connabyss">← connabyss</a><a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/room.py">how it works</a></div>
+<picture>
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/room/room-phone.png">
+  <img src="https://raw.githubusercontent.com/connabyss/connabyss/room/room.png" width="1680" height="2466" alt="Machine Room: every robot that keeps these projects running, with a lamp for running, late, broken or asleep. The same list is written out below.">
+</picture>
+<div id="list"><noscript><p>The full list as text needs JavaScript. The raw data is at <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/room.json">room.json</a>.</p></noscript></div>
+<p class="foot">Redrawn every hour by a GitHub Action, no AI: it reads each robot's latest run in the Actions tab. A broken robot in Bite, Trawl or Past Forever files itself as a <b>good first issue</b>; fix it and it shows here with your name. Robots on CH's PC sleep when he does: grey, not red. <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/room.json">Raw data</a>.</p>
+</div>
+<script>
+fetch("https://raw.githubusercontent.com/connabyss/connabyss/room/room.json", {cache: "no-store"})
+  .then(r => r.json()).then(room => {
+    const box = document.getElementById("list"), esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+    let html = "", group = null;
+    for (const r of room.robots) {
+      if (r.group !== group) { html += (group ? "</ul>" : "") + "<h2>" + esc(r.group).toUpperCase() + "</h2><ul>"; group = r.group; }
+      const link = r.issue_url ? ' · <a href="' + esc(r.issue_url) + '">open the issue</a>" :
+                   r.run ? ' · <a href="' + esc(r.run) + '">failed run</a>' : "";
+      const wf = r.repo ? ' <a class="what" href="https://github.com/' + esc(r.repo) + "/blob/HEAD/" + esc(r.path) + '">' + esc(r.path.split("/").pop()) + "</a>" : "";
+      html += '<li class="' + esc(r.state) + '"><span class="lamp"></span><span><span class="name">' + esc(r.name) +
+              '</span> <span class="what">' + esc(r.what) + "</span>" + wf + '</span><span class="note">' + esc(r.note) + link + "</span></li>";
+    }
+    box.innerHTML = html + "</ul><p class='foot'>Checked " + esc(room.at.replace("T", " ").replace("Z", " UTC")) + ".</p>";
+  }).catch(() => {});
+</script>
+</body>
+</html>
