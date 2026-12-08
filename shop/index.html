@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Machine Shop: the machines that run my GitHub</title>
+<meta name="description" content="Every robot that runs CH's GitHub, what it moved this week, and the Past Forever program that decides whether it keeps its job.">
+<link rel="canonical" href="https://connabyss.github.io/shop/">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +53,7 @@ td.w span{color:var(--ink3);font-size:13px}
 td.v{max-width:22em}
 td.v .keep{font-weight:500;white-space:nowrap}
 td.v .why{color:var(--ink3);font-size:13px;display:block}
+td.r a.rr{color:var(--red);border-bottom-color:currentColor}
 td.r a{color:var(--ink3);text-decoration:none;border-bottom:1px solid var(--rule);white-space:nowrap}
 tr.wait td.w b{color:var(--ink3)}
 .plot{border:2px dashed var(--rule);padding:22px 24px;margin-top:14px;font-style:italic;color:var(--ink2);max-width:46em}
@@ -63,58 +66,60 @@ tr.wait td.w b{color:var(--ink3)}
   table,tbody,tr,td{display:block}thead{display:none}
   tr{border-bottom:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px}
   td{border:0;padding:0}
-  td.n{grid-area:1/1}td.m{grid-area:1/2;white-space:normal}td.w{grid-area:1/3;text-align:right}
-  td.v{grid-area:2/1/3/4;max-width:none}td.w span{display:block;max-width:9em;font-size:12px;line-height:1.35}.judge pre{font-size:13px;padding:14px}td.r{grid-area:3/1/4/4;font-size:14px}
+  td.n{grid-area:1/1}td.m{grid-area:1/2/2/4;white-space:normal}
+  td.w{grid-area:2/1/3/4;display:flex;gap:12px;align-items:baseline;margin:6px 0 2px}td.w span{font-size:13px;line-height:1.4}
+  td.v{grid-area:3/1/4/4;max-width:none}.judge pre{font-size:13px;padding:14px}td.r{grid-area:4/1/5/4;font-size:14px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top"><h1>Machine Shop</h1><a href="../">CH · the machines that run my GitHub</a></header>
-<p class="intro">Each machine here does one chore by itself, on a clock. Every Monday a ten-line program in
+<p class="intro">Each machine here does one chore by itself, on a clock. Every Monday a short program in
 <a href="https://github.com/connabyss/past-forever">Past Forever</a>, my own language, reads its week and decides
-whether it keeps its job. The program and its reasons are printed below. Run it yourself and you get the same answer.</p>
+whether it keeps its job. The program and its reasons are printed below. Rerun it yourself and you get the same answer.
+Want to see them running right now? That's the <a href="../room/">Machine Room</a>.</p>
 
 <figure class="judge" style="margin:0">
-<pre class="src"><span class="lab">The judge · examples/machine_judge.txt</span>input runs = 12    <i># times it ran this week</i>
+<pre class="src"><span class="lab">The judge · <a href="https://github.com/connabyss/past-forever/blob/main/examples/machine_judge.txt">examples/machine_judge.txt</a></span>input runs = 12    <i># times it ran this week</i>
 input moved = 0    <i># the one number it exists to move</i>
 input idle = 3     <i># weeks in a row it moved nothing</i>
 
 retire = runs > 0 and moved = 0 and idle > 2
 show retire
 why retire</pre>
-<pre class="out"><span class="lab">This Monday, fan radar · --set runs=6 moved=4 idle=0</span><b>no</b>
-retire: moved (4) is not 0
+<pre class="out"><span class="lab">Week of 12-07, fan radar · --set runs=1 moved=2 idle=0</span><b>no</b>
+retire: moved (2) is not 0
 
 <span class="lab">A machine nobody needs · the numbers above</span><b>yes</b>
 retire: runs (12) > 0, and moved (0) = 0, and idle (3) > 2</pre>
 </figure>
 <p class="cap">A script reads GitHub and turns the week into numbers. The judge decides. The Action does what it said.
-Nothing here merges itself: a new machine, or a firing, waits for my yes. <a href="#">Rerun this decision in the playground</a>.</p>
+Nothing here merges itself: a new machine, or a firing, waits for my yes. Each row's red link opens the judge in the
+<a href="https://connabyss.github.io/past-forever/">playground</a> with that machine's numbers, ready to run.</p>
 
 <h2>The register</h2>
-<p class="count">6 machines working. Week ending 12-02, their first. Newest numbers on top each Monday.</p>
+<p class="count">6 machines working. Week of 12-07. The big number is what each one moved this week, an outcome, never a running total. <a href="machines.json">The raw numbers</a>.</p>
 <table>
-<thead><tr><th>No.</th><th>Machine</th><th>This week</th><th>The judge said</th><th>Receipts</th></tr></thead>
+<thead><tr><th>No.</th><th>Machine</th><th>Moved</th><th>The judge said</th><th>Receipts</th></tr></thead>
 <tbody>
-<tr><td class="n">001</td><td class="m">Fan radar<small>new followers and stars · Mondays 4:23 PM ET</small></td><td class="w"><b>4</b><span>first count: 4 followers, 3 stars</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">moved (4) is not 0</span></td><td class="r"><a href="https://github.com/connabyss/connabyss/actions/runs/46818637055">run</a> <a href="https://github.com/connabyss/connabyss/blob/main/fans/WEEK.md">file</a></td></tr>
-<tr class=wait><td class="n">002</td><td class="m">Bug radar<small>provable bugs queued for a fix · Sundays 10:37 PM ET</small></td><td class="w"><b>—</b><span>first run Sunday 12-06</span></td><td class="v"><span class="keep">not started yet</span></td><td class="r"><span style="color:var(--ink3)">after its first run</span></td></tr>
-<tr><td class="n">003</td><td class="m">PR babysitter<small>open outside PRs watched to merge · 3 times a day</small></td><td class="w"><b>30</b><span>30 open PRs on other people&#x27;s repos under watch</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">moved (30) is not 0</span></td><td class="r"><span style="color:var(--ink3)">private list</span></td></tr>
-<tr><td class="n">004</td><td class="m">Repair log<small>merged fixes on the public ledger · daily 5:41 AM ET</small></td><td class="w"><b>47</b><span>47 rows on the ledger</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">moved (47) is not 0</span></td><td class="r"><a href="https://github.com/connabyss/connabyss.github.io/actions/runs/46820331923">run</a> <a href="https://connabyss.github.io/repairs/">page</a></td></tr>
-<tr class=wait><td class="n">005</td><td class="m">Monday digest<small>one weekly digest with DEV drafts and the shop&#x27;s pitch · Mondays 7:47 PM ET</small></td><td class="w"><b>—</b><span>first run Monday 12-07</span></td><td class="v"><span class="keep">not started yet</span></td><td class="r"><span style="color:var(--ink3)">after its first run</span></td></tr>
-<tr><td class="n">006</td><td class="m">Demo recorder<small>fresh playground GIF PRs · on each release</small></td><td class="w"><b>1</b><span>PR #75 merged (the recorder itself)</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">moved (1) is not 0</span></td><td class="r"><a href="https://github.com/connabyss/past-forever/actions/runs/46823635814">run</a> <a href="https://github.com/connabyss/past-forever/pull/75">PR</a></td></tr>
+<tr><td class="n">001</td><td class="m">Fan radar<small>new followers and new stars · Mondays 4:23 PM ET · <a href="https://github.com/connabyss/connabyss/blob/main/.github/workflows/fan-radar.yml">connabyss/connabyss fan-radar.yml</a></small></td><td class="w"><b>2</b><span>1 new Trawl star and 1 new follower. GitHub dropped Monday&#x27;s scheduled run, so it was run by hand at 7:48 PM ET</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">runs 1, moved 2, idle 0: moved (2) is not 0</span></td><td class="r"><a href="https://github.com/connabyss/connabyss/actions/runs/47956990518">run</a> <a href="https://github.com/connabyss/connabyss/pull/46">PR</a> <a class="rr" href="https://connabyss.github.io/past-forever/#code=%23%20The%20Retirement%20Judge%3A%20should%20this%20machine%20keep%20its%20job%3F%0Ainput%20runs%20%3D%201%0Ainput%20moved%20%3D%202%0Ainput%20idle%20%3D%200%0A%0Aretire%20%3D%20runs%20%3E%200%20and%20moved%20%3D%200%20and%20idle%20%3E%202%0Ashow%20retire%0Awhy%20retire%0A">rerun the judge</a></td></tr>
+<tr><td class="n">002</td><td class="m">Bug radar<small>provable bugs queued for a fix · Sundays 10:37 PM ET · a scheduled Claude task</small></td><td class="w"><b>2</b><span>2 proven bugs in py65, a 6502 emulator: a 65C02 (zp) pointer wrap and a crash on an operand at $FFFE. Both now open as fixes</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">runs 1, moved 2, idle 0: moved (2) is not 0</span></td><td class="r"><a href="https://github.com/mnaberez/py65/pull/87">py65 #87</a> <a href="https://github.com/mnaberez/py65/pull/88">py65 #88</a> <a class="rr" href="https://connabyss.github.io/past-forever/#code=%23%20The%20Retirement%20Judge%3A%20should%20this%20machine%20keep%20its%20job%3F%0Ainput%20runs%20%3D%201%0Ainput%20moved%20%3D%202%0Ainput%20idle%20%3D%200%0A%0Aretire%20%3D%20runs%20%3E%200%20and%20moved%20%3D%200%20and%20idle%20%3E%202%0Ashow%20retire%0Awhy%20retire%0A">rerun the judge</a></td></tr>
+<tr><td class="n">003</td><td class="m">PR babysitter<small>outside fixes merged after babysitting · 3 times a day · a scheduled Claude task</small></td><td class="w"><b>4</b><span>RetroArch took 3 image decoder fixes (BMP, TGA, PNG) as commits, and lumibot merged #1344</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">runs 21, moved 4, idle 0: moved (4) is not 0</span></td><td class="r"><a href="https://github.com/libretro/RetroArch/commit/22c363e73">RetroArch</a> <a href="https://github.com/Lumiwealth/lumibot/pull/1344">lumibot #1344</a> <a class="rr" href="https://connabyss.github.io/past-forever/#code=%23%20The%20Retirement%20Judge%3A%20should%20this%20machine%20keep%20its%20job%3F%0Ainput%20runs%20%3D%2021%0Ainput%20moved%20%3D%204%0Ainput%20idle%20%3D%200%0A%0Aretire%20%3D%20runs%20%3E%200%20and%20moved%20%3D%200%20and%20idle%20%3E%202%0Ashow%20retire%0Awhy%20retire%0A">rerun the judge</a></td></tr>
+<tr><td class="n">004</td><td class="m">Repair log<small>merged fixes added to the public ledger · daily 5:41 AM ET · <a href="https://github.com/connabyss/connabyss.github.io/blob/HEAD/.github/workflows/repairs.yml">connabyss.github.io repairs.yml</a></small></td><td class="w"><b>1</b><span>46 to 47 rows. The RetroArch fixes went in after site PR #12 taught it to count fixes that land as commits</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">runs 7, moved 1, idle 0: moved (1) is not 0</span></td><td class="r"><a href="https://connabyss.github.io/repairs/">page</a> <a href="https://github.com/connabyss/connabyss.github.io/pull/12">PR #12</a> <a class="rr" href="https://connabyss.github.io/past-forever/#code=%23%20The%20Retirement%20Judge%3A%20should%20this%20machine%20keep%20its%20job%3F%0Ainput%20runs%20%3D%207%0Ainput%20moved%20%3D%201%0Ainput%20idle%20%3D%200%0A%0Aretire%20%3D%20runs%20%3E%200%20and%20moved%20%3D%200%20and%20idle%20%3E%202%0Ashow%20retire%0Awhy%20retire%0A">rerun the judge</a></td></tr>
+<tr><td class="n">005</td><td class="m">Monday digest<small>digests delivered on time, every section filled · Mondays 7:47 PM ET · a scheduled Claude task</small></td><td class="w"><b>1</b><span>first digest delivered on time, 12-07. It filled in this page&#x27;s numbers</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">runs 1, moved 1, idle 0: moved (1) is not 0</span></td><td class="r"><a class="rr" href="https://connabyss.github.io/past-forever/#code=%23%20The%20Retirement%20Judge%3A%20should%20this%20machine%20keep%20its%20job%3F%0Ainput%20runs%20%3D%201%0Ainput%20moved%20%3D%201%0Ainput%20idle%20%3D%200%0A%0Aretire%20%3D%20runs%20%3E%200%20and%20moved%20%3D%200%20and%20idle%20%3E%202%0Ashow%20retire%0Awhy%20retire%0A">rerun the judge</a></td></tr>
+<tr><td class="n">006</td><td class="m">Demo recorder<small>fresh playground GIF pull requests · on each release · <a href="https://github.com/connabyss/past-forever/blob/main/.github/workflows/demos.yml">past-forever demos.yml</a></small></td><td class="w"><b>0</b><span>no release this week, so it had nothing to record. The judge only fires a machine that ran and moved nothing</span></td><td class="v"><span class="keep">keeps its job</span><span class="why">runs 0, moved 0, idle 1: runs (0) is not &gt; 0</span></td><td class="r"><a href="https://github.com/connabyss/past-forever/actions/runs/46823635814">last run</a> <a href="https://github.com/connabyss/past-forever/pull/75">PR #75</a> <a class="rr" href="https://connabyss.github.io/past-forever/#code=%23%20The%20Retirement%20Judge%3A%20should%20this%20machine%20keep%20its%20job%3F%0Ainput%20runs%20%3D%200%0Ainput%20moved%20%3D%200%0Ainput%20idle%20%3D%201%0A%0Aretire%20%3D%20runs%20%3E%200%20and%20moved%20%3D%200%20and%20idle%20%3E%202%0Ashow%20retire%0Awhy%20retire%0A">rerun the judge</a></td></tr>
 </tbody>
 </table>
 
 <h2>On the drawing board</h2>
-<p class="count">The first blueprint lands Monday 12-07: the chore that came up most this week, drawn up as a machine with a ready pull request. I say yes or no.</p>
+<div class="plot"><b>No blueprint this week</b>The Monday digest looks for the chore that came up most and draws it up as a new machine with a ready pull request. None was drafted for this week, and the shop pitches nothing rather than something weak.</div>
 
 <h2>Retired</h2>
-<div class="plot"><b>Plot 1 · empty</b>A machine is let go after three weeks in a row of moving nothing, so the earliest
-obituary is Monday 12-21. It will say what the machine did, what it never did, and what it cost.</div>
+<div class="plot"><b>Plot 1 · empty</b>A machine is let go after three weeks in a row of running and moving nothing, so the earliest obituary is Monday 12-21. It will say what the machine did, what it never did, and what it cost.</div>
 
 <p class="foot">Eyes: a script that reads GitHub. Brain: the Past Forever program above. Hands: a GitHub Action.<br>
-Machines run on github.com/connabyss and in scheduled tasks. Every number with a public run links to it.</p>
+Three machines run as scheduled Claude tasks, so they have no public run page; their receipts are the work they did.</p>
 </div>
 </body>
 </html>
