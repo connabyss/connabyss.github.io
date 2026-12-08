@@ -100,16 +100,18 @@ tr.waiting td.s a,tr.waiting td.k{color:var(--red)}
 <input type="range" min="0" max="100" value="50" aria-label="Slide between before and after">
 </div>
 <figcaption><p><b>Before</b> RetroArch&#x27;s TGA reader, 16-bit color. 1,065,065 of 1,123,200 pixels wrong (checked against Pillow).</p><p><b>After</b> Same file, patched reader. 0 pixels wrong.</p></figcaption>
-<p class="what">RetroArch read 16-bit TGA pixels as grey plus see-through, so color art came out as a ghost. Test image: my own banner, saved as a 16-bit TGA and run through RetroArch&#x27;s real decoder from its main branch, before and after the patch. <a href="https://github.com/libretro/RetroArch/pull/20220">RetroArch pull request #20220</a>, waiting on review.</p>
+<p class="what">RetroArch read 16-bit TGA pixels as grey plus see-through, so color art came out as a ghost. Test image: my own banner, saved as a 16-bit TGA and run through RetroArch&#x27;s real decoder from its main branch, before and after the patch. <a href="https://github.com/libretro/RetroArch/pull/20220">RetroArch pull request #20220</a>, merged.</p>
 </figure>
 
 <h2>The ledger</h2>
-<p class="count">47 merged pull requests in 25 projects. Newest first.</p>
+<p class="count">50 merged pull requests in 26 projects. Newest first.</p>
 <table>
 <thead><tr><th>Date</th><th>Project</th><th>What it changed</th><th>Kind</th><th>Status</th></tr></thead>
 <tbody>
-<tr class="waiting"><td class="d">12-02</td><td class="p">RetroArch</td><td class="t">Rtga: decode 15/16-bit colour as A1R5G5B5</td><td class="k">fix</td><td class="s"><a href="https://github.com/libretro/RetroArch/pull/20220">waiting · #20220</a></td></tr>
 <tr class="merged"><td class="d">12-06</td><td class="p">lumibot</td><td class="t">Pin the clock for the daily gap marker age check</td><td class="k">test</td><td class="s"><a href="https://github.com/Lumiwealth/lumibot/pull/1344">merged · #1344</a></td></tr>
+<tr class="merged"><td class="d">12-05</td><td class="p">RetroArch</td><td class="t">Rpng: honour tRNS colour keys on greyscale and truecolour images</td><td class="k">fix</td><td class="s"><a href="https://github.com/libretro/RetroArch/commit/1270b191b">merged · #20221</a></td></tr>
+<tr class="merged"><td class="d">12-05</td><td class="p">RetroArch</td><td class="t">Rtga: decode 15/16-bit colour as A1R5G5B5</td><td class="k">fix</td><td class="s"><a href="https://github.com/libretro/RetroArch/commit/22c363e73">merged · #20220</a></td></tr>
+<tr class="merged"><td class="d">12-05</td><td class="p">RetroArch</td><td class="t">Rbmp: start BI_BITFIELDS pixels at the file&#x27;s pixel offset</td><td class="k">fix</td><td class="s"><a href="https://github.com/libretro/RetroArch/commit/b79bcf4ff">merged · #20219</a></td></tr>
 <tr class="merged"><td class="d">12-01</td><td class="p">PraisonAI</td><td class="t">Convert Enum, date, UUID, Decimal and Path tool arguments</td><td class="k">fix</td><td class="s"><a href="https://github.com/MervinPraison/PraisonAI/pull/6928">merged · #6928</a></td></tr>
 <tr class="merged"><td class="d">11-30</td><td class="p">z88dk</td><td class="t">Zsdcc - stop 606e, 397k3 and 414d from reading A after it is reloaded</td><td class="k">fix</td><td class="s"><a href="https://github.com/z88dk/z88dk/pull/3344">merged · #3344</a></td></tr>
 <tr class="merged"><td class="d">11-29</td><td class="p">PraisonAI</td><td class="t">Remove the redundant guarded shared-memory loop</td><td class="k">tidy</td><td class="s"><a href="https://github.com/MervinPraison/PraisonAI/pull/6902">merged · #6902</a></td></tr>
@@ -158,7 +160,7 @@ tr.waiting td.s a,tr.waiting td.k{color:var(--red)}
 <tr class="merged"><td class="d">10-26</td><td class="p">pyclibrary</td><td class="t">Fix lock_calls=True raising NameError on every function call</td><td class="k">fix</td><td class="s"><a href="https://github.com/MatthieuDartiailh/pyclibrary/pull/93">merged · #93</a></td></tr>
 </tbody>
 </table>
-<p class="foot">Updated 2026-12-06 from GitHub. Made by CH (connabyss). Want this for your app? <a href="https://www.fiverr.com/connabyss">Hire me on Fiverr</a>.</p>
+<p class="foot">Updated 2026-12-08 from GitHub. Made by CH (connabyss). Want this for your app? <a href="https://www.fiverr.com/connabyss">Hire me on Fiverr</a>.</p>
 </div>
 <script>
 document.querySelectorAll('.seam').forEach(function (s) {
