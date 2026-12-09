@@ -67,6 +67,8 @@ for (const width of [1440, 1280, 1024]) {
   /all 24 h/.test(zoomed) ? bad("a resting wheel over the timeline didn't zoom") : ok(`a resting wheel zooms: ${zoomed}`);
 
   // hover a mark: a note beside the pointer
+  await page.evaluate(() => document.querySelector("#hero").scrollIntoView({ block: "center" }));  // the wheel test above moved the page
+  await page.waitForTimeout(300);
   const m = await page.$$eval("#hero a line.m", ls => { const r = ls[Math.floor(ls.length / 2)].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   await page.mouse.move(m.x, m.y);
   await page.waitForTimeout(300);
