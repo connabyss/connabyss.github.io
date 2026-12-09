@@ -87,6 +87,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .judge i{font-style:normal;color:var(--dim)}
 .vr{display:grid;grid-template-columns:2.6em 19em 3.2em minmax(0,1fr) minmax(12em,15em);gap:4px 14px;padding:9px 0;border-top:1px solid rgba(196,238,214,.09);font-size:13.2px;align-items:baseline}
 .vr .big{font-weight:700;font-size:20px;color:var(--wh)}.vr .rec{display:flex;flex-wrap:wrap;gap:0 12px;min-width:0}.vr .rec a{color:var(--cya)}
+.ir{display:grid;grid-template-columns:19em 4.2em minmax(0,1fr);gap:4px 14px;padding:8px 0;border-top:1px solid rgba(196,238,214,.09);font-size:13.2px;align-items:baseline}
+.ir .big{font-weight:700;font-size:20px;color:var(--wh)}.ir a,#i-foot a{color:var(--cya)}.ih{margin:16px 0 4px;color:var(--soft);font-size:13px}
+@media (max-width:1100px){.ir{grid-template-columns:1fr 3.6em}.ir .what{grid-column:1/-1}}
 @media (max-width:1100px){.vr{grid-template-columns:2.4em 1fr 2.6em}.vr .what{grid-column:1/-1}.vr .rec{grid-column:1/-1}.judge{grid-template-columns:1fr}}
 .heads,.fold>summary{display:none}
 .panes>details{display:flex}.panes>details>section{flex:1}
@@ -166,6 +169,17 @@ why retire</pre><pre id="v-say"></pre></div>
  <div class="foot" id="v-foot"></div>
 </section>
 </details>
+<details class="fold" id="f-doors" open><summary>where visitors came from</summary>
+<section class="verdicts">
+ <div class="ph"><a href="https://raw.githubusercontent.com/connabyss/connabyss/insights/week.json">every morning</a> · <span id="i-day">…</span></div>
+ <div class="pt"><a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/insights.py">GitHub forgets visits after 14 days. We keep them.</a></div>
+ <div class="ih">views, last 7 days</div><div id="i-repos"></div>
+ <div class="ih">the sites that sent them, last 14 days</div><div id="i-refs"></div>
+ <div class="ih">did a front-door change move anything? (14 days before vs 14 days after)</div><div id="i-exp"></div>
+ <div class="ih">what first-timers told us brought them</div><div id="i-ans"></div>
+ <div class="foot" id="i-foot"></div>
+</section>
+</details>
 <details class="fold" id="f-bots" open><summary id="bots-sum">every robot</summary>
 <div class="bot" id="bot"></div>
 
@@ -186,7 +200,7 @@ const TERMS = [5, 208, 3475, 8174, 252965, 3648835, 72286092, 159329607, 2935782
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
-let live = null, room = null, verdicts = null, extra = {};
+let live = null, room = null, verdicts = null, insights = null, extra = {};
 const DAY = 864e5, MINSPAN = 15 * 6e4;
 let span = DAY, back = 0;  // the timeline shows [now - back - span, now - back]; zoom changes span, sliding changes back
 let geo = null, picked = null;  // the last drawing's layout and marks, for picking the mark nearest a tap  // extra: runs going right now, by id, from GitHub's API
@@ -557,8 +571,42 @@ function shop() {
     ` · ` + (v.retired.length ? `<span class="mag">${v.retired.length} let go</span>` : `<span class="dim">none let go yet (the earliest is 3 idle weeks in)</span>`) + ` · <a href="verdicts.json">the raw numbers</a>`;
 }
 
+
+// Where visitors came from (insights/week.json on connabyss/connabyss's insights branch, saved daily).
+function doors() {
+  const d = insights;
+  if (!d) return;
+  const IR = "https://raw.githubusercontent.com/connabyss/connabyss/insights/";
+  const short = r => r.split("/")[1], n = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
+  const site = f => /^google$/i.test(f) ? "https://www.google.com/search?q=connabyss" : /\./.test(f) ? "https://" + f : IR + "week.json";
+  $("i-day").textContent = "saved " + d.updated;
+  $("i-repos").innerHTML = d.repos.map(r => r.status && r.status !== "ok" && r.views7 == null
+    ? `<div class="ir"><a class="wh" href="${GH}${esc(r.repo)}">${esc(short(r.repo))}</a><span class="big">–</span><span class="what mag">${esc(r.status)}</span></div>`
+    : `<div class="ir"><a class="wh" href="${GH}${esc(r.repo)}">${esc(short(r.repo))}</a><a class="big" href="${IR}traffic/${esc(r.repo.replace("/", "__"))}.json" title="every day we've saved">${r.views7}</a>` +
+      `<span class="what"><span class="soft">${n(r.visitors14, "visitor")} in 14 days</span>` +
+      (r.pages14 && r.pages14[0] ? ` · <span class="dim">most read:</span> <a href="${GH.slice(0, -1)}${esc(r.pages14[0].path)}">${esc(r.pages14[0].path.split("/").slice(3).join("/") || "the front page")}</a>` : "") +
+      (r.status !== "ok" ? ` · <span class="mag">${esc(r.status)}</span>` : "") + `</span></div>`).join("");
+  $("i-refs").innerHTML = d.referrers14.length ? d.referrers14.map(r =>
+    `<div class="ir"><a class="wh" href="${esc(site(r.from))}">${esc(r.from)}</a><span class="big">${r.uniques}</span><span class="what"><span class="soft">${r.uniques === 1 ? "visitor" : "visitors"}, ${n(r.count, "view")}</span> <span class="dim">· to ${r.repos.map(short).map(esc).join(", ")}</span></span></div>`).join("")
+    : `<div class="ir"><span class="dim">none yet</span></div>`;
+  const tag = {moved: "cya", fewer: "mag"};
+  const ex = d.experiments.map(e =>
+    `<div class="ir"><a class="wh" href="${esc(e.url)}">${esc(short(e.repo))} #${e.number}</a><span class="big ${tag[e.state] || ""}">${e.after == null ? "–" : e.after}</span>` +
+    `<span class="what"><span class="${tag[e.state] || "soft"}">${esc(e.state)}</span>${e.before == null ? "" : ` <span class="dim">· visitors a day ${e.before} → ${e.after}</span>`} · <span class="soft">${esc(e.title)}</span>` +
+    (e.same_window.length ? ` <span class="dim">· ${e.same_window.length} other change${e.same_window.length > 1 ? "s" : ""} in the same weeks, so it's shared</span>` : "") + `</span></div>`).join("");
+  const wait = d.waiting.length ? `<div class="ir"><span class="dim">waiting</span><span class="big">${d.waiting.length}</span><span class="what">` +
+    d.waiting.slice(0, 3).map(e => `<a href="${esc(e.url)}">${esc(short(e.repo))} #${e.number}</a> <span class="dim">(verdict ${esc(e.verdict_on.slice(5))})</span>`).join(" · ") + `</span></div>` : "";
+  $("i-exp").innerHTML = ex + wait || `<div class="ir"><span class="dim">no front-door changes yet</span></div>`;
+  $("i-ans").innerHTML = d.answers.length ? d.answers.map(a =>
+    `<div class="ir"><a class="wh" href="${esc(a.url)}">@${esc(a.login)}</a><span class="dim">${esc(a.at.slice(5))}</span><span class="what soft">“${esc(a.said)}”</span></div>`).join("")
+    : `<div class="ir"><span class="dim">nobody yet</span><span></span><span class="what dim">first-time issues and pull requests get one optional question: what brought you here?</span></div>`;
+  $("i-foot").innerHTML = `views count everyone, us too · these are visits to the code on github.com (website visits aren't counted: GitHub Pages keeps no numbers) · <a href="${IR}week.json">the raw numbers</a> · <a href="https://github.com/connabyss/connabyss/tree/insights">every day we've kept</a> · ` +
+    `<a href="https://github.com/connabyss/connabyss/blob/main/LESSONS.md">what got past us, and the check that stops it coming back</a>`;
+}
+
 function load() {
   fetch("verdicts.json", {cache: "no-store"}).then(r => r.json()).then(d => { verdicts = d; shop(); }).catch(() => {});
+  fetch("https://raw.githubusercontent.com/connabyss/connabyss/insights/week.json", {cache: "no-store"}).then(r => r.json()).then(d => { insights = d; doors(); }).catch(() => {});
   fetch(RAW + "live.json", {cache: "no-store"}).then(r => r.json()).then(d => { live = d; all(); }).catch(() => {});
   fetch(RAW + "room.json", {cache: "no-store"}).then(r => r.json()).then(d => { room = d; robots(); heads(); }).catch(() => {});
 }
