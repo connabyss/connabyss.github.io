@@ -35,6 +35,8 @@ a:hover{text-decoration:underline;text-decoration-color:rgba(196,238,214,.5)}
 .top b{color:var(--mint);letter-spacing:.32em;font-size:16px}
 .dim{color:var(--dim)}.mag{color:var(--mag)}.cya{color:var(--cya)}.wh{color:var(--wh)}.soft{color:var(--soft)}
 #art{display:none;margin:14px -20px 0;line-height:0}#art.on{display:block}#art img{width:100%;height:auto;display:block}
+@media (min-width:761px){#art img{max-height:max(300px,calc(100vh - 400px));object-fit:cover;object-position:50% 100%}}  /* desktop: the timeline peeks above the fold; the caption at the bottom always shows */
+h1{margin:0;font:inherit}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #hero{position:relative;margin:0 -20px 0;min-height:360px}
 #hero svg{display:block}
 #hero .tk{font:12px "JetBrains Mono",monospace;fill:#5f9c80;text-anchor:middle}
@@ -87,8 +89,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .judge i{font-style:normal;color:var(--dim)}
 .vr{display:grid;grid-template-columns:2.6em 19em 3.2em minmax(0,1fr) minmax(12em,15em);gap:4px 14px;padding:9px 0;border-top:1px solid rgba(196,238,214,.09);font-size:13.2px;align-items:baseline}
 .vr .big{font-weight:700;font-size:20px;color:var(--wh)}.vr .rec{display:flex;flex-wrap:wrap;gap:0 12px;min-width:0}.vr .rec a{color:var(--cya)}
+.ir{display:grid;grid-template-columns:19em 4.2em minmax(0,1fr);gap:4px 14px;padding:8px 0;border-top:1px solid rgba(196,238,214,.09);font-size:13.2px;align-items:baseline}
+.ir .big{font-weight:700;font-size:20px;color:var(--wh)}.ir a,#i-foot a{color:var(--cya)}.ih{margin:16px 0 4px;color:var(--soft);font-size:13px}
+@media (max-width:1100px){.ir{grid-template-columns:1fr 3.6em}.ir .what{grid-column:1/-1}}
 @media (max-width:1100px){.vr{grid-template-columns:2.4em 1fr 2.6em}.vr .what{grid-column:1/-1}.vr .rec{grid-column:1/-1}.judge{grid-template-columns:1fr}}
 .heads,.fold>summary{display:none}
+.tabs{position:relative;display:flex;align-items:stretch;gap:2px;margin:18px 0 16px;border-bottom:1px solid rgba(196,238,214,.35);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tp{color:var(--dim);padding:10px 12px 10px 0;align-self:center}
+.tabs a{color:var(--soft);text-decoration:none;padding:10px 14px;border:1px solid transparent;border-bottom:0;flex:none}
+.tabs a:before{content:attr(data-n) ":";color:var(--dim)}
+.tabs a:hover{color:var(--wh);background:rgba(196,238,214,.07)}
+.tabs a[aria-selected=true]{color:var(--base);background:var(--mint);font-weight:700}
+.tabs a[aria-selected=true]:before{color:var(--base)}
+.panes.one{grid-template-columns:1fr}.panes.one>details{display:block}
+.panes.one .rows,.panes.one .key,.panes.one #t-line{max-width:940px}
+[hidden]{display:none!important}
+
 .panes>details{display:flex}.panes>details>section{flex:1}
 .short{display:none}
 @media (max-width:1100px){.panes{grid-template-columns:1fr}.pane{min-height:0}}
@@ -96,11 +113,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  .siege .r{grid-template-columns:2.2em 1fr 3.2em}.siege .r .said{display:none}.pt{font-size:19px}
  .wide,.long{display:none}.short{display:inline}
  .heads{display:block;margin:6px 0 14px}
+ .tabs{margin:10px -14px 14px;padding:0 14px}.tabs a{padding:13px 12px}.tabs .tp{display:none}
  .head{display:block;border-left:3px solid var(--bar);padding:11px 0 11px 10px;margin:4px 0;font-size:14px}
- .fold>summary{display:block;list-style:none;cursor:pointer;padding:12px 2px;border-top:1px solid rgba(196,238,214,.18);color:var(--soft);font-size:14px}
- .fold>summary::-webkit-details-marker{display:none}
- .fold>summary:before{content:"▸ ";color:var(--dim)}.fold[open]>summary:before{content:"▾ "}
- .fold[open]>summary{color:var(--wh)}
  .verdicts{margin:4px 0 14px;padding:14px 14px 10px}.zoom button{min-width:44px;height:40px}
  .panes{gap:0}.panes>details{display:block}.pane{margin:4px 0 14px}.bot{margin-top:6px}h2{margin-top:18px}}
 .co-tally{display:flex;gap:4px 20px;flex-wrap:wrap;margin:6px 0 14px;color:var(--dim);font-size:13px}.co-tally b{color:var(--wh);font-weight:500;font-size:17px;margin-right:6px}
@@ -114,14 +128,15 @@ i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint)}i.d-b{backgrou
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 <div class="top">
- <span><b>MACHINE ROOM</b><span class="wide"> &nbsp; <a class="dim" href="https://github.com/connabyss">connabyss</a><span class="dim">@room:~$</span> watch --last 24h</span></span>
+ <span><h1 style="display:inline"><b>MACHINE ROOM</b></h1><span class="wide"> &nbsp; <a class="dim" href="https://github.com/connabyss">connabyss</a><span class="dim">@room:~$</span> watch --last 24h</span></span>
  <span><span class="cya">●</span> live · <a id="count" href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json" title="the raw data">… runs</a> in the last 24 h<span class="wide"> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">every mark is one real run</a> · <span id="clock"></span></span></span>
 </div>
 <a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers that drew this picture: today's runs, failures and commits"><picture><source id="art-phone" type="image/webp" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-phone.webp"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-pulse.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/art.png" alt="Black Sun currents: today's runs and commits across Past Forever, Bite and Trawl, drawn as flowing light. Failures glow magenta." width="1680" height="760" onload="this.closest('a').classList.add('on')" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.closest('picture').querySelectorAll('source').forEach(x=>x.remove());this.src=this.src.split('?')[0].replace('art.png',matchMedia('(max-width:760px)').matches?'art-phone.png':'art.png')+'?r=1'}"></picture></a>
 <div class="legend artkey"><span class="long">the picture above: every thread is one bot run; every half hour the newest are laid on top and older days fade · <span class="soft">white passed</span> · <span class="mag">pink failed</span> · bright threads = commits · <a href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json">the numbers behind it</a> · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA: failed runs mutate it, outside PRs add permanent genes</a> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/art/paint.py">how it's painted</a></span><span class="short">every bot run, on a canvas that keeps its past · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA →</a></span></div>
 <div class="heads" id="heads"></div>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Machine Room sections"><span class="tp" aria-hidden="true">room:~$</span><a role="tab" href="#runs" data-p="f-runs">every run</a><a role="tab" href="#siege" data-p="f-siege">siege</a><a role="tab" href="#bite" data-p="f-bite">bite</a><a role="tab" href="#trawl" data-p="f-trawl">trawl</a><a role="tab" href="#verdicts" data-p="f-shop">verdicts</a><a role="tab" href="#visitors" data-p="f-doors">visitors</a><a role="tab" href="#robots" data-p="f-bots">robots</a><a role="tab" href="#company" data-p="f-seats">company</a></nav>
 <details class="fold" id="f-runs" open><summary>every run, last 24 h</summary>
 <div class="zoom" id="zoom"><button type="button" id="zin" aria-label="zoom in">+</button><button type="button" id="zout" aria-label="zoom out">−</button><button type="button" id="zall">all 24 h</button><span id="zspan">showing all 24 h</span><span class="long hint">scroll to zoom at the pointer · drag to slide · shift + drag a box to zoom into it · double-click for all 24 h · hover a mark to read it, click to open its run</span><span class="short hint">pinch or + to zoom, drag to slide</span></div>
 <div id="hero" tabindex="0" role="group" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Arrow keys move between runs, Enter opens one, plus and minus zoom, 0 shows all 24 hours."></div>
@@ -130,7 +145,7 @@ i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint)}i.d-b{backgrou
 </details>
 
 <div class="panes">
- <details class="fold" open><summary>Siege: loops thrown at Past Forever</summary>
+ <details class="fold" id="f-siege" open><summary>Siege: loops thrown at Past Forever</summary>
  <section class="pane siege" style="--bar:#de2878">
   <div class="ph"><a href="https://github.com/connabyss/past-forever/tree/main/siege">past-forever · siege</a> · <span id="s-when">…</span></div>
   <div class="pt" id="s-title"><a href="https://github.com/connabyss/past-forever/tree/main/siege">loops thrown at it</a></div>
@@ -138,7 +153,7 @@ i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint)}i.d-b{backgrou
   <div class="foot" id="s-foot"></div>
  </section>
  </details>
- <details class="fold" open><summary>Bite on our own pull requests</summary>
+ <details class="fold" id="f-bite" open><summary>Bite on our own pull requests</summary>
  <section class="pane bite" style="--bar:#28d6e2">
   <div class="ph"><a href="https://github.com/connabyss/bite">bite</a> · run on our own newest pull requests</div>
   <div class="pt"><a href="https://github.com/connabyss/bite#readme">does a test catch each change?</a></div>
@@ -147,7 +162,7 @@ i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint)}i.d-b{backgrou
   <div class="foot" id="b-foot"></div>
  </section>
  </details>
- <details class="fold" open><summary>Trawl's hunt for a(13)</summary>
+ <details class="fold" id="f-trawl" open><summary>Trawl's hunt for a(13)</summary>
  <section class="pane trawl" style="--bar:#c4eed6">
   <div class="ph"><a href="https://github.com/connabyss/trawl">trawl</a> · hunting a(13) of <a href="https://oeis.org/A343507">OEIS A343507</a></div>
   <div class="pt"><a href="https://oeis.org/A343507">12 terms known. 13th: open.</a></div>
@@ -174,6 +189,17 @@ why retire</pre><pre id="v-say"></pre></div>
  <div class="foot" id="v-foot"></div>
 </section>
 </details>
+<details class="fold" id="f-doors" open><summary>where visitors came from</summary>
+<section class="verdicts">
+ <div class="ph"><a href="https://raw.githubusercontent.com/connabyss/connabyss/insights/week.json">every morning</a> · <span id="i-day">…</span></div>
+ <div class="pt"><a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/insights.py">GitHub forgets visits after 14 days. We keep them.</a></div>
+ <div class="ih">views, last 7 days</div><div id="i-repos"></div>
+ <div class="ih">the sites that sent them, last 14 days</div><div id="i-refs"></div>
+ <div class="ih">did a front-door change move anything? (14 days before vs 14 days after)</div><div id="i-exp"></div>
+ <div class="ih">what first-timers told us brought them</div><div id="i-ans"></div>
+ <div class="foot" id="i-foot"></div>
+</section>
+</details>
 <details class="fold" id="f-seats" open><summary>the company: every job a real team has</summary>
 <section class="company">
  <div class="ph"><a href="seats.json">room/seats.json</a> · <span id="co-sum">…</span></div>
@@ -190,7 +216,7 @@ why retire</pre><pre id="v-say"></pre></div>
 <div id="list"><noscript><p>This page draws itself from <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json">live.json</a> and <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/room.json">room.json</a>, which needs JavaScript.</p></noscript></div>
 </details>
 <p class="end"><span class="long">A plain script draws this page from real GitHub data (no AI writes it): a GitHub Action reads every run every half hour (<a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">live.py</a>), and this page asks GitHub for runs that are going right now. A broken robot in Bite, Trawl or Past Forever gets an issue: the Machine Room files a <b>starter issue</b> (label machine-room) unless one already covers it, like the fuzzer's own. Fix it and it shows here with your name. A red check on a pull request isn't a broken robot: it's the check stopping a change before it reaches main, so it's drawn dim, not pink. Robots on CH's PC sleep when he does: gray, not red.</span><span class="short">A plain script draws this page from real GitHub data (no AI writes it). <a href="https://github.com/connabyss/connabyss.github.io/blob/HEAD/room/DESIGN.md">How it's laid out →</a></span></p>
-</div>
+</main>
 <script>
 "use strict";
 const RAW = "https://raw.githubusercontent.com/connabyss/connabyss/room/";
@@ -204,7 +230,7 @@ const TERMS = [5, 208, 3475, 8174, 252965, 3648835, 72286092, 159329607, 2935782
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
-let live = null, room = null, verdicts = null, extra = {};
+let live = null, room = null, verdicts = null, insights = null, extra = {};
 const DAY = 864e5, MINSPAN = 15 * 6e4;
 let span = DAY, back = 0;  // the timeline shows [now - back - span, now - back]; zoom changes span, sliding changes back
 let geo = null, picked = null;  // the last drawing's layout and marks, for picking the mark nearest a tap  // extra: runs going right now, by id, from GitHub's API
@@ -214,6 +240,39 @@ function ago(ms) { const m = Math.round(ms / 60000); return m < 1 ? "just now" :
 function short(t) { t = String(t || ""); return t.length > 28 ? t.slice(0, 27).trimEnd() + "…" : t; }
 function dur(s) { return s < 90 ? s + " s" : s < 5400 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h"; }
 
+// A run the snapshot (live.json) caught mid-run is only "running now" until we know better: GitHub's latest runs
+// (the poll) give its real result, and a snapshot older than 3 minutes that nobody has checked since says
+// "running when last checked" instead of pretending it's still going.
+function code(m, now) {
+  if (m[3] !== "r") return m[3];
+  if (done[m[5]]) return done[m[5]];
+  const at = Date.parse(live.at), repo = live.repos[m[4]];
+  if ((polled[repo] || 0) > at) return "u";  // GitHub's latest runs no longer list it as going
+  return now - at > 18e4 ? "u" : "r";
+}
+function said(m) {
+  const what = {p: "passed", f: "failed", c: "a check stopped this pull request", s: "skipped or canceled", r: "running now", u: `running as of ${asOf()} ET; open it for how it ended`}[m[3]];
+  return `${m[6]} · ${m[4].split("/")[1]} · ${et(new Date(m[0]), {hour: "numeric", minute: "2-digit"})} ET · ${dur(m[2])} · ${what}`;
+}
+function place(W) {  // the callout starts at its pin, or ends at it near the right edge, or slides inward with an elbow
+  const c = document.querySelector("#hero a.callout");
+  if (!c) return;
+  const t = c.querySelector("text"), x = +c.querySelector("circle").getAttribute("cx"), w = t.getComputedTextLength();
+  let tx = x, anchor = "start";
+  if (x + w > W - 6) { if (x - w >= 6) anchor = "end"; else tx = Math.max(6, W - 6 - w); }
+  t.setAttribute("x", tx); t.setAttribute("text-anchor", anchor);
+  c.querySelector(".elbow").setAttribute("x2", anchor === "end" ? x : Math.min(Math.max(x, tx), tx + w));
+}
+function ring() {  // the picked run's ring, moved in place (no redraw)
+  const r = document.getElementById("ring"), g = picked && geo && geo.marks.find(g => g[1][5] === picked[5]);
+  if (!r) return;
+  if (!g) { r.style.display = "none"; return; }
+  const [x, , y, h] = g;
+  Object.assign(r.style, {display: ""}); r.setAttribute("x", x - 6); r.setAttribute("y", y - h / 2 - 5); r.setAttribute("height", h + 10);
+}
+window.roomMarks = () => geo ? geo.marks.map(([x, m, y]) => ({x, y, id: m[5], code: m[3], label: said(m)})) : [];  // for tests
+function asOf() { return live ? et(new Date(Date.parse(live.at)), {hour: "numeric", minute: "2-digit"}) : "?"; }
+
 function allMarks(now) {
   // [time ms, lane, seconds, code, repo, run id, name]
   const out = [];
@@ -221,14 +280,17 @@ function allMarks(now) {
     const from = Date.parse(live.from);
     for (const m of live.runs) {
       if (extra[m[5]]) continue;
-      out.push([from + m[1] * 1000, m[0], m[2], m[3], live.repos[m[4]], m[5], live.names[m[6]]]);
+      out.push([from + m[1] * 1000, m[0], m[2], code(m, now), live.repos[m[4]], m[5], live.names[m[6]]]);
     }
   }
   for (const id in extra) { const x = extra[id]; out.push([x.t, x.lane, Math.max(1, (now - x.t) / 1000 | 0), "r", x.repo, x.id, x.name]); }
   return out.filter(m => m[0] >= now - 864e5 && m[0] <= now + 6e4);
 }
 
-function draw() {
+// Redraws wait for the next frame, so a burst of wheel or drag events costs one redraw, not dozens.
+let frame = 0;
+function draw() { if (!frame) frame = requestAnimationFrame(() => { frame = 0; drawNow(); }); }
+function drawNow() {
   const box = $("hero"), W = box.clientWidth || 360, phone = W < 760, now = Date.now();  // folded on a phone: still count the runs
   const H = phone ? 360 : 410, base = H - 12;
   const X0 = phone ? 14 : 270, X1 = W - (phone ? 46 : 160);
@@ -265,32 +327,36 @@ function draw() {
   for (const m of marks) if (m[3] === "f") fails++;
   const seen = marks.filter(m => m[0] >= v0 - 6e4 && m[0] <= v1 + 6e4);
   geo = {X0, X1, top, gap, v0, now, marks: seen.map(m => [X(m[0]), m])};
-  for (const m of seen) {
-    const x = X(m[0]).toFixed(1), y = top + m[1] * gap, h = 6 + Math.min(phone ? 30 : 38, 6 * Math.log2(1 + m[2] / 15));
-    const c = m[3], col = c === "p" ? "#c4eed6" : c === "f" ? "#de2878" : c === "r" ? "#28d6e2" : "#3e7c64";
-    const op = c === "p" ? .55 : c === "s" ? .6 : 1, w = c === "f" || c === "r" ? 2.4 : 1.6;
-    const what = {p: "passed", f: "failed", c: "a check stopped this pull request (doing its job)", s: "skipped or canceled", r: "running now"}[c];
-    const tip = `${m[6]} · ${m[4].split("/")[1]} · ${et(new Date(m[0]), {hour: "numeric", minute: "2-digit"})} ET · ${dur(m[2])} · ${what}`;
-    const on = picked && picked[5] === m[5];
-    s += `<a href="${GH}${esc(m[4])}/actions/runs/${m[5]}" tabindex="-1" aria-label="${esc(tip)}"><title>${esc(tip)}</title>` +
-         (on ? `<rect x="${x - 6}" y="${(y - h / 2 - 5).toFixed(1)}" width="12" height="${(h + 10).toFixed(1)}" rx="3" fill="none" stroke="#28d6e2" stroke-width="1.5"/>` : "") +
-         `<line class="m" x1="${x}" x2="${x}" y1="${(y - h / 2).toFixed(1)}" y2="${(y + h / 2).toFixed(1)}" stroke="${col}" stroke-opacity="${op}" stroke-width="${on ? 3 : w}"/></a>`;
+  // every mark of one colour and width goes into one path: ~5 shapes instead of ~2,000 links, so zooming and dragging
+  // stay smooth; the ring (below) moves on its own when a run is picked
+  const paths = {};
+  for (const g of geo.marks) {
+    const [x, m] = g, y = top + m[1] * gap, h = 6 + Math.min(phone ? 30 : 38, 6 * Math.log2(1 + m[2] / 15));
+    g.push(y, h);
+    const c = m[3], col = c === "p" ? "#c4eed6" : c === "f" ? "#de2878" : c === "r" ? "#28d6e2" : c === "u" ? "#7fb79c" : "#3e7c64";
+    const op = c === "p" ? .55 : c === "s" ? .6 : 1, w = c === "f" || c === "r" ? 2.4 : 1.6, k = col + " " + op + " " + w;
+    paths[k] = (paths[k] || "") + `M${x.toFixed(1)} ${(y - h / 2).toFixed(1)}V${(y + h / 2).toFixed(1)}`;
   }
+  for (const k in paths) { const [col, op, w] = k.split(" "); s += `<path class="m" d="${paths[k]}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${w}"/>`; }
+  s += `<rect id="ring" width="12" rx="3" fill="none" stroke="#28d6e2" stroke-width="1.5" style="display:none"/>`;
   // the Siege's last attack round, ringed on its lane, linked to what needs a person (or the board)
   if (live && live.siege && live.siege.attacks.length) {
     const at = live.siege.attacks, t = Date.parse(at[at.length - 1].at);
     if (t >= v0 && t <= v1) {
       const look = at.filter(a => a.issue), x = X(t), y = top;
       const href = look.length ? GH + "connabyss/past-forever/issues/" + look[look.length - 1].issue : GH + "connabyss/past-forever/tree/main/siege";
-      const right = !phone && x > W * .55, tx = phone ? X0 : right ? x - 8 : x + 8;
-      s += `<a href="${href}"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${y - 40}" stroke="#de2878"/>` +
-           `<text x="${tx}" y="${y - 46}" class="co" text-anchor="${right ? "end" : "start"}">${phone ? "" : esc(et(new Date(t), {hour: "numeric", minute: "2-digit"})) + " · "}Siege: ${at.length} random loops thrown at Past Forever` +
+      // the label hangs off its pin at every zoom; place() below sets its side once its real width is known
+      const ly = y - 46;
+      s += `<a href="${href}" class="callout"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${ly + 6}" stroke="#de2878"/>` +
+           `<line class="elbow" x1="${x}" x2="${x}" y1="${ly + 6}" y2="${ly + 6}" stroke="#de2878"/>` +
+           `<text x="${x}" y="${ly}" class="co">${phone ? "" : esc(et(new Date(t), {hour: "numeric", minute: "2-digit"})) + " · "}Siege: ${at.length} random loops thrown at Past Forever` +
            (look.length ? ` · <tspan fill="#de2878">${look.length} need${look.length > 1 ? "" : "s"} a look</tspan>` : "") + `</text></a>`;
     }
   }
   s += back === 0 ? `<line x1="${X1}" x2="${X1}" y1="${top - 40}" y2="${base - 22}" stroke="#c4eed6" stroke-opacity=".7"/><text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">now</text></svg>`
                   : `<text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">${esc(et(new Date(v1), {hour: "numeric", minute: "2-digit"}))} →</text></svg>`;
   box.innerHTML = s;
+  ring(); place(W);
   $("zspan").textContent = span >= DAY ? "showing all 24 h" : `showing ${span < 36e5 ? Math.round(span / 6e4) + " min" : (span / 36e5).toFixed(span < 6 * 36e5 ? 1 : 0).replace(/\.0$/, "") + " h"}, ${et(new Date(v0), {hour: "numeric", minute: "2-digit"})} to ${back ? et(new Date(v1), {hour: "numeric", minute: "2-digit"}) : "now"}`;
   $("zin").disabled = span <= MINSPAN; $("zout").disabled = $("zall").disabled = span >= DAY;
   $("count").textContent = marks.length.toLocaleString("en-US") + " runs";
@@ -397,7 +463,7 @@ function robots() {
 
 function all() { draw(); siege(); bite(); trawl(); heads(); shop(); }
 
-// Phones get three headline lines; the details sit in folds you tap open (DESIGN.md).
+// Phones get three headline lines; the details sit under the tabs (DESIGN.md).
 function heads() {
   const sg = live && live.siege, st = (sg && sg.stats) || {}, hu = live && live.hunt;
   let h = "";
@@ -405,15 +471,40 @@ function heads() {
   if (hu && hu.cleared_to) h += `<a class="head" style="--bar:#c4eed6" href="${live.hunt_issue ? GH + "connabyss/trawl/issues/" + live.hunt_issue : GH + "connabyss/trawl"}">Trawl · no a(13) below ${(hu.cleared_to / 1e12).toFixed(1)} trillion <span class="cya">→</span></a>`;
   if (room) {
     const broken = room.robots.filter(r => r.state === "broken");
-    h += `<a class="head" style="--bar:#28d6e2" href="#f-bots">${room.robots.length} robots · ${broken.length ? `<span class="mag">${broken.length} broken</span>` : "none broken"} <span class="cya">→</span></a>`;
+    h += `<a class="head" style="--bar:#28d6e2" href="#robots">${room.robots.length} robots · ${broken.length ? `<span class="mag">${broken.length} broken</span>` : "none broken"} <span class="cya">→</span></a>`;
     $("bots-sum").textContent = `all ${room.robots.length} robots`;
   }
   $("heads").innerHTML = h;
 }
 const PHONE = matchMedia("(max-width:760px)");
-function folds() { document.querySelectorAll("details.fold").forEach(d => { d.open = !PHONE.matches; }); }
-folds();
-PHONE.addEventListener("change", () => { folds(); all(); robots(); });
+// Tabs (CH 12-09): one section at a time, picked from a terminal-style tab bar; the hash names the tab.
+const TABS = [...document.querySelectorAll("#tabs a")], ALIAS = { pc: "robots", "f-seats": "company" };
+TABS.forEach((a, i) => a.dataset.n = i);
+function tab(name, focus) {
+  const pick = TABS.find(a => a.hash === "#" + (ALIAS[name] || name)) || TABS[0];
+  for (const a of TABS) {
+    const on = a === pick, d = $(a.dataset.p);
+    a.setAttribute("aria-selected", on); a.tabIndex = on ? 0 : -1; a.id = "tab-" + a.hash.slice(1);
+    a.setAttribute("aria-controls", a.dataset.p); d.setAttribute("role", "tabpanel"); d.setAttribute("aria-labelledby", a.id);
+    d.hidden = !on; d.open = true;
+  }
+  document.querySelector(".panes").classList.add("one");
+  document.querySelector(".panes").hidden = ![...document.querySelectorAll(".panes>details")].some(d => !d.hidden);
+  const bar = $("tabs"); if (pick.offsetLeft < bar.scrollLeft || pick.offsetLeft + pick.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = pick.offsetLeft - 14;  // sideways only: never scroll the page
+  if (focus) pick.focus();
+  all(); robots();
+  return pick;
+}
+tab(location.hash.slice(1));
+addEventListener("hashchange", () => { const p = tab(location.hash.slice(1)); if (["#pc", "#robots"].includes(location.hash) && location.hash !== p.hash) return; $("tabs").scrollIntoView({ block: "start" }); });
+TABS.forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", a.hash); tab(a.hash.slice(1)); }));
+$("tabs").addEventListener("keydown", e => {
+  const i = TABS.indexOf(document.activeElement); if (i < 0) return;
+  const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];
+  if (j == null) return; e.preventDefault();
+  const a = TABS[(j + TABS.length) % TABS.length]; history.replaceState(null, "", a.hash); tab(a.hash.slice(1), true);
+});
+PHONE.addEventListener("change", () => { all(); robots(); });
 document.querySelectorAll("details.fold").forEach(d => d.addEventListener("toggle", () => { if (d.open) { all(); robots(); } }));
 
 // Zoom and slide the timeline: wheel or pinch zooms around the pointer, a drag slides it, a tap picks the nearest
@@ -421,7 +512,7 @@ document.querySelectorAll("details.fold").forEach(d => d.addEventListener("toggl
 function zoomAt(f, px) {
   if (!geo) return;
   const frac = Math.min(1, Math.max(0, (px - geo.X0) / (geo.X1 - geo.X0)));
-  const t = geo.v0 + frac * span, ns = Math.min(DAY, Math.max(MINSPAN, span * f));
+  const t = geo.now - back - span + frac * span, ns = Math.min(DAY, Math.max(MINSPAN, span * f));
   back = geo.now - (t + (1 - frac) * ns); span = ns; draw();
 }
 function pickAt(px, py, hover) {
@@ -436,9 +527,9 @@ function pickAt(px, py, hover) {
 }
 // Pick one mark: ring it, and say what it was under the timeline (and, for a mouse, beside the pointer).
 function choose(m, verb) {
-  picked = m; draw();
+  picked = m; ring();
   if (!m) { $("pick").innerHTML = ""; tip.style.display = "none"; return; }
-  const what = {p: "passed", f: "failed", c: "a check stopped this pull request", s: "skipped or canceled", r: "running now"}[m[3]];
+  const what = {p: "passed", f: "failed", c: "a check stopped this pull request", s: "skipped or canceled", r: "running now", u: `running as of ${asOf()} ET; open it for how it ended`}[m[3]];
   const head = `<span class="wh">${esc(m[6])}</span> · ${esc(m[4].split("/")[1])} · ${esc(et(new Date(m[0]), {hour: "numeric", minute: "2-digit"}))} ET · ${esc(dur(m[2]))} · ` +
     `<span class="${m[3] === "f" ? "mag" : ""}">${what}</span>`;
   $("pick").innerHTML = head + ` · <a href="${GH}${esc(m[4])}/actions/runs/${m[5]}">${verb || "open the run"} →</a>`;
@@ -463,7 +554,7 @@ function step(dir, laneStep) {
   if (laneStep || !picked) next = row.reduce((b, r) => Math.abs(r[0] - at) < Math.abs(b[0] - at) ? r : b);
   else next = dir > 0 ? row.find(r => r[0] > at + .01) : [...row].reverse().find(r => r[0] < at - .01);
   if (!next) {  // ran off the edge of the view: slide half a view that way, if there's more day there
-    const before = back; back -= dir * span / 2; draw();
+    const before = back; back -= dir * span / 2; drawNow();
     if (back !== before) step(dir, 0);
     return;
   }
@@ -575,22 +666,62 @@ function shop() {
     ` · ` + (v.retired.length ? `<span class="mag">${v.retired.length} let go</span>` : `<span class="dim">none let go yet (the earliest is 3 idle weeks in)</span>`) + ` · <a href="verdicts.json">the raw numbers</a>`;
 }
 
+
+// Where visitors came from (insights/week.json on connabyss/connabyss's insights branch, saved daily).
+function doors() {
+  const d = insights;
+  if (!d) return;
+  const IR = "https://raw.githubusercontent.com/connabyss/connabyss/insights/";
+  const short = r => r.split("/")[1], n = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
+  const site = f => /^google$/i.test(f) ? "https://www.google.com/search?q=connabyss" : /\./.test(f) ? "https://" + f : IR + "week.json";
+  $("i-day").textContent = "saved " + d.updated;
+  $("i-repos").innerHTML = d.repos.map(r => r.status && r.status !== "ok" && r.views7 == null
+    ? `<div class="ir"><a class="wh" href="${GH}${esc(r.repo)}">${esc(short(r.repo))}</a><span class="big">–</span><span class="what mag">${esc(r.status)}</span></div>`
+    : `<div class="ir"><a class="wh" href="${GH}${esc(r.repo)}">${esc(short(r.repo))}</a><a class="big" href="${IR}traffic/${esc(r.repo.replace("/", "__"))}.json" title="every day we've saved">${r.views7}</a>` +
+      `<span class="what"><span class="soft">${n(r.visitors14, "visitor")} in 14 days</span>` +
+      (r.pages14 && r.pages14[0] ? ` · <span class="dim">most read:</span> <a href="${GH.slice(0, -1)}${esc(r.pages14[0].path)}">${esc(r.pages14[0].path.split("/").slice(3).join("/") || "the front page")}</a>` : "") +
+      (r.status !== "ok" ? ` · <span class="mag">${esc(r.status)}</span>` : "") + `</span></div>`).join("");
+  $("i-refs").innerHTML = d.referrers14.length ? d.referrers14.map(r =>
+    `<div class="ir"><a class="wh" href="${esc(site(r.from))}">${esc(r.from)}</a><span class="big">${r.uniques}</span><span class="what"><span class="soft">${r.uniques === 1 ? "visitor" : "visitors"}, ${n(r.count, "view")}</span> <span class="dim">· to ${r.repos.map(short).map(esc).join(", ")}</span></span></div>`).join("")
+    : `<div class="ir"><span class="dim">none yet</span></div>`;
+  const tag = {moved: "cya", fewer: "mag"};
+  const ex = d.experiments.map(e =>
+    `<div class="ir"><a class="wh" href="${esc(e.url)}">${esc(short(e.repo))} #${e.number}</a><span class="big ${tag[e.state] || ""}">${e.after == null ? "–" : e.after}</span>` +
+    `<span class="what"><span class="${tag[e.state] || "soft"}">${esc(e.state)}</span>${e.before == null ? "" : ` <span class="dim">· visitors a day ${e.before} → ${e.after}</span>`} · <span class="soft">${esc(e.title)}</span>` +
+    (e.same_window.length ? ` <span class="dim">· ${e.same_window.length} other change${e.same_window.length > 1 ? "s" : ""} in the same weeks, so it's shared</span>` : "") + `</span></div>`).join("");
+  const wait = d.waiting.length ? `<div class="ir"><span class="dim">waiting</span><span class="big">${d.waiting.length}</span><span class="what">` +
+    d.waiting.slice(0, 3).map(e => `<a href="${esc(e.url)}">${esc(short(e.repo))} #${e.number}</a> <span class="dim">(verdict ${esc(e.verdict_on.slice(5))})</span>`).join(" · ") + `</span></div>` : "";
+  $("i-exp").innerHTML = ex + wait || `<div class="ir"><span class="dim">no front-door changes yet</span></div>`;
+  $("i-ans").innerHTML = d.answers.length ? d.answers.map(a =>
+    `<div class="ir"><a class="wh" href="${esc(a.url)}">@${esc(a.login)}</a><span class="dim">${esc(a.at.slice(5))}</span><span class="what soft">“${esc(a.said)}”</span></div>`).join("")
+    : `<div class="ir"><span class="dim">nobody yet</span><span></span><span class="what dim">first-time issues and pull requests get one optional question: what brought you here?</span></div>`;
+  $("i-foot").innerHTML = `views count everyone, us too · these are visits to the code on github.com (website visits aren't counted: GitHub Pages keeps no numbers) · <a href="${IR}week.json">the raw numbers</a> · <a href="https://github.com/connabyss/connabyss/tree/insights">every day we've kept</a> · ` +
+    `<a href="https://github.com/connabyss/connabyss/blob/main/LESSONS.md">what got past us, and the check that stops it coming back</a>`;
+}
+
 function load() {
   fetch("verdicts.json", {cache: "no-store"}).then(r => r.json()).then(d => { verdicts = d; shop(); }).catch(() => {});
+  fetch("https://raw.githubusercontent.com/connabyss/connabyss/insights/week.json", {cache: "no-store"}).then(r => r.json()).then(d => { insights = d; doors(); }).catch(() => {});
   fetch(RAW + "live.json", {cache: "no-store"}).then(r => r.json()).then(d => { live = d; all(); }).catch(() => {});
   fetch(RAW + "room.json", {cache: "no-store"}).then(r => r.json()).then(d => { room = d; robots(); heads(); }).catch(() => {});
 }
 
 // Runs going right now: ask GitHub, one repo at a time, without a key (60 asks an hour is GitHub's limit, so one a
 // minute and a bit, and none while the tab is hidden).
+// One ask returns the newest runs, going and finished, so it also settles runs the snapshot caught mid-run.
 let turn = 0;
+const done = {}, polled = {};  // done: run id -> its finished result; polled: repo -> when GitHub last answered
 function poll() {
   if (document.hidden) return;
   const l = turn++ % 4, repo = LANES[l][2];
-  fetch(`https://api.github.com/repos/${repo}/actions/runs?status=in_progress&per_page=20`).then(r => r.ok ? r.json() : null).then(d => {
+  fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=30`).then(r => r.ok ? r.json() : null).then(d => {
     if (!d) return;
     for (const id in extra) if (extra[id].repo === repo) delete extra[id];
-    for (const r of d.workflow_runs || []) extra[r.id] = {id: r.id, repo, lane: l, name: r.name, t: Date.parse(r.run_started_at || r.created_at)};
+    for (const r of d.workflow_runs || []) {
+      if (r.status === "completed") done[r.id] = r.conclusion === "success" ? "p" : r.conclusion === "failure" ? (r.event === "pull_request" ? "c" : "f") : "s";
+      else extra[r.id] = {id: r.id, repo, lane: l, name: r.name, t: Date.parse(r.run_started_at || r.created_at)};
+    }
+    polled[repo] = Date.now();
     draw();
   }).catch(() => {});
 }
@@ -612,7 +743,7 @@ setInterval(() => { if (!document.hidden) art(); }, 2 * 6e4);
 setInterval(load, 10 * 6e4);
 setInterval(draw, 6e4);
 setInterval(poll, 75e3);
-setTimeout(poll, 1500);
+setTimeout(() => { poll(); poll(); poll(); poll(); }, 1500);  // a first look at all four lanes, then one a turn
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(all, 150); });
 
 // The company fold: room/seats.json, one dot per seat, each linking to its robot or its job post.
