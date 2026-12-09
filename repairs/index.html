@@ -95,12 +95,12 @@ tr.waiting td.s a,tr.waiting td.k{color:var(--red)}
 <figure class="ev">
 <div class="seam" style="--cut:50%">
 <img src="img/retroarch-tga-after.webp" alt="After: The same photo decoded right: a cream machine with orange lamps and digit wheels on a dark wood desk." width="1440" height="780" loading="eager">
-<div class="cut"><img src="img/retroarch-tga-before.webp" alt="Before: The Past Forever machine photo decoded wrong: grey, washed out, with blotchy see-through patches." width="1440" height="780" loading="eager"></div>
+<div class="cut"><img src="img/retroarch-tga-before.webp" alt="Before: The Past Forever machine photo decoded wrong: gray, washed out, with blotchy see-through patches." width="1440" height="780" loading="eager"></div>
 <div class="line" aria-hidden="true"></div>
 <input type="range" min="0" max="100" value="50" aria-label="Slide between before and after">
 </div>
 <figcaption><p><b>Before</b> RetroArch&#x27;s TGA reader, 16-bit color. 1,065,065 of 1,123,200 pixels wrong (checked against Pillow).</p><p><b>After</b> Same file, patched reader. 0 pixels wrong.</p></figcaption>
-<p class="what">RetroArch read 16-bit TGA pixels as grey plus see-through, so color art came out as a ghost. Test image: my own banner, saved as a 16-bit TGA and run through RetroArch&#x27;s real decoder from its main branch, before and after the patch. <a href="https://github.com/libretro/RetroArch/pull/20220">RetroArch pull request #20220</a>, merged.</p>
+<p class="what">RetroArch read 16-bit TGA pixels as gray plus see-through, so color art came out as a ghost. Test image: my own banner, saved as a 16-bit TGA and run through RetroArch&#x27;s real decoder from its main branch, before and after the patch. <a href="https://github.com/libretro/RetroArch/pull/20220">RetroArch pull request #20220</a>, merged.</p>
 </figure>
 
 <h2>The ledger</h2>
