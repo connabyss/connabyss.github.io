@@ -117,6 +117,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  .head{display:block;border-left:3px solid var(--bar);padding:11px 0 11px 10px;margin:4px 0;font-size:14px}
  .verdicts{margin:4px 0 14px;padding:14px 14px 10px}.zoom button{min-width:44px;height:40px}
  .panes{gap:0}.panes>details{display:block}.pane{margin:4px 0 14px}.bot{margin-top:6px}h2{margin-top:18px}}
+.co-tally{display:flex;gap:4px 20px;flex-wrap:wrap;margin:6px 0 14px;color:var(--dim);font-size:13px}.co-tally b{color:var(--wh);font-weight:500;font-size:17px;margin-right:6px}
+.co-grid{columns:5 210px;column-gap:22px}.co-grid section{break-inside:avoid;margin:0 0 14px;border-left:1px solid rgba(196,238,214,.18);padding-left:10px}
+.co-grid h3{font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--dim);margin:0 0 4px}.co-grid h3 span{color:var(--mint)}
+.co-grid ul{list-style:none;margin:0;padding:0;columns:auto}.co-grid li{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.6;margin:0;padding:0;border:0;font-size:13px}
+.co-grid li a{color:inherit;text-decoration:none;border-bottom:1px dotted #2d6b50}.co-grid .s-e,.co-grid .s-e a{color:var(--dim)}.co-grid .s-e a{border-bottom-style:dashed}.co-grid .s-b{color:var(--cya)}
+.co-grid li i,.co-key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle;position:relative;top:-1px;box-sizing:border-box;font-style:normal}
+i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint)}i.d-b{background:var(--cya)}i.d-e{border:1px dashed var(--dim)}
+.co-key{font-size:12px;color:var(--dim);margin:4px 0}.co-key i{margin-left:12px}.co-by{color:var(--cya)}
 </style>
 </head>
 <body>
@@ -128,7 +136,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers that drew this picture: today's runs, failures and commits"><picture><source id="art-phone" type="image/webp" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-phone.webp"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-pulse.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/art.png" alt="Black Sun currents: today's runs and commits across Past Forever, Bite and Trawl, drawn as flowing light. Failures glow magenta." width="1680" height="760" onload="this.closest('a').classList.add('on')" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.closest('picture').querySelectorAll('source').forEach(x=>x.remove());this.src=this.src.split('?')[0].replace('art.png',matchMedia('(max-width:760px)').matches?'art-phone.png':'art.png')+'?r=1'}"></picture></a>
 <div class="legend artkey"><span class="long">the picture above: every thread is one bot run; every half hour the newest are laid on top and older days fade · <span class="soft">white passed</span> · <span class="mag">pink failed</span> · bright threads = commits · <a href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json">the numbers behind it</a> · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA: failed runs mutate it, outside PRs add permanent genes</a> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/art/paint.py">how it's painted</a></span><span class="short">every bot run, on a canvas that keeps its past · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA →</a></span></div>
 <div class="heads" id="heads"></div>
-<nav class="tabs" id="tabs" role="tablist" aria-label="Machine Room sections"><span class="tp" aria-hidden="true">room:~$</span><a role="tab" href="#runs" data-p="f-runs">every run</a><a role="tab" href="#siege" data-p="f-siege">siege</a><a role="tab" href="#bite" data-p="f-bite">bite</a><a role="tab" href="#trawl" data-p="f-trawl">trawl</a><a role="tab" href="#verdicts" data-p="f-shop">verdicts</a><a role="tab" href="#visitors" data-p="f-doors">visitors</a><a role="tab" href="#robots" data-p="f-bots">robots</a></nav>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Machine Room sections"><span class="tp" aria-hidden="true">room:~$</span><a role="tab" href="#runs" data-p="f-runs">every run</a><a role="tab" href="#siege" data-p="f-siege">siege</a><a role="tab" href="#bite" data-p="f-bite">bite</a><a role="tab" href="#trawl" data-p="f-trawl">trawl</a><a role="tab" href="#verdicts" data-p="f-shop">verdicts</a><a role="tab" href="#visitors" data-p="f-doors">visitors</a><a role="tab" href="#robots" data-p="f-bots">robots</a><a role="tab" href="#company" data-p="f-seats">company</a></nav>
 <details class="fold" id="f-runs" open><summary>every run, last 24 h</summary>
 <div class="zoom" id="zoom"><button type="button" id="zin" aria-label="zoom in">+</button><button type="button" id="zout" aria-label="zoom out">−</button><button type="button" id="zall">all 24 h</button><span id="zspan">showing all 24 h</span><span class="long hint">scroll to zoom at the pointer · drag to slide · shift + drag a box to zoom into it · double-click for all 24 h · hover a mark to read it, click to open its run</span><span class="short hint">pinch or + to zoom, drag to slide</span></div>
 <div id="hero" tabindex="0" role="group" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Arrow keys move between runs, Enter opens one, plus and minus zoom, 0 shows all 24 hours."></div>
@@ -190,6 +198,16 @@ why retire</pre><pre id="v-say"></pre></div>
  <div class="ih">did a front-door change move anything? (14 days before vs 14 days after)</div><div id="i-exp"></div>
  <div class="ih">what first-timers told us brought them</div><div id="i-ans"></div>
  <div class="foot" id="i-foot"></div>
+</section>
+</details>
+<details class="fold" id="f-seats" open><summary>the company: every job a real team has</summary>
+<section class="company">
+ <div class="ph"><a href="seats.json">room/seats.json</a> · <span id="co-sum">…</span></div>
+ <div class="pt">Org chart of a one-person company</div>
+ <div class="dim">Every seat links to the robot doing the job, or to its job post if nobody has it yet. Build an open seat's robot and it lights up with your name.</div>
+ <div class="co-tally" id="co-tally"></div>
+ <div class="co-grid" id="co-grid"></div>
+ <div class="co-key"><i class="d-f"></i>filled <i class="d-p"></i>partly <i class="d-b"></i>being built now <i class="d-e"></i>open seat: a job post</div>
 </section>
 </details>
 <details class="fold" id="f-bots" open><summary id="bots-sum">every robot</summary>
@@ -460,7 +478,7 @@ function heads() {
 }
 const PHONE = matchMedia("(max-width:760px)");
 // Tabs (CH 12-09): one section at a time, picked from a terminal-style tab bar; the hash names the tab.
-const TABS = [...document.querySelectorAll("#tabs a")], ALIAS = { pc: "robots" };
+const TABS = [...document.querySelectorAll("#tabs a")], ALIAS = { pc: "robots", "f-seats": "company" };
 TABS.forEach((a, i) => a.dataset.n = i);
 function tab(name, focus) {
   const pick = TABS.find(a => a.hash === "#" + (ALIAS[name] || name)) || TABS[0];
@@ -727,6 +745,28 @@ setInterval(draw, 6e4);
 setInterval(poll, 75e3);
 setTimeout(() => { poll(); poll(); poll(); poll(); }, 1500);  // a first look at all four lanes, then one a turn
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(all, 150); });
+
+// The company fold: room/seats.json, one dot per seat, each linking to its robot or its job post.
+function company() {
+  fetch("seats.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
+    const by = {}, n = {filled: 0, partial: 0, building: 0, empty: 0};
+    for (const s of d.seats) { (by[s.dept] = by[s.dept] || []).push(s); n[s.status]++; }
+    const free = d.seats.filter(s => s.status === "filled" && (s.runs_on === "A" || s.runs_on === "PC")).length;
+    $("co-sum").textContent = `1 human · ${free} robots on the payroll at $0 · ${d.seats.length} seats`;
+    $("co-tally").innerHTML = `<span><b>${n.filled}</b>filled</span><span><b>${n.partial}</b>partly</span><span><b class="cya">${n.building}</b>being built</span><span><b>${n.empty}</b>open seats</span>`;
+    const dot = {filled: "f", partial: "p", building: "b", empty: "e"};
+    $("co-grid").innerHTML = d.depts.map(dep => {
+      const list = by[dep] || [], full = list.filter(s => s.status === "filled").length;
+      return `<section><h3>${esc(dep.toUpperCase())} <span>${full}/${list.length}</span></h3><ul>` + list.map(s => {
+        const href = s.status === "empty" ? (s.issue || "") : (s.link || "");
+        const tip = esc((s.note || "") + (s.status === "empty" && s.issue ? " · open: build it" : ""));
+        const name = esc(s.name) + (s.by ? ` <span class="co-by">@${esc(s.by)}</span>` : "");
+        return `<li class="s-${dot[s.status]}" title="${tip}"><i class="d-${dot[s.status]}"></i>${href ? `<a href="${esc(href)}">${name}</a>` : name}</li>`;
+      }).join("") + "</ul></section>";
+    }).join("");
+  }).catch(() => { $("co-sum").textContent = "couldn't load room/seats.json"; });
+}
+company();
 </script>
 </body>
 </html>

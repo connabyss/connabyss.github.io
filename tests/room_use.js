@@ -80,7 +80,7 @@ for (const width of [1440, 1280, 1024]) {
     const s2 = await shown(), f2 = await page.evaluate(() => document.activeElement.getAttribute("href"));
     s2 === "f-bite" && f2 === "#bite" ? ok("right arrow moves to the next tab") : bad(`right arrow: showing ${s2}, focus ${f2}`);
     await page.keyboard.press("End");
-    (await shown()) === "f-bots" ? ok("End jumps to the last tab (robots)") : bad("End didn't reach robots");
+    (await shown()) === "f-seats" ? ok("End jumps to the last tab (company)") : bad("End didn't reach company");
     const sel = await page.$$eval("#tabs [aria-selected=true]", es => es.length);
     sel === 1 ? ok("exactly one tab is marked picked for screen readers") : bad(`${sel} tabs marked picked`);
     await page.click("#tabs a[href='#runs']");

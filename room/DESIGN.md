@@ -13,11 +13,12 @@ This is the one design. New things fit into it. They don't add to the first phon
    - Trawl · no a(13) below X trillion → (the hunt)
    - N robots · K broken → (the robot list)
 
-**Everything else sits under one tab bar** (CH 12-09: "a lot of scrolling through a mess of beautiful data"). It goes right under the art's key line (under the 3 headlines on a phone) and looks like a terminal: `room:~$ 0:every run 1:siege 2:bite 3:trawl 4:verdicts 5:visitors 6:robots`. One section shows at a time. The picked tab is filled mint.
-- Each tab has a link: `/room/#runs`, `#siege`, `#bite`, `#trawl`, `#verdicts`, `#visitors`, `#robots` (`#pc` opens robots too). With no hash, "every run" shows.
+**Everything else sits under one tab bar** (CH 12-09: "a lot of scrolling through a mess of beautiful data"). It goes right under the art's key line (under the 3 headlines on a phone) and looks like a terminal: `room:~$ 0:every run 1:siege 2:bite 3:trawl 4:verdicts 5:visitors 6:robots 7:company`. One section shows at a time. The picked tab is filled mint.
+- Each tab has a link: `/room/#runs`, `#siege`, `#bite`, `#trawl`, `#verdicts`, `#visitors`, `#robots`, `#company` (`#pc` opens robots too, `#f-seats` opens company). With no hash, "every run" shows.
 - Keyboard: Tab reaches the picked tab; left and right arrows (Home, End) move between tabs and show them.
 - Phone: the bar scrolls sideways, every tab is at least 44 px tall, and picking a tab never scrolls the page.
 - A new section is a new tab at the end, never a new block on the page.
+- company (room/seats.json): one dot per seat, mint filled, ring partly, cyan being built, dashed dim open with its job post.
 
 **The run timeline zooms.** Desktop: wheel zooms at the pointer (a wheel already scrolling the page keeps scrolling it, and so does scrolling past the end of the zoom), drag slides, shift + drag a box zooms into it,
 double-click shows all 24 h, hover reads a mark beside the pointer and click opens its run. Keyboard: Tab to the timeline, arrow keys walk the runs (up and down change lanes), Enter opens one, + and − zoom, 0 shows all 24 h. The marks stay out of the Tab order, so Tab never has to walk 2,000 runs. Phone: pinch, drag, + and − buttons, and a
