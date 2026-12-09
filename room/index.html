@@ -71,6 +71,20 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
 .name{font-weight:700;color:var(--wh)}.broken .name{color:#f078aa}
 .what{color:var(--dim)}.note{grid-column:2;color:var(--cya)}.broken .note{color:var(--mag)}.asleep .note{color:#5a8270}
 .end{color:#5a8270;margin-top:26px;font-size:13px}
+#band{position:absolute;top:0;bottom:22px;background:rgba(40,214,226,.12);border-left:1px solid var(--cya);border-right:1px solid var(--cya);pointer-events:none;display:none}
+#hero{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}#hero.drag{cursor:grabbing}
+.zoom{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:12px;color:var(--dim);margin:2px 0 4px}
+.zoom button{font:700 13px "JetBrains Mono",monospace;color:var(--mint);background:rgba(5,22,14,.88);border:1px solid rgba(62,124,100,.7);border-radius:8px;min-width:40px;height:34px;padding:0 10px;cursor:pointer}
+.zoom button:hover{border-color:var(--mint)}.zoom button:disabled{opacity:.4;cursor:default}
+.zoom .hint{flex-basis:100%}
+#pick{min-height:1.5em;font-size:13px;margin:0 0 4px}#pick a{color:var(--cya)}
+.verdicts{background:rgba(5,22,14,.88);border:1px solid rgba(62,124,100,.55);border-radius:14px;padding:18px 20px 14px;margin:22px 0 0}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;font-size:13px;margin:6px 0 14px}
+.judge pre{margin:0;padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 "JetBrains Mono",monospace;color:var(--soft)}
+.judge i{font-style:normal;color:var(--dim)}
+.vr{display:grid;grid-template-columns:2.6em 19em 3.2em 1fr 12em;gap:4px 14px;padding:9px 0;border-top:1px solid rgba(196,238,214,.09);font-size:13.2px;align-items:baseline}
+.vr .big{font-weight:700;font-size:20px;color:var(--wh)}.vr .rec a{color:var(--cya);margin-right:10px;white-space:nowrap}
+@media (max-width:1100px){.vr{grid-template-columns:2.4em 1fr 2.6em}.vr .what{grid-column:1/-1}.vr .rec{grid-column:1/-1}.judge{grid-template-columns:1fr}}
 .heads,.fold>summary{display:none}
 .panes>details{display:flex}.panes>details>section{flex:1}
 .short{display:none}
@@ -84,6 +98,7 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
  .fold>summary::-webkit-details-marker{display:none}
  .fold>summary:before{content:"▸ ";color:var(--dim)}.fold[open]>summary:before{content:"▾ "}
  .fold[open]>summary{color:var(--wh)}
+ .verdicts{margin:4px 0 14px;padding:14px 14px 10px}.zoom button{min-width:44px;height:40px}
  .panes{gap:0}.panes>details{display:block}.pane{margin:4px 0 14px}.bot{margin-top:6px}h2{margin-top:18px}}
 </style>
 </head>
@@ -97,8 +112,10 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
 <div class="legend artkey"><span class="long">the picture above: every thread is one bot run; every half hour the newest are laid on top and older days fade · <span class="soft">white passed</span> · <span class="mag">pink failed</span> · bright threads = commits · <a href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json">the numbers behind it</a> · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA: failed runs mutate it, outside PRs add permanent genes</a> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/art/paint.py">how it's painted</a></span><span class="short">every bot run, on a canvas that keeps its past · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA →</a></span></div>
 <div class="heads" id="heads"></div>
 <details class="fold" id="f-runs" open><summary>every run, last 24 h</summary>
+<div class="zoom" id="zoom"><button type="button" id="zin" aria-label="zoom in">+</button><button type="button" id="zout" aria-label="zoom out">−</button><button type="button" id="zall">all 24 h</button><span id="zspan">showing all 24 h</span><span class="long hint">scroll to zoom at the pointer · drag to slide · shift + drag a box to zoom into it · double-click for all 24 h · hover a mark to read it, click to open its run</span><span class="short hint">pinch or + to zoom, drag to slide</span></div>
 <div id="hero" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Each mark links to its run."></div>
-<div class="legend">tall = long run · <span class="soft">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span> in 24 h)</span> · <span class="dim">▮ a check stopped a pull request, or skipped / canceled</span> · <span class="cya">▮ running now</span> · tap a mark for its run <span id="now"></span></div>
+<div class="legend">tall = long run · <span class="soft">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span> in 24 h)</span> · <span class="dim">▮ a check stopped a pull request, or skipped / canceled</span> · <span class="cya">▮ running now</span> · tap near a mark to pick it <span id="now"></span></div>
+<div id="pick" class="dim"></div>
 </details>
 
 <div class="panes">
@@ -130,6 +147,22 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
  </details>
 </div>
 
+<details class="fold" id="f-shop" open><summary>this week's verdicts: who keeps their job</summary>
+<section class="verdicts">
+ <div class="ph"><a href="verdicts.json">every Monday</a> · <span id="v-week">…</span></div>
+ <div class="pt"><a href="https://github.com/connabyss/past-forever/blob/main/examples/machine_judge.txt">does each robot keep its job?</a></div>
+ <div class="judge"><pre><span class="dim">the judge, in <a class="cya" href="https://github.com/connabyss/past-forever">Past Forever</a>:</span>
+input runs = 12    <i># times it ran this week</i>
+input moved = 0    <i># what it exists to move</i>
+input idle = 3     <i># weeks in a row of nothing</i>
+
+retire = runs > 0 and moved = 0 and idle > 2
+show retire
+why retire</pre><pre id="v-say"></pre></div>
+ <div id="v-rows"></div>
+ <div class="foot" id="v-foot"></div>
+</section>
+</details>
 <details class="fold" id="f-bots" open><summary id="bots-sum">every robot</summary>
 <div class="bot" id="bot"></div>
 
@@ -150,7 +183,10 @@ const TERMS = [5, 208, 3475, 8174, 252965, 3648835, 72286092, 159329607, 2935782
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
-let live = null, room = null, extra = {};  // extra: runs going right now, by id, from GitHub's API
+let live = null, room = null, verdicts = null, extra = {};
+const DAY = 864e5, MINSPAN = 15 * 6e4;
+let span = DAY, back = 0;  // the timeline shows [now - back - span, now - back]; zoom changes span, sliding changes back
+let geo = null, picked = null;  // the last drawing's layout and marks, for picking the mark nearest a tap  // extra: runs going right now, by id, from GitHub's API
 
 function et(t, opt) { return t.toLocaleTimeString("en-US", Object.assign({timeZone: "America/New_York", hour: "numeric"}, opt || {})).toLowerCase().replace(" ", " "); }
 function ago(ms) { const m = Math.round(ms / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 2880 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; }
@@ -176,7 +212,9 @@ function draw() {
   const H = phone ? 360 : 410, base = H - 12;
   const X0 = phone ? 14 : 200, X1 = W - (phone ? 46 : 160);
   const top = phone ? 92 : 122, gap = phone ? 66 : 62;
-  const X = t => X0 + (t - (now - 864e5)) / 864e5 * (X1 - X0);
+  span = Math.min(DAY, Math.max(MINSPAN, span)); back = Math.min(DAY - span, Math.max(0, back));
+  const v0 = now - back - span, v1 = now - back;
+  const X = t => X0 + (t - v0) / span * (X1 - X0);
   const r = phone ? 150 : Math.min(250, W * .16), cx = X1 + r + 8;  // the sun rises just past "now", never over a run
   let s = `<svg xmlns="${NS}" width="${W}" height="${H + 22}" role="img"><defs><clipPath id="cl"><rect width="${W}" height="${base}"/></clipPath></defs>`;
   s += `<g clip-path="url(#cl)"><circle cx="${cx - 4}" cy="${base}" r="${r}" fill="none" stroke="#de2878" stroke-width="2.5"/><circle cx="${cx + 4}" cy="${base}" r="${r}" fill="none" stroke="#28d6e2" stroke-width="2.5"/>` +
@@ -184,13 +222,15 @@ function draw() {
        `<rect x="${cx - r + 10}" y="${base - r * .14}" width="80" height="4" fill="#020806"/><rect x="${cx + r * .82}" y="${base - r * .42}" width="40" height="3" fill="#28d6e2"/></g>`;
   s += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#3e7c64"/>`;
   // hour ticks, CH's time (ET)
-  const step = (phone ? 6 : 3) * 36e5, first = Math.ceil((now - 864e5) / 36e5) * 36e5;
-  for (let t = first; t < now - 36e5; t += 36e5) {
-    const h = Number(et(new Date(t), {hour: "numeric", hour12: false}));
-    if (h % (step / 36e5)) continue;
-    if (X1 - X(t) < (phone ? 44 : 30)) continue;  // too close to "now": the labels would overlap
-    const x = X(t);
-    s += `<line x1="${x}" x2="${x}" y1="${top - 40}" y2="${base - 22}" stroke="#3e7c64" stroke-opacity=".35" stroke-dasharray="2 4"/><text x="${x}" y="${base + 18}" class="tk">${esc(et(new Date(t)))}</text>`;
+  // ticks in CH's time (ET), spaced so a handful fit whatever span is showing
+  const want = phone ? 4 : 8, steps = [5, 10, 15, 30, 60, 120, 180, 360].map(m => m * 6e4);
+  const step = steps.find(x => span / x <= want) || 6 * 36e5;
+  const offs = (() => { const d = new Date(now), e = Number(et(d, {hour: "numeric", hour12: false})) % 24; return ((d.getUTCHours() - e + 24) % 24) * 36e5; })();
+  for (let t = Math.ceil((v0 - offs) / step) * step + offs; t <= v1; t += step) {
+    if (back === 0 && X1 - X(t) < (phone ? 44 : 30)) continue;  // too close to "now": the labels would overlap
+    if (X(t) - X0 < 12) continue;
+    const x = X(t), lab = step < 36e5 ? et(new Date(t), {hour: "numeric", minute: "2-digit"}) : et(new Date(t));
+    s += `<line x1="${x}" x2="${x}" y1="${top - 40}" y2="${base - 22}" stroke="#3e7c64" stroke-opacity=".35" stroke-dasharray="2 4"/><text x="${x}" y="${base + 18}" class="tk">${esc(lab)}</text>`;
   }
   LANES.forEach((l, i) => {
     const y = top + i * gap;
@@ -201,20 +241,24 @@ function draw() {
   });
   const marks = allMarks(now);
   let fails = 0;
-  for (const m of marks) {
+  for (const m of marks) if (m[3] === "f") fails++;
+  const seen = marks.filter(m => m[0] >= v0 - 6e4 && m[0] <= v1 + 6e4);
+  geo = {X0, X1, top, gap, v0, now, marks: seen.map(m => [X(m[0]), m])};
+  for (const m of seen) {
     const x = X(m[0]).toFixed(1), y = top + m[1] * gap, h = 6 + Math.min(phone ? 30 : 38, 6 * Math.log2(1 + m[2] / 15));
     const c = m[3], col = c === "p" ? "#c4eed6" : c === "f" ? "#de2878" : c === "r" ? "#28d6e2" : "#3e7c64";
     const op = c === "p" ? .55 : c === "s" ? .6 : 1, w = c === "f" || c === "r" ? 2.4 : 1.6;
-    if (c === "f") fails++;
     const what = {p: "passed", f: "failed", c: "a check stopped this pull request (doing its job)", s: "skipped or canceled", r: "running now"}[c];
     const tip = `${m[6]} · ${m[4].split("/")[1]} · ${et(new Date(m[0]), {hour: "numeric", minute: "2-digit"})} ET · ${dur(m[2])} · ${what}`;
-    s += `<a href="${GH}${esc(m[4])}/actions/runs/${m[5]}"><title>${esc(tip)}</title><rect x="${x - 2.5}" y="${y - h / 2}" width="5" height="${h}" fill="transparent"/>` +
-         `<line class="m" x1="${x}" x2="${x}" y1="${(y - h / 2).toFixed(1)}" y2="${(y + h / 2).toFixed(1)}" stroke="${col}" stroke-opacity="${op}" stroke-width="${w}"/></a>`;
+    const on = picked && picked[5] === m[5];
+    s += `<a href="${GH}${esc(m[4])}/actions/runs/${m[5]}" aria-label="${esc(tip)}"><title>${esc(tip)}</title>` +
+         (on ? `<rect x="${x - 6}" y="${(y - h / 2 - 5).toFixed(1)}" width="12" height="${(h + 10).toFixed(1)}" rx="3" fill="none" stroke="#28d6e2" stroke-width="1.5"/>` : "") +
+         `<line class="m" x1="${x}" x2="${x}" y1="${(y - h / 2).toFixed(1)}" y2="${(y + h / 2).toFixed(1)}" stroke="${col}" stroke-opacity="${op}" stroke-width="${on ? 3 : w}"/></a>`;
   }
   // the Siege's last attack round, ringed on its lane, linked to what needs a person (or the board)
   if (live && live.siege && live.siege.attacks.length) {
     const at = live.siege.attacks, t = Date.parse(at[at.length - 1].at);
-    if (t >= now - 864e5) {
+    if (t >= v0 && t <= v1) {
       const look = at.filter(a => a.issue), x = X(t), y = top;
       const href = look.length ? GH + "connabyss/past-forever/issues/" + look[look.length - 1].issue : GH + "connabyss/past-forever/tree/main/siege";
       const right = !phone && x > W * .55, tx = phone ? X0 : right ? x - 8 : x + 8;
@@ -223,8 +267,11 @@ function draw() {
            (look.length ? ` · <tspan fill="#de2878">${look.length} need${look.length > 1 ? "" : "s"} a look</tspan>` : "") + `</text></a>`;
     }
   }
-  s += `<line x1="${X1}" x2="${X1}" y1="${top - 40}" y2="${base - 22}" stroke="#c4eed6" stroke-opacity=".7"/><text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">now</text></svg>`;
+  s += back === 0 ? `<line x1="${X1}" x2="${X1}" y1="${top - 40}" y2="${base - 22}" stroke="#c4eed6" stroke-opacity=".7"/><text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">now</text></svg>`
+                  : `<text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">${esc(et(new Date(v1), {hour: "numeric", minute: "2-digit"}))} →</text></svg>`;
   box.innerHTML = s;
+  $("zspan").textContent = span >= DAY ? "showing all 24 h" : `showing ${span < 36e5 ? Math.round(span / 6e4) + " min" : (span / 36e5).toFixed(span < 6 * 36e5 ? 1 : 0).replace(/\.0$/, "") + " h"}, ${et(new Date(v0), {hour: "numeric", minute: "2-digit"})} to ${back ? et(new Date(v1), {hour: "numeric", minute: "2-digit"}) : "now"}`;
+  $("zin").disabled = span <= MINSPAN; $("zout").disabled = $("zall").disabled = span >= DAY;
   $("count").textContent = marks.length.toLocaleString("en-US") + " runs";
   $("nfail").textContent = fails;
   $("clock").textContent = et(new Date(now), {hour: "numeric", minute: "2-digit"}) + " ET";
@@ -327,7 +374,7 @@ function robots() {
   $("list").innerHTML = list + "</ul>";
 }
 
-function all() { draw(); siege(); bite(); trawl(); heads(); }
+function all() { draw(); siege(); bite(); trawl(); heads(); shop(); }
 
 // Phones get three headline lines; the details sit in folds you tap open (DESIGN.md).
 function heads() {
@@ -348,7 +395,118 @@ folds();
 PHONE.addEventListener("change", () => { folds(); all(); robots(); });
 document.querySelectorAll("details.fold").forEach(d => d.addEventListener("toggle", () => { if (d.open) { all(); robots(); } }));
 
+// Zoom and slide the timeline: wheel or pinch zooms around the pointer, a drag slides it, a tap picks the nearest
+// mark in that lane (wide target, so thin marks are easy to hit) and shows a link to its run.
+function zoomAt(f, px) {
+  if (!geo) return;
+  const frac = Math.min(1, Math.max(0, (px - geo.X0) / (geo.X1 - geo.X0)));
+  const t = geo.v0 + frac * span, ns = Math.min(DAY, Math.max(MINSPAN, span * f));
+  back = geo.now - (t + (1 - frac) * ns); span = ns; draw();
+}
+function pickAt(px, py, hover) {
+  if (!geo) return null;
+  const lane = Math.round((py - geo.top) / geo.gap);
+  if (lane < 0 || lane >= LANES.length || Math.abs(py - (geo.top + lane * geo.gap)) > geo.gap * .6) { if (hover && picked) { picked = null; draw(); $("pick").innerHTML = ""; } return null; }
+  let best = null, bd = 28;  // up to 28 px either side counts as a hit
+  for (const [x, m] of geo.marks) if (m[1] === lane && Math.abs(x - px) < bd) { bd = Math.abs(x - px); best = m; }
+  if (hover && (best && best[5]) === (picked && picked[5])) return best;
+  picked = best; draw();
+  if (!best) { $("pick").innerHTML = ""; return null; }
+  const what = {p: "passed", f: "failed", c: "a check stopped this pull request", s: "skipped or canceled", r: "running now"}[best[3]];
+  $("pick").innerHTML = `<span class="wh">${esc(best[6])}</span> · ${esc(best[4].split("/")[1])} · ${esc(et(new Date(best[0]), {hour: "numeric", minute: "2-digit"}))} ET · ${esc(dur(best[2]))} · ` +
+    `<span class="${best[3] === "f" ? "mag" : ""}">${what}</span> · <a href="${GH}${esc(best[4])}/actions/runs/${best[5]}">${hover ? "click to open the run" : "open the run"} →</a>`;
+  return best;
+}
+(() => {
+  const box = $("hero"), pts = new Map();
+  let start = null, moved = false, pinch = null, band = null, go = 0;
+  const bandEl = document.createElement("div"); bandEl.id = "band";
+  const local = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  box.addEventListener("wheel", e => {
+    if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {  // sideways scroll slides
+      if (!geo) return; e.preventDefault(); back += e.deltaX / (geo.X1 - geo.X0) * span; draw(); return;
+    }
+    e.preventDefault(); zoomAt(Math.exp(e.deltaY * (e.ctrlKey ? .01 : .0018)), local(e)[0]);
+  }, {passive: false});
+  box.addEventListener("pointerdown", e => {
+    if (e.button) return;
+    pts.set(e.pointerId, local(e));
+    box.setPointerCapture(e.pointerId);
+    if (pts.size === 1) { start = {p: local(e), back, box: e.shiftKey && e.pointerType === "mouse"}; moved = false; }
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.abs(a[0] - b[0]) || 1, span}; moved = true; }
+  });
+  box.addEventListener("pointermove", e => {
+    if (!geo) return;
+    if (!pts.has(e.pointerId)) { if (e.pointerType === "mouse") { const [x, y] = local(e); pickAt(x, y, true); } return; }
+    pts.set(e.pointerId, local(e));
+    if (pts.size >= 2 && pinch) {
+      const [a, b] = [...pts.values()], d = Math.abs(a[0] - b[0]) || 1;
+      zoomAt((pinch.span * pinch.d / d) / span, (a[0] + b[0]) / 2); return;
+    }
+    if (!start) return;
+    const dx = local(e)[0] - start.p[0];
+    if (!moved && Math.abs(dx) < 8) return;
+    moved = true;
+    if (start.box) {  // shift + drag: draw the stretch of time to zoom into
+      const a = Math.max(geo.X0, Math.min(start.p[0], start.p[0] + dx)), z = Math.min(geo.X1, Math.max(start.p[0], start.p[0] + dx));
+      band = [a, z]; if (!bandEl.isConnected) box.appendChild(bandEl);
+      Object.assign(bandEl.style, {display: "block", left: a + "px", width: Math.max(1, z - a) + "px"}); return;
+    }
+    box.classList.add("drag");
+    back = start.back + dx / (geo.X1 - geo.X0) * span; draw();
+  });
+  const up = e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (!pts.size) {
+      box.classList.remove("drag");
+      if (band && e.type === "pointerup") {  // zoom so the box fills the timeline
+        const w = geo.X1 - geo.X0, t0 = geo.v0 + (band[0] - geo.X0) / w * span, t1 = geo.v0 + (band[1] - geo.X0) / w * span;
+        if (t1 - t0 > 1000) { span = Math.max(MINSPAN, t1 - t0); back = geo.now - t1 - (span - (t1 - t0)) / 2; draw(); }
+      } else if (start && !moved && e.type === "pointerup") {
+        const [x, y] = local(e), m = pickAt(x, y);
+        // a mouse already read it on hover, so a click opens it (after a beat, so a double-click can still reset)
+        if (m && e.pointerType === "mouse") { const u = GH + m[4] + "/actions/runs/" + m[5]; clearTimeout(go); go = setTimeout(() => { location.href = u; }, 280); }
+      }
+      band = null; bandEl.style.display = "none";
+      start = null;
+    } else { const p = [...pts.values()][0]; start = {p, back}; }
+  };
+  box.addEventListener("dblclick", e => { e.preventDefault(); clearTimeout(go); span = DAY; back = 0; draw(); });
+  box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !pts.size && picked) { picked = null; draw(); $("pick").innerHTML = ""; } });
+  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+  box.addEventListener("click", e => { if (e.target.closest("a") && e.detail) e.preventDefault(); });  // pointer taps pick; keyboard Enter still follows the link
+  $("zin").onclick = () => zoomAt(.5, geo ? geo.X1 - (geo.X1 - geo.X0) * .5 : 0);
+  $("zout").onclick = () => zoomAt(2, geo ? geo.X1 - (geo.X1 - geo.X0) * .5 : 0);
+  $("zall").onclick = () => { span = DAY; back = 0; draw(); };
+})();
+
+// This week's verdicts: what each robot moved, and what the Past Forever judge said (room/verdicts.json).
+function shop() {
+  const v = verdicts;
+  if (!v) return;
+  const nice = v.week.slice(5).replace(/^0/, "");
+  $("v-week").textContent = "week of " + nice;
+  const j = n => PLAY + encodeURIComponent(`# Should this robot keep its job?\ninput runs = ${n.week.runs}\ninput moved = ${n.week.moved}\ninput idle = ${n.idle_weeks}\n\nretire = runs > 0 and moved = 0 and idle > 2\nshow retire\nwhy retire\n`);
+  const f = v.machines[0];
+  $("v-say").innerHTML = `<span class="dim">${esc(f.name.toLowerCase())}, week of ${esc(nice)} (runs ${f.week.runs}, moved ${f.week.moved}, idle ${f.idle_weeks}):</span>\n<span class="wh">no</span>\nretire: ${esc(f.judge)}\n\n<span class="dim">a robot that ran 12 times and moved nothing for 3 weeks:</span>\n<span class="mag">yes</span>\nretire: runs (12) > 0, and moved (0) = 0, and idle (3) > 2`;
+  let h = "";
+  for (const m of v.machines) {
+    const w = m.week, out = w.runs > 0 && w.moved === 0 && m.idle_weeks > 2;
+    const name = m.where_url ? `<a class="wh" href="${esc(m.where_url)}">${esc(m.name)}</a>` : `<span class="wh">${esc(m.name)}</span>`;
+    const rec = m.receipts.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join("") + `<a href="${esc(j(m))}" title="open the judge in the playground with these numbers">rerun →</a>`;
+    h += `<div class="vr"><span class="dim">${String(m.no).padStart(3, "0")}</span><span>${name}<br><span class="dim">${esc(m.moves)} · ${esc(m.when)}</span></span>` +
+         `<span class="big">${w.moved}</span><span class="what"><span class="soft">${esc(w.what)}</span><br><span class="${out ? "mag" : "cya"}">${out ? "let go" : "keeps its job"}</span> <span class="dim">· ${esc(m.judge)}</span></span><span class="rec">${rec}</span></div>`;
+  }
+  $("v-rows").innerHTML = h;
+  $("v-foot").innerHTML = `the big number is what it moved this week, never a running total · ` +
+    (v.blueprints.length ? v.blueprints.map(b => `<a class="cya" href="${esc(b.pr)}">new robot pitched: ${esc(b.name)}</a>`).join(" · ") : `<span class="dim">no new robot pitched this week</span>`) +
+    ` · ` + (v.retired.length ? `<span class="mag">${v.retired.length} let go</span>` : `<span class="dim">none let go yet (the earliest is 3 idle weeks in)</span>`) + ` · <a href="verdicts.json">the raw numbers</a>`;
+}
+
 function load() {
+  fetch("verdicts.json", {cache: "no-store"}).then(r => r.json()).then(d => { verdicts = d; shop(); }).catch(() => {});
   fetch(RAW + "live.json", {cache: "no-store"}).then(r => r.json()).then(d => { live = d; all(); }).catch(() => {});
   fetch(RAW + "room.json", {cache: "no-store"}).then(r => r.json()).then(d => { room = d; robots(); heads(); }).catch(() => {});
 }

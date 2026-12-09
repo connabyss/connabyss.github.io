@@ -14,7 +14,11 @@ This is the one design. New things fit into it. They don't add to the first phon
    - N robots · K broken → (the robot list)
 
 **Phone: everything else sits behind a fold** (`<details class="fold">`, closed at load), one per section:
-every run in the last 24 h, Siege, Bite, Trawl, all robots. Then a one-line footer.
+every run in the last 24 h, Siege, Bite, Trawl, this week's verdicts (room/verdicts.json), all robots. Then a one-line footer.
+
+**The run timeline zooms.** Desktop: wheel zooms at the pointer, drag slides, shift + drag a box zooms into it,
+double-click shows all 24 h, hover reads a mark and click opens its run. Phone: pinch, drag, + and − buttons, and a
+tap picks the nearest mark in that lane (28 px either side), then its link opens the run.
 
 **Desktop (wider than 760 px):** the same sections with every fold open and no headlines. Desktop keeps
 the detail.
