@@ -19,14 +19,22 @@ for (const width of [1440, 1280, 1024]) {
   page.on("pageerror", e => errors.push(e.message));
   await page.goto(URL, { waitUntil: "networkidle" });
   await page.waitForTimeout(1500);
+  // retired wording stays retired (same list as connabyss/connabyss tests/test_wording.py)
+  const text = await page.evaluate(() => document.body.innerText + " " + [...document.querySelectorAll("[title],[aria-label],[alt]")].map(e => e.title + " " + e.getAttribute("aria-label") + " " + e.alt).join(" "));
+  const retired = [/top\s*=\s*midnight/i, /bottom\s*=\s*11\s*pm/i, /band of the hour/i].filter(r => r.test(text));
+  if (width === 1440) retired.length ? bad("retired wording is back on the page: " + retired.join(", ")) : ok("no retired wording on the page");
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   wide > 1 ? bad(`at ${width} px the page is ${wide} px wider than the window`) : ok(`no sideways scroll at ${width} px`);
   if (width !== 1440) { await page.close(); continue; }
 
   // Tab order: the timeline is one stop, not 2,000
-  const marks = await page.$$eval("#hero a line.m", l => l.length);
-  const tabbable = await page.$$eval("#hero a", as => as.filter(a => a.querySelector("line.m") && a.getAttribute("tabindex") !== "-1").length);
-  tabbable ? bad(`${tabbable} of ${marks} run marks are in the Tab order`) : ok(`${marks} run marks, none in the Tab order`);
+  const marks = await page.evaluate(() => roomMarks().length);
+  const stops = await page.$$eval("#hero a[href], #hero [tabindex]", es => es.filter(e => e.tabIndex >= 0).length);
+  stops > 8 ? bad(`${stops} Tab stops inside the timeline (${marks} runs)`) : ok(`${marks} run marks, ${stops} Tab stops in the timeline`);
+  // smooth: redrawing all the marks stays cheap (it was ~140 ms headless with one link per mark)
+  const ms = await page.evaluate(() => { const t = performance.now(); for (let i = 0; i < 10; i++) drawNow(); return (performance.now() - t) / 10; });
+  const nodes = await page.$$eval("#hero *", n => n.length);
+  ms > 40 || nodes > 400 ? bad(`timeline redraw is heavy: ${ms.toFixed(1)} ms, ${nodes} nodes`) : ok(`timeline redraw ${ms.toFixed(1)} ms, ${nodes} nodes`);
 
   // arrow keys pick runs
   await page.focus("#hero");
@@ -69,7 +77,7 @@ for (const width of [1440, 1280, 1024]) {
   // hover a mark: a note beside the pointer
   await page.evaluate(() => document.querySelector("#hero").scrollIntoView({ block: "center" }));  // the wheel test above moved the page
   await page.waitForTimeout(300);
-  const m = await page.$$eval("#hero a line.m", ls => { const r = ls[Math.floor(ls.length / 2)].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  const m = await page.evaluate(() => { const ms = roomMarks(), k = ms[Math.floor(ms.length / 2)], r = document.getElementById("hero").getBoundingClientRect(); return { x: r.left + k.x, y: r.top + k.y }; });
   await page.mouse.move(m.x, m.y);
   await page.waitForTimeout(300);
   const tip = await page.evaluate(() => { const e = document.querySelector("#tip"); if (!e) return { on: false }; const r = e.getBoundingClientRect(); return { on: getComputedStyle(e).display !== "none", x: r.left, y: r.top, text: e.innerText }; });
@@ -86,6 +94,24 @@ const small = await phone.$$eval("#heads .head, .fold > summary, .zoom button", 
 small.length ? bad("phone tap targets under 40 px tall: " + JSON.stringify(small)) : ok("phone headlines, folds and zoom buttons are tall enough to tap");
 const pw = await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 pw > 1 ? bad(`the phone page is ${pw} px wider than the screen`) : ok("no sideways scroll on a phone");
+
+// "running now" means GitHub says so now: a run the snapshot caught mid-run gets its real result from the poll,
+// and if GitHub can't be asked, it says "running as of <snapshot time>" instead (CH 12-09: stale "running now").
+for (const api of ["finished", "blocked"]) {
+  const pg = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const at = new Date(Date.now() - 50 * 60e3), from = new Date(at - 864e5);
+  await pg.route(/live\.json/, r => r.fulfill({ contentType: "application/json", body: JSON.stringify({
+    at: at.toISOString(), from: from.toISOString(), repos: ["connabyss/connabyss"], names: ["Stale tester"],
+    runs: [[3, 86400 - 120, 60, "r", 0, 777, 0]], commits: [] }) }));
+  await pg.route(/api\.github\.com/, r => api === "blocked" ? r.fulfill({ status: 403, body: "{}" }) : r.fulfill({
+    contentType: "application/json", body: JSON.stringify({ workflow_runs: [{ id: 777, status: "completed", conclusion: "success", event: "schedule", name: "Stale tester" }] }) }));
+  await pg.goto(URL, { waitUntil: "networkidle" });
+  await pg.waitForTimeout(2500);
+  const label = await pg.evaluate(() => (roomMarks().find(m => m.id === 777) || {}).label || "(no mark)");
+  const want = api === "finished" ? /passed/ : /running as of/;
+  !want.test(label) || /running now/.test(label) ? bad(`stale run (${api} poll) reads: ${label}`) : ok(`a stale snapshot run never says "running now" (${api} poll): ${label}`);
+  await pg.close();
+}
 
 await browser.close();
 if (errors.length) bad("page errors: " + errors.join("; "));
