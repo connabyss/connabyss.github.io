@@ -14,7 +14,7 @@ This is the one design. New things fit into it. They don't add to the first phon
    - N robots · K broken → (the robot list)
 
 **Phone: everything else sits behind a fold** (`<details class="fold">`, closed at load), one per section:
-every run in the last 24 h, Siege, Bite, Trawl, this week's verdicts (room/verdicts.json), all robots. Then a one-line footer.
+every run in the last 24 h, Siege, Bite, Trawl, this week's verdicts (room/verdicts.json), the company (room/seats.json: one dot per seat, mint filled, ring partly, cyan being built, dashed dim open with its job post), all robots. Then a one-line footer.
 
 **The run timeline zooms.** Desktop: wheel zooms at the pointer (a wheel already scrolling the page keeps scrolling it, and so does scrolling past the end of the zoom), drag slides, shift + drag a box zooms into it,
 double-click shows all 24 h, hover reads a mark beside the pointer and click opens its run. Keyboard: Tab to the timeline, arrow keys walk the runs (up and down change lanes), Enter opens one, + and − zoom, 0 shows all 24 h. The marks stay out of the Tab order, so Tab never has to walk 2,000 runs. Phone: pinch, drag, + and − buttons, and a

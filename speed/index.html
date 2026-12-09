@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--base:#0c2c1f;--mint:#c4eed6;--cya:#28d6e2;--mag:#de2878;--dim:#7fb79c;--wh:#f4fffa;--line:rgba(196,238,214,.18)}
+body{margin:0;background:var(--base);color:var(--mint);font:15px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 20px 40px}a{color:var(--cya)}.dim{color:var(--dim)}.wh{color:var(--wh)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:13px}
+.top b{letter-spacing:.32em;font-size:16px}h1{font-weight:500;font-size:22px;color:var(--wh);margin:22px 0 4px}
+h2{font-size:13px;letter-spacing:.14em;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:6px;margin:30px 0 10px;font-weight:500}
+svg{width:100%;height:auto;display:block}.ax{font:11px "JetBrains Mono",monospace;fill:#7fb79c}.nums{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.nums b{color:var(--wh);font-weight:500;font-size:18px;margin-right:6px}
+</style>
+<title>Speed chart · Trawl and Past Forever</title><meta name="description" content="Every merge to main is timed on a GitHub runner: Trawl against hand-written C and plain Python on a real research job, and the Past Forever engine on every example. Rerun it yourself."></head><body><div class="wrap">
+<div class="top"><span><b>SPEED</b> <span class="dim">connabyss@room:~$ chart --every-merge</span></span><a href="../room/">the Machine Room →</a></div>
+<h1>Speed chart</h1>
+<div class="dim">Every merge to main is timed on a GitHub runner, median of 3 runs. A pull request that makes the engine more than 10% slower than main fails its check. Every program must give the same answer, so a fast bug can't win. Click a point for its run.</div>
+<h2>TRAWL · THE A343507 SEARCH (ERDŐS #727), SAME JOB THREE WAYS</h2>
+<div class="nums" id="t-nums"></div><div id="t-chart"></div>
+<div class="dim">The job: <a href="https://oeis.org/A343507">A343507</a> with m = 10 over 40 million numbers. <a href="https://github.com/connabyss/trawl/blob/main/benchmarks/vs/a343507.c">C</a> · <a href="https://github.com/connabyss/trawl/blob/main/examples/a343507.trawl">Trawl</a> · <a href="https://github.com/connabyss/trawl/blob/main/benchmarks/a343507.py">Python</a> · rerun it: <code>python benchmarks/speed.py</code> · <a href="https://raw.githubusercontent.com/connabyss/trawl/speed/speed.json">raw data</a></div>
+<h2>PAST FOREVER · THE ENGINE ON EVERY EXAMPLE</h2>
+<div class="nums" id="p-nums"></div><div id="p-chart"></div>
+<div class="dim">Every program in <a href="https://github.com/connabyss/past-forever/tree/main/examples">examples/</a>, 3 times each, in one Node process · rerun it: <code>node bench/speed.js</code> · <a href="https://raw.githubusercontent.com/connabyss/past-forever/speed/speed.json">raw data</a></div>
+</div>
+<script>
+"use strict";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const COL = {c: "#f4fffa", trawl: "#28d6e2", python: "#7fb79c", forever: "#28d6e2"};
+const NAME = {c: "hand-written C", trawl: "Trawl, native", python: "plain Python", forever: "engine"};
+function chart(id, nums, repo, keys) {
+  fetch(`https://raw.githubusercontent.com/connabyss/${repo}/speed/speed.json`, {cache: "no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+    const pts = d.points.filter(p => p.seconds), last = pts[pts.length - 1];
+    document.getElementById(nums).innerHTML = keys.map(k => `<span><b style="color:${COL[k]}">${(+last.seconds[k]).toFixed(2)} s</b>${NAME[k]}</span>`).join("") +
+      (last.trawl_vs_c ? `<span>Trawl is ${last.trawl_vs_c}x C and ${last.python_vs_trawl}x faster than Python</span>` : "") +
+      `<span>${pts.length} merge${pts.length === 1 ? "" : "s"} timed</span>`;
+    const W = 960, H = 260, L = 50, R = 10, T = 12, B = 26;
+    const max = Math.max(...pts.flatMap(p => keys.map(k => p.seconds[k] || 0))) * 1.1 || 1;
+    const log = keys.includes("python");  // C, Trawl and Python span 25x: a log scale keeps all three readable
+    const lo = log ? Math.min(...pts.flatMap(p => keys.map(k => p.seconds[k] || max))) / 1.5 : 0;
+    const y = v => log ? T + (H - T - B) * (1 - Math.log(v / lo) / Math.log(max / lo)) : T + (H - T - B) * (1 - v / max);
+    const x = i => pts.length < 2 ? (L + W - R) / 2 : L + (W - L - R) * i / (pts.length - 1);
+    let g = "";
+    const ticks = log ? [0.1, 0.3, 1, 3, 10, 30, 100].filter(v => v > lo && v < max) : [0, max / 2, max].map(v => +v.toFixed(2));
+    for (const v of ticks) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(196,238,214,.12)"/><text class="ax" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v} s</text>`;
+    for (const k of keys) {
+      g += `<polyline fill="none" stroke="${COL[k]}" stroke-width="2" points="${pts.map((p, i) => `${x(i)},${y(p.seconds[k])}`).join(" ")}"/>`;
+      pts.forEach((p, i) => { g += `<a href="${esc(p.run || "#")}"><circle cx="${x(i)}" cy="${y(p.seconds[k])}" r="4" fill="${COL[k]}"><title>${esc(NAME[k])}: ${(+p.seconds[k]).toFixed(2)} s · ${esc((p.sha || "").slice(0, 7))} · ${esc(p.at)}</title></circle></a>`; });
+    }
+    g += `<text class="ax" x="${L}" y="${H - 6}">${esc(pts[0].at.slice(0, 10))}</text><text class="ax" x="${W - R}" y="${H - 6}" text-anchor="end">${esc(last.at.slice(0, 10))}</text>`;
+    document.getElementById(id).innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(keys.map(k => NAME[k]).join(", "))}: seconds per merge">${g}</svg>`;
+  }).catch(() => { document.getElementById(nums).innerHTML = `<span>No points yet: the first one lands on the next merge that touches the engine.</span>`; });
+}
+chart("t-chart", "t-nums", "trawl", ["c", "trawl", "python"]);
+chart("p-chart", "p-nums", "past-forever", ["forever"]);
+</script></body></html>

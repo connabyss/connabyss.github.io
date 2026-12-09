@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--base:#0c2c1f;--mint:#c4eed6;--cya:#28d6e2;--mag:#de2878;--dim:#7fb79c;--wh:#f4fffa;--line:rgba(196,238,214,.18)}
+body{margin:0;background:var(--base);color:var(--mint);font:15px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 20px 40px}a{color:var(--cya)}.dim{color:var(--dim)}.wh{color:var(--wh)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:13px}
+.top b{letter-spacing:.32em;font-size:16px}h1{font-weight:500;font-size:22px;color:var(--wh);margin:22px 0 4px}
+h2{font-size:13px;letter-spacing:.14em;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:6px;margin:30px 0 10px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:14px}.card img{width:100%;height:auto;display:block;border:0}.card summary{font-size:12px;cursor:pointer;margin-top:6px}.card pre{background:rgba(0,0,0,.25);padding:8px;font-size:11px;white-space:pre-wrap;word-break:break-all;margin:6px 0 0;color:var(--dim)}
+</style>
+<title>Earned cards · connabyss</title><meta name="description" content="Cards for people who got pull requests merged into Bite, Trawl or Past Forever. Drawn only from real merges, each linking to its proof. Put yours in your profile README."></head><body><div class="wrap">
+<div class="top"><span><b>CARDS</b> <span class="dim">connabyss@room:~$ cards --earned</span></span><a href="../room/">the Machine Room →</a></div>
+<h1>Earned cards</h1>
+<div class="dim">A card is drawn only from real merged pull requests in <a href="https://github.com/connabyss/bite">Bite</a>, <a href="https://github.com/connabyss/trawl">Trawl</a> or <a href="https://github.com/connabyss/past-forever">Past Forever</a>, and it links to them. Nobody hands them out. Copy the line under yours into your profile README. Broke Past Forever in the <a href="https://github.com/connabyss/past-forever/tree/main/siege">Siege</a>? Your attack card lives there.</div>
+<div class="grid" id="grid"></div>
+<p class="dim">Refreshed daily by a plain script (<a href="https://github.com/connabyss/connabyss.github.io/blob/main/.github/scripts/company.py">company.py</a>, no AI) · <a href="cards.json">raw data</a> · want one? <a href="https://connabyss.github.io/room/#f-seats">build an open seat's robot</a> or pick any starter issue.</p>
+</div>
+<script>
+"use strict";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+fetch("cards.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
+  document.getElementById("grid").innerHTML = d.cards.map(c => `<div class="card"><a href="${esc(c.proof)}"><img src="${esc(c.login)}.svg" width="600" height="150" alt="@${esc(c.login)}'s card: their merged pull requests" loading="lazy"></a><details><summary class="dim">copy the line for your README</summary><pre>[![@${esc(c.login)} on connabyss](${esc(c.svg)})](${esc(c.proof)})</pre></details></div>`).join("");
+});
+</script></body></html>
