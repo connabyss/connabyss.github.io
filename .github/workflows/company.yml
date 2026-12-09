@@ -6,7 +6,7 @@ on:
     - cron: "29 11 * * *"   # daily 11:29 UTC
   workflow_dispatch:
   pull_request:
-    paths: [".github/scripts/company.py", ".github/workflows/company.yml", "tests/test_company.py"]
+    paths: [".github/scripts/company.py", ".github/workflows/company.yml", "tests/test_company.py", "room/seats.json", "room/index.html"]
 permissions:
   contents: write
 concurrency:

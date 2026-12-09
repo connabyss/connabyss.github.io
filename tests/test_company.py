@@ -36,3 +36,15 @@ def test_every_open_seat_has_a_job_post_or_says_why():
     for s in seats:
         if s["status"] == "empty":
             assert co.ISSUE.match(s.get("issue", "")), f"{s['name']} is open but has no help-wanted issue"
+
+
+def test_every_seat_links_somewhere_real():
+    # CH 12-09: some seats had no link. Every seat links to its robot, its job post, or a "who runs it" note.
+    seats = json.loads((ROOT / "room" / "seats.json").read_text(encoding="utf-8"))["seats"]
+    page = (ROOT / "room" / "index.html").read_text(encoding="utf-8")
+    for s in seats:
+        href = s.get("issue") if s["status"] == "empty" else s.get("link")
+        assert href, f"{s['name']} has no link"
+        assert href.startswith(("https://", "#co-")), f"{s['name']}: {href}"
+        if href.startswith("#"):
+            assert f'id="{href[1:]}"' in page, f"{s['name']} points at {href}, which the page doesn't have"
