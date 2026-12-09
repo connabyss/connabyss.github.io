@@ -20,7 +20,7 @@ every run in the last 24 h, Siege, Bite, Trawl, this week's verdicts (room/verdi
 double-click shows all 24 h, hover reads a mark beside the pointer and click opens its run. Keyboard: Tab to the timeline, arrow keys walk the runs (up and down change lanes), Enter opens one, + and − zoom, 0 shows all 24 h. The marks stay out of the Tab order, so Tab never has to walk 2,000 runs. Phone: pinch, drag, + and − buttons, and a
 tap picks the nearest mark in that lane (28 px either side), then its link opens the run.
 
-**Desktop (wider than 760 px):** the same sections with every fold open and no headlines. Desktop keeps
+**Desktop (wider than 760 px):** the same sections with every fold open and no headlines. The art is capped at the window height minus 400 px (cropped from the top, so its caption always shows), so the top of the run timeline peeks above the fold on a 1440 × 900 laptop. Runs marked "running now" are ones GitHub reports as going right now; a run the snapshot caught mid-run says "running as of HH:MM" until the poll confirms how it ended. Desktop keeps
 the detail.
 
 ## Limits (CI checks them: `tests/room_phone.js`)
