@@ -43,6 +43,8 @@ a:hover{text-decoration:underline;text-decoration-color:rgba(196,238,214,.5)}
 #hero .co{font:12.5px "JetBrains Mono",monospace;fill:var(--mint)}
 #hero a:hover line.m{stroke-opacity:1!important;stroke-width:3}
 .legend{font-size:12px;color:var(--dim);margin:2px 0 18px}
+.artkey{margin:10px 0 6px}
+.key{font-size:12px;margin:-6px 0 10px}
 .panes{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:22px}
 .pane{background:rgba(5,22,14,.88);border:1px solid rgba(62,124,100,.55);border-radius:14px;padding:18px 20px 16px 24px;position:relative;min-height:400px;display:flex;flex-direction:column}
 .pane:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:2px;background:var(--bar)}
@@ -69,34 +71,55 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
 .name{font-weight:700;color:var(--wh)}.broken .name{color:#f078aa}
 .what{color:var(--dim)}.note{grid-column:2;color:var(--cya)}.broken .note{color:var(--mag)}.asleep .note{color:#5a8270}
 .end{color:#5a8270;margin-top:26px;font-size:13px}
+.heads,.fold>summary{display:none}
+.panes>details{display:flex}.panes>details>section{flex:1}
+.short{display:none}
 @media (max-width:1100px){.panes{grid-template-columns:1fr}.pane{min-height:0}}
 @media (max-width:760px){body{font-size:14px}.wrap{padding:16px 14px 30px}#hero{margin:6px -14px 0}#art{margin:10px -14px 0}.rows{font-size:12.4px}
- .siege .r{grid-template-columns:2.2em 1fr 3.2em}.siege .r .said{display:none}.pt{font-size:19px}}
+ .siege .r{grid-template-columns:2.2em 1fr 3.2em}.siege .r .said{display:none}.pt{font-size:19px}
+ .wide,.long{display:none}.short{display:inline}
+ .heads{display:block;margin:6px 0 14px}
+ .head{display:block;border-left:3px solid var(--bar);padding:3px 0 3px 10px;margin:8px 0;font-size:14px}
+ .fold>summary{display:block;list-style:none;cursor:pointer;padding:12px 2px;border-top:1px solid rgba(196,238,214,.18);color:var(--soft);font-size:14px}
+ .fold>summary::-webkit-details-marker{display:none}
+ .fold>summary:before{content:"▸ ";color:var(--dim)}.fold[open]>summary:before{content:"▾ "}
+ .fold[open]>summary{color:var(--wh)}
+ .panes{gap:0}.panes>details{display:block}.pane{margin:4px 0 14px}.bot{margin-top:6px}h2{margin-top:18px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="top">
- <span><b>MACHINE ROOM</b> &nbsp; <a class="dim" href="https://github.com/connabyss">connabyss</a><span class="dim">@room:~$</span> watch --last 24h</span>
- <span><span class="cya">●</span> live · <a id="count" href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json" title="the raw data">… runs</a> in the last 24 h · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">every mark is one real run</a> · <span id="clock"></span></span>
+ <span><b>MACHINE ROOM</b><span class="wide"> &nbsp; <a class="dim" href="https://github.com/connabyss">connabyss</a><span class="dim">@room:~$</span> watch --last 24h</span></span>
+ <span><span class="cya">●</span> live · <a id="count" href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json" title="the raw data">… runs</a> in the last 24 h<span class="wide"> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">every mark is one real run</a> · <span id="clock"></span></span></span>
 </div>
 <a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers that drew this picture: today's runs, failures and commits"><picture><source id="art-phone" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-phone.png"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-pulse.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/art.png" alt="Black Sun currents: today's runs and commits across Past Forever, Bite and Trawl, drawn as flowing light. Failures glow magenta." width="1680" height="760" onload="this.closest('a').classList.add('on')"></picture></a>
-<div id="hero" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl and the house. Each mark links to its run."></div>
-<div class="legend">tall = long run · <span class="soft">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span>)</span> · <span class="dim">▮ skipped / cancelled</span> · <span class="cya">▮ running now</span> · tap a mark for its run <span id="now"></span></div>
+<div class="legend artkey"><span class="long">the picture above: every thread is one bot run; every half hour the newest are laid on top and older days fade · <span class="soft">white passed</span> · <span class="mag">pink failed</span> · bright threads = commits · <a href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json">the numbers behind it</a> · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA: failed runs mutate it, outside PRs add permanent genes</a> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/art/paint.py">how it's painted</a></span><span class="short">every bot run, on a canvas that keeps its past · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA →</a></span></div>
+<div class="heads" id="heads"></div>
+<details class="fold" id="f-runs" open><summary>every run, last 24 h</summary>
+<div id="hero" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Each mark links to its run."></div>
+<div class="legend">tall = long run · <span class="soft">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span> in 24 h)</span> · <span class="dim">▮ a check stopped a pull request, or skipped / canceled</span> · <span class="cya">▮ running now</span> · tap a mark for its run <span id="now"></span></div>
+</details>
 
 <div class="panes">
+ <details class="fold" open><summary>Siege: loops thrown at Past Forever</summary>
  <section class="pane siege" style="--bar:#de2878">
   <div class="ph"><a href="https://github.com/connabyss/past-forever/tree/main/siege">past-forever · siege</a> · <span id="s-when">…</span></div>
   <div class="pt" id="s-title"><a href="https://github.com/connabyss/past-forever/tree/main/siege">loops thrown at it</a></div>
   <div class="rows" id="s-rows"></div>
   <div class="foot" id="s-foot"></div>
  </section>
+ </details>
+ <details class="fold" open><summary>Bite on our own pull requests</summary>
  <section class="pane bite" style="--bar:#28d6e2">
-  <div class="ph"><a href="https://github.com/connabyss/bite">bite</a> · fixes put on trial · newest pull requests</div>
-  <div class="pt"><a href="https://github.com/connabyss/bite#readme">does a test notice?</a></div>
+  <div class="ph"><a href="https://github.com/connabyss/bite">bite</a> · run on our own newest pull requests</div>
+  <div class="pt"><a href="https://github.com/connabyss/bite#readme">does a test catch each change?</a></div>
+  <div class="key dim">each ✓ = one change taken out, and a test failed · – = skipped</div>
   <div class="rows" id="b-rows"></div>
   <div class="foot" id="b-foot"></div>
  </section>
+ </details>
+ <details class="fold" open><summary>Trawl's hunt for a(13)</summary>
  <section class="pane trawl" style="--bar:#c4eed6">
   <div class="ph"><a href="https://github.com/connabyss/trawl">trawl</a> · hunting a(13) of <a href="https://oeis.org/A343507">OEIS A343507</a></div>
   <div class="pt"><a href="https://oeis.org/A343507">12 terms known. 13th: open.</a></div>
@@ -104,12 +127,15 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
   <div class="rows" id="t-rows"></div>
   <div class="foot" id="t-foot"></div>
  </section>
+ </details>
 </div>
 
+<details class="fold" id="f-bots" open><summary id="bots-sum">every robot</summary>
 <div class="bot" id="bot"></div>
 
 <div id="list"><noscript><p>This page draws itself from <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json">live.json</a> and <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/room.json">room.json</a>, which needs JavaScript.</p></noscript></div>
-<p class="end">Built from real data, no AI: a GitHub Action reads every run every half hour (<a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">live.py</a>), and this page asks GitHub for runs that are going right now. A broken robot in Bite, Trawl or Past Forever files itself as a <b>good first issue</b>; fix it and it shows here with your name. Robots on CH's PC sleep when he does: grey, not red.</p>
+</details>
+<p class="end"><span class="long">A plain script draws this page from real GitHub data (no AI writes it): a GitHub Action reads every run every half hour (<a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">live.py</a>), and this page asks GitHub for runs that are going right now. A broken robot in Bite, Trawl or Past Forever gets an issue: the Machine Room files a <b>starter issue</b> (label machine-room) unless one already covers it, like the fuzzer's own. Fix it and it shows here with your name. A red check on a pull request isn't a broken robot: it's the check stopping a change before it reaches main, so it's drawn dim, not pink. Robots on CH's PC sleep when he does: gray, not red.</span><span class="short">A plain script draws this page from real GitHub data (no AI writes it). <a href="https://github.com/connabyss/connabyss.github.io/blob/HEAD/room/DESIGN.md">How it's laid out →</a></span></p>
 </div>
 <script>
 "use strict";
@@ -119,7 +145,7 @@ const PLAY = "https://connabyss.github.io/past-forever/#code=";
 const LANES = [["PAST FOREVER", "loops attacked, proved, checked", "connabyss/past-forever"],
                ["BITE", "fix claims put on trial", "connabyss/bite"],
                ["TRAWL", "terms hunted, engines compared", "connabyss/trawl"],
-               ["THE HOUSE", "profile, site, the room itself", "connabyss/connabyss"]];
+               ["PROFILE & SITE", "the profile, this site, this page", "connabyss/connabyss"]];
 const TERMS = [5, 208, 3475, 8174, 252965, 3648835, 72286092, 159329607, 2935782889, 19295451536, 91328826321, 1490709825264];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const $ = id => document.getElementById(id);
@@ -146,22 +172,23 @@ function allMarks(now) {
 }
 
 function draw() {
-  const box = $("hero"), W = box.clientWidth, phone = W < 760, now = Date.now();
+  const box = $("hero"), W = box.clientWidth || 360, phone = W < 760, now = Date.now();  // folded on a phone: still count the runs
   const H = phone ? 360 : 410, base = H - 12;
   const X0 = phone ? 14 : 200, X1 = W - (phone ? 46 : 160);
   const top = phone ? 92 : 122, gap = phone ? 66 : 62;
   const X = t => X0 + (t - (now - 864e5)) / 864e5 * (X1 - X0);
-  const r = phone ? 150 : Math.min(250, W * .16), cx = X1 + (phone ? 40 : 12);
+  const r = phone ? 150 : Math.min(250, W * .16), cx = X1 + r + 8;  // the sun rises just past "now", never over a run
   let s = `<svg xmlns="${NS}" width="${W}" height="${H + 22}" role="img"><defs><clipPath id="cl"><rect width="${W}" height="${base}"/></clipPath></defs>`;
   s += `<g clip-path="url(#cl)"><circle cx="${cx - 4}" cy="${base}" r="${r}" fill="none" stroke="#de2878" stroke-width="2.5"/><circle cx="${cx + 4}" cy="${base}" r="${r}" fill="none" stroke="#28d6e2" stroke-width="2.5"/>` +
-       `<circle cx="${cx}" cy="${base}" r="${r}" fill="#020806"/><rect x="${cx - r - 14}" y="${base - r * .3}" width="46" height="3" fill="#de2878" opacity=".6"/>` +
-       `<rect x="${cx - r - 4}" y="${base - r * .14}" width="80" height="4" fill="#020806"/><rect x="${cx + r * .82}" y="${base - r * .42}" width="40" height="3" fill="#28d6e2"/></g>`;
+       `<circle cx="${cx}" cy="${base}" r="${r}" fill="#020806"/><rect x="${cx - r + 6}" y="${base - r * .3}" width="46" height="3" fill="#de2878" opacity=".6"/>` +
+       `<rect x="${cx - r + 10}" y="${base - r * .14}" width="80" height="4" fill="#020806"/><rect x="${cx + r * .82}" y="${base - r * .42}" width="40" height="3" fill="#28d6e2"/></g>`;
   s += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#3e7c64"/>`;
   // hour ticks, CH's time (ET)
   const step = (phone ? 6 : 3) * 36e5, first = Math.ceil((now - 864e5) / 36e5) * 36e5;
   for (let t = first; t < now - 36e5; t += 36e5) {
     const h = Number(et(new Date(t), {hour: "numeric", hour12: false}));
     if (h % (step / 36e5)) continue;
+    if (X1 - X(t) < (phone ? 44 : 30)) continue;  // too close to "now": the labels would overlap
     const x = X(t);
     s += `<line x1="${x}" x2="${x}" y1="${top - 40}" y2="${base - 22}" stroke="#3e7c64" stroke-opacity=".35" stroke-dasharray="2 4"/><text x="${x}" y="${base + 18}" class="tk">${esc(et(new Date(t)))}</text>`;
   }
@@ -179,7 +206,7 @@ function draw() {
     const c = m[3], col = c === "p" ? "#c4eed6" : c === "f" ? "#de2878" : c === "r" ? "#28d6e2" : "#3e7c64";
     const op = c === "p" ? .55 : c === "s" ? .6 : 1, w = c === "f" || c === "r" ? 2.4 : 1.6;
     if (c === "f") fails++;
-    const what = {p: "passed", f: "failed", s: "skipped or cancelled", r: "running now"}[c];
+    const what = {p: "passed", f: "failed", c: "a check stopped this pull request (doing its job)", s: "skipped or canceled", r: "running now"}[c];
     const tip = `${m[6]} · ${m[4].split("/")[1]} · ${et(new Date(m[0]), {hour: "numeric", minute: "2-digit"})} ET · ${dur(m[2])} · ${what}`;
     s += `<a href="${GH}${esc(m[4])}/actions/runs/${m[5]}"><title>${esc(tip)}</title><rect x="${x - 2.5}" y="${y - h / 2}" width="5" height="${h}" fill="transparent"/>` +
          `<line class="m" x1="${x}" x2="${x}" y1="${(y - h / 2).toFixed(1)}" y2="${(y + h / 2).toFixed(1)}" stroke="${col}" stroke-opacity="${op}" stroke-width="${w}"/></a>`;
@@ -192,7 +219,7 @@ function draw() {
       const href = look.length ? GH + "connabyss/past-forever/issues/" + look[look.length - 1].issue : GH + "connabyss/past-forever/tree/main/siege";
       const right = !phone && x > W * .55, tx = phone ? X0 : right ? x - 8 : x + 8;
       s += `<a href="${href}"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${y - 40}" stroke="#de2878"/>` +
-           `<text x="${tx}" y="${y - 46}" class="co" text-anchor="${right ? "end" : "start"}">${phone ? "" : esc(et(new Date(t), {hour: "numeric", minute: "2-digit"})) + " · "}the house threw ${at.length} loops` +
+           `<text x="${tx}" y="${y - 46}" class="co" text-anchor="${right ? "end" : "start"}">${phone ? "" : esc(et(new Date(t), {hour: "numeric", minute: "2-digit"})) + " · "}Siege: ${at.length} random loops thrown at Past Forever` +
            (look.length ? ` · <tspan fill="#de2878">${look.length} need${look.length > 1 ? "" : "s"} a look</tspan>` : "") + `</text></a>`;
     }
   }
@@ -218,14 +245,14 @@ function siege() {
     const said = String(a.engine || "").length > 18 ? String(a.engine).slice(0, 17) + "…" : a.engine;
     const play = PLAY + encodeURIComponent(a.src || "");
     const href = a.issue ? GH + "connabyss/past-forever/issues/" + a.issue : play;
-    const tip = held ? "open this loop in the playground and run it yourself" : "open the issue";
+    const tip = held ? "a second checker in plain Python agreed; open this loop in the playground and run it yourself" : "open the issue";
     h += `<a class="r${held ? "" : " wh"}" href="${esc(href)}" title="${tip}"><span class="dim">#${String(a.n).padStart(2, "0")}</span><span>${esc(loop.replace("forever: ", ""))}</span><span class="said">${esc(said)}</span>` +
-         `<span class="${held ? "dim" : "mag"}">${held ? "held" : "LOOK"}</span></a>`;
+         `<span class="${held ? "dim" : "mag"}">${held ? "✓" : "LOOK"}</span></a>`;
     if (!held) h += `<a class="why" href="${esc(href)}">python: ${esc(a.py)}${a.detail ? ", " + esc(a.detail) : ""}${a.issue ? " → issue #" + a.issue : ""}</a>`;
   }
   $("s-rows").innerHTML = h;
   const looks = at.filter(a => !/^held|unchecked|no claim/.test(a.verdict || "")).length, st = sg.stats || {};
-  $("s-foot").innerHTML = `${at.length - looks} held` + (looks ? ` · <a class="mag" href="${GH}connabyss/past-forever/issues?q=is%3Aopen+label%3Asiege">${looks} need${looks > 1 ? "" : "s"} a person</a>` : "") +
+  $("s-foot").innerHTML = `${at.length - looks} ✓ (a second checker in plain Python agreed)` + (looks ? ` · <a class="mag" href="${GH}connabyss/past-forever/issues?q=is%3Aopen+label%3Asiege">${looks} need${looks > 1 ? "" : "s"} a person</a>` : "") +
     (st.days != null ? ` · <a href="${GH}connabyss/past-forever/blob/main/HALL_OF_FAME.md">unbroken ${st.days} days</a>` : "") +
     ` · <a class="cya" href="${GH}connabyss/past-forever/issues/new?template=siege.yml">attack it →</a>`;
 }
@@ -300,11 +327,30 @@ function robots() {
   $("list").innerHTML = list + "</ul>";
 }
 
-function all() { draw(); siege(); bite(); trawl(); }
+function all() { draw(); siege(); bite(); trawl(); heads(); }
+
+// Phones get three headline lines; the details sit in folds you tap open (DESIGN.md).
+function heads() {
+  const sg = live && live.siege, st = (sg && sg.stats) || {}, hu = live && live.hunt;
+  let h = "";
+  if (st.days != null) h += `<a class="head" style="--bar:#de2878" href="${GH}connabyss/past-forever/issues/new?template=siege.yml">Past Forever · unbroken ${st.days} days <span class="cya">→</span></a>`;
+  if (hu && hu.cleared_to) h += `<a class="head" style="--bar:#c4eed6" href="${live.hunt_issue ? GH + "connabyss/trawl/issues/" + live.hunt_issue : GH + "connabyss/trawl"}">Trawl · no a(13) below ${(hu.cleared_to / 1e12).toFixed(1)} trillion <span class="cya">→</span></a>`;
+  if (room) {
+    const broken = room.robots.filter(r => r.state === "broken");
+    h += `<a class="head" style="--bar:#28d6e2" href="#f-bots">${room.robots.length} robots · ${broken.length ? `<span class="mag">${broken.length} broken</span>` : "none broken"} <span class="cya">→</span></a>`;
+    $("bots-sum").textContent = `all ${room.robots.length} robots`;
+  }
+  $("heads").innerHTML = h;
+}
+const PHONE = matchMedia("(max-width:760px)");
+function folds() { document.querySelectorAll("details.fold").forEach(d => { d.open = !PHONE.matches; }); }
+folds();
+PHONE.addEventListener("change", () => { folds(); all(); robots(); });
+document.querySelectorAll("details.fold").forEach(d => d.addEventListener("toggle", () => { if (d.open) { all(); robots(); } }));
 
 function load() {
   fetch(RAW + "live.json", {cache: "no-store"}).then(r => r.json()).then(d => { live = d; all(); }).catch(() => {});
-  fetch(RAW + "room.json", {cache: "no-store"}).then(r => r.json()).then(d => { room = d; robots(); }).catch(() => {});
+  fetch(RAW + "room.json", {cache: "no-store"}).then(r => r.json()).then(d => { room = d; robots(); heads(); }).catch(() => {});
 }
 
 // Runs going right now: ask GitHub, one repo at a time, without a key (60 asks an hour is GitHub's limit, so one a

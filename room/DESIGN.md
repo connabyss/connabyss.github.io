@@ -1,0 +1,43 @@
+# Machine Room design
+
+This is the one design. New things fit into it. They don't add to the first phone screen.
+
+## What goes where
+
+**Phone (760 px wide or less): the first screen.** Nothing else goes here.
+1. The title, plus `● live · N runs in the last 24 h`.
+2. The art. Its own caption is its key.
+3. One short line under the art: what the picture is, plus a link to its DNA.
+4. At most **3 headline lines**, each one link:
+   - Past Forever · unbroken N days → (attack it)
+   - Trawl · no a(13) below X trillion → (the hunt)
+   - N robots · K broken → (the robot list)
+
+**Phone: everything else sits behind a fold** (`<details class="fold">`, closed at load), one per section:
+every run in the last 24 h, Siege, Bite, Trawl, all robots. Then a one-line footer.
+
+**Desktop (wider than 760 px):** the same sections with every fold open and no headlines. Desktop keeps
+the detail.
+
+## Limits (CI checks them: `tests/room_phone.js`)
+
+- At most 3 headline lines and **70 words** on the first phone screen (the art's caption doesn't count).
+- Every fold is closed on a phone at load, and there are at least 5.
+- The page is never wider than the phone.
+
+To show something new, put it inside a fold. If it truly belongs on the first screen, it replaces one of
+the 3 headline lines. It never makes a fourth.
+
+## Look
+
+- The Black Sun palette only: background `#0c2c1f`, mint `#c4eed6`, white `#f4fffa`, magenta `#de2878`
+  (failed or broken, nothing else), cyan `#28d6e2` (links, running now), dim `#7fb79c`.
+- JetBrains Mono, terminal feel, no emoji, no glows or pulses added on top.
+- Every number links to its proof: a run, an issue, an OEIS entry, the raw JSON.
+
+## Words
+
+- Plain names that say what a thing does ("Star counter", not "Fan radar"). A name a stranger can't guess
+  gets a few plain words beside it.
+- One word means one thing: "house" was used for two different things, so it's gone.
+- When two numbers count different windows (last 24 h vs since midnight), name the window.

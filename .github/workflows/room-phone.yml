@@ -1,0 +1,37 @@
+name: room phone check
+# The Machine Room's first phone screen stays calm: art, key, at most 3 headline lines, the rest in folds
+# (room/DESIGN.md). Loads the page at phone size in a real browser and fails if it gets crowded again.
+on:
+  pull_request:
+    paths:
+      - "room/**"
+      - "tests/room_phone.js"
+      - ".github/workflows/room-phone.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright with Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Check the first phone screen
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node tests/room_phone.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: room-phone
+          path: room-phone.png
