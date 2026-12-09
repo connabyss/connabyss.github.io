@@ -1,5 +1,5 @@
 // The Machine Room's phone rule (room/DESIGN.md): the first screen on a phone holds the title, the art,
-// its one-line key and at most 3 headline lines. Everything else waits in a fold you tap open.
+// its one-line key and at most 3 headline lines. Everything else waits under the tab bar, one section at a time.
 // Run: python3 -m http.server 8765 & node tests/room_phone.js   (needs Playwright)
 const { chromium } = require("playwright");
 
@@ -30,8 +30,9 @@ const r = await page.evaluate(() => {
   return {
     words: seen.join(" ").split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length,
     heads: document.querySelectorAll("#heads .head").length,
-    open: [...document.querySelectorAll("details.fold")].filter(d => d.open).map(d => d.querySelector("summary").textContent),
-    folds: document.querySelectorAll("details.fold").length,
+    tabs: document.querySelectorAll("#tabs [role=tab]").length,
+    short: [...document.querySelectorAll("#tabs [role=tab]")].filter(a => a.getBoundingClientRect().height < 44).map(a => a.textContent),
+    shown: [...document.querySelectorAll("[role=tabpanel]")].filter(d => d.checkVisibility()).map(d => d.id),
     wide: document.documentElement.scrollWidth - innerWidth,
     text: seen.join(" | "),
   };
@@ -42,10 +43,11 @@ const fail = [];
 if (errors.length) fail.push("page errors: " + errors.join("; "));
 if (r.heads > MAX_HEADS) fail.push(`${r.heads} headline lines on the first phone screen (max ${MAX_HEADS})`);
 if (r.words > MAX_WORDS) fail.push(`${r.words} words on the first phone screen (max ${MAX_WORDS}): ${r.text}`);
-if (r.folds < 5) fail.push(`only ${r.folds} folds; every section below the headlines goes in one`);
-if (r.open.length) fail.push("folds open on a phone at load: " + r.open.join(", "));
+if (r.tabs < 5) fail.push(`only ${r.tabs} tabs; every section below the headlines gets one`);
+if (r.short.length) fail.push("tabs shorter than 44 px on a phone: " + r.short.join(", "));
+if (r.shown.length !== 1) fail.push(`${r.shown.length} sections showing at load (one tab at a time): ${r.shown.join(", ")}`);
 if (r.wide > 2) fail.push(`the page is ${r.wide}px wider than the phone`);
-console.log(`first phone screen: ${r.words} words, ${r.heads} headline lines, ${r.folds} folds, all closed: ${!r.open.length}`);
+console.log(`first phone screen: ${r.words} words, ${r.heads} headline lines, ${r.tabs} tabs, showing: ${r.shown.join(", ")}`);
 if (fail.length) { console.error("✕ " + fail.join("\n✕ ")); process.exit(1); }
 console.log("✓ the first phone screen is calm (room/DESIGN.md)");
 })();

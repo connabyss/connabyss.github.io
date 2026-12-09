@@ -26,6 +26,9 @@ Each project has an AGENTS.md written for coding assistants. Read it before you 
 
 - [Repair log](https://connabyss.github.io/repairs/): bugs CH fixed in other people's open source code, with the real before and after. Every row is a pull request the project's maintainer merged.
 - [Machine Room](https://connabyss.github.io/room/): every scheduled robot behind Bite, Past Forever and Trawl, running, late, broken or asleep, redrawn hourly from real GitHub Actions runs. Raw data: https://raw.githubusercontent.com/connabyss/connabyss/room/room.json. Its "this week's verdicts" section shows what each robot moved this week and the verdict of a short Past Forever program that decides whether it keeps its job, with a link to rerun each verdict in the playground (data: https://connabyss.github.io/room/verdicts.json).
+- [The company](https://connabyss.github.io/room/#f-seats): the org chart of a one-person company: every job a real team has, the robot filling it, and a public "help wanted: build this robot" issue for each open seat. Data: https://connabyss.github.io/room/seats.json.
+- [Speed chart](https://connabyss.github.io/speed/): every merge timed: Trawl vs hand-written C vs plain Python on the A343507 search, and the Past Forever engine on every example.
+- [Earned cards](https://connabyss.github.io/cards/): SVG cards for outside contributors, drawn only from their merged pull requests, each linking to the proof. Data: https://connabyss.github.io/cards/cards.json.
 
 ## Browser games
 

@@ -1,0 +1,44 @@
+name: company
+# Once a day: light up org chart seats whose robot an outside contributor merged (room/seats.json), and redraw the
+# earned cards from real merged pull requests (cards/). Commits only when something changed. Plain Python, no AI.
+on:
+  schedule:
+    - cron: "29 11 * * *"   # daily 11:29 UTC
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/scripts/company.py", ".github/workflows/company.yml", "tests/test_company.py"]
+permissions:
+  contents: write
+concurrency:
+  group: company-${{ github.event_name }}-${{ github.ref }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test it (offline)
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest -q tests/test_company.py
+      - name: Dry run on pull requests
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/company.py lights --dry-run && python .github/scripts/company.py cards --dry-run
+      - name: Light seats and redraw cards
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python .github/scripts/company.py lights
+          python .github/scripts/company.py cards
+          if git diff --quiet -- room/seats.json cards/ && [ -z "$(git status --porcelain cards/)" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add room/seats.json cards/
+          git commit -m "chore: light seats and redraw earned cards"
+          git push
