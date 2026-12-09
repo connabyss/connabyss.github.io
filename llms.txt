@@ -25,8 +25,7 @@ Each project has an AGENTS.md written for coding assistants. Read it before you 
 ## Open source fixes
 
 - [Repair log](https://connabyss.github.io/repairs/): bugs CH fixed in other people's open source code, with the real before and after. Every row is a pull request the project's maintainer merged.
-- [Machine Room](https://connabyss.github.io/room/): every scheduled robot behind Bite, Past Forever and Trawl, running, late, broken or asleep, redrawn hourly from real GitHub Actions runs. Raw data: https://raw.githubusercontent.com/connabyss/connabyss/room/room.json
-- [Machine Shop](https://connabyss.github.io/shop/): the weekly register of those robots: what each one moved this week, and the verdict of a short Past Forever program that decides whether it keeps its job, with a link to rerun each verdict in the playground. Raw data: https://connabyss.github.io/shop/machines.json
+- [Machine Room](https://connabyss.github.io/room/): every scheduled robot behind Bite, Past Forever and Trawl, running, late, broken or asleep, redrawn hourly from real GitHub Actions runs. Raw data: https://raw.githubusercontent.com/connabyss/connabyss/room/room.json. Its "this week's verdicts" section shows what each robot moved this week and the verdict of a short Past Forever program that decides whether it keeps its job, with a link to rerun each verdict in the playground (data: https://connabyss.github.io/room/verdicts.json).
 
 ## Browser games
 
