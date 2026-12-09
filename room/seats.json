@@ -37,14 +37,16 @@
    "name": "Chief of staff",
    "status": "filled",
    "runs_on": "C",
-   "note": "a Claude coordinator"
+   "note": "a Claude coordinator",
+   "link": "#co-C"
   },
   {
    "dept": "Exec",
    "name": "Weekly strategy review",
    "status": "filled",
    "runs_on": "C",
-   "note": "Monday digest"
+   "note": "Monday digest",
+   "link": "#co-C"
   },
   {
    "dept": "Exec",
@@ -59,7 +61,8 @@
    "name": "Outside board (second opinions)",
    "status": "partial",
    "runs_on": "H",
-   "note": "LM Arena / Copilot rounds, by hand only"
+   "note": "LM Arena / Copilot rounds, by hand only",
+   "link": "#co-H"
   },
   {
    "dept": "Exec",
@@ -103,28 +106,32 @@
    "name": "User research",
    "status": "building",
    "runs_on": "C",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "https://github.com/connabyss/bite/blob/main/.github/workflows/welcome.yml"
   },
   {
    "dept": "Product",
    "name": "Stranger use-test",
    "status": "building",
    "runs_on": "C",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "https://github.com/connabyss/connabyss.github.io/blob/main/.github/workflows/ship-gate.yml"
   },
   {
    "dept": "Engineering",
    "name": "Builders",
    "status": "filled",
    "runs_on": "C",
-   "note": "Claude threads"
+   "note": "Claude threads",
+   "link": "https://github.com/search?q=user%3Aconnabyss+is%3Apr+is%3Amerged&type=pullrequests&s=created&o=desc"
   },
   {
    "dept": "Engineering",
    "name": "Code reviewer",
    "status": "filled",
    "runs_on": "A",
-   "note": "CodeRabbit on bite/trawl/PF"
+   "note": "CodeRabbit on bite/trawl/PF",
+   "link": "https://github.com/connabyss/bite/blob/main/.coderabbit.yaml"
   },
   {
    "dept": "Engineering",
@@ -249,14 +256,16 @@
    "name": "Ship gate (pre-merge reviewer)",
    "status": "building",
    "runs_on": "PC",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "https://github.com/connabyss/connabyss.github.io/blob/main/.github/workflows/ship-gate.yml"
   },
   {
    "dept": "QA",
    "name": "Blind playtester",
    "status": "partial",
    "runs_on": "C",
-   "note": "blind-playtest skill, by hand"
+   "note": "blind-playtest skill, by hand",
+   "link": "#co-C"
   },
   {
    "dept": "SRE / Ops",
@@ -294,27 +303,31 @@
    "dept": "SRE / Ops",
    "name": "PC uptime",
    "status": "filled",
-   "runs_on": "PC"
+   "runs_on": "PC",
+   "link": "#co-PC"
   },
   {
    "dept": "SRE / Ops",
    "name": "Incident postmortems (never-again)",
    "status": "building",
    "runs_on": "C",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "https://github.com/connabyss/connabyss/blob/main/LESSONS.md"
   },
   {
    "dept": "SRE / Ops",
    "name": "Lessons that bite back",
    "status": "building",
    "runs_on": "A",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "https://github.com/connabyss/connabyss/blob/main/LESSONS.md"
   },
   {
    "dept": "SRE / Ops",
    "name": "Token / key expiry clock",
    "status": "partial",
-   "runs_on": "C"
+   "runs_on": "C",
+   "link": "#co-C"
   },
   {
    "dept": "SRE / Ops",
@@ -330,7 +343,8 @@
    "dept": "SRE / Ops",
    "name": "Cost controller",
    "status": "partial",
-   "runs_on": "C"
+   "runs_on": "C",
+   "link": "#co-C"
   },
   {
    "dept": "Security",
@@ -353,7 +367,8 @@
    "name": "Alert owner",
    "status": "filled",
    "runs_on": "C",
-   "note": "GitHub check-in 3x/day"
+   "note": "GitHub check-in 3x/day",
+   "link": "https://github.com/connabyss/bite/blob/main/.github/doorbell.py"
   },
   {
    "dept": "Security",
@@ -415,7 +430,8 @@
    "name": "Bump gate (CH OK)",
    "status": "filled",
    "runs_on": "H",
-   "note": "CLAUDE.md rule"
+   "note": "CLAUDE.md rule",
+   "link": "https://github.com/connabyss/bite/blob/main/CLAUDE.md"
   },
   {
    "dept": "Release",
@@ -430,7 +446,8 @@
    "name": "Listings checker (PyPI/npm/MCP/Marketplace)",
    "status": "partial",
    "runs_on": "C",
-   "note": "checked by hand per release"
+   "note": "checked by hand per release",
+   "link": "#co-C"
   },
   {
    "dept": "Release",
@@ -461,7 +478,8 @@
    "name": "AI-agent docs (llms.txt, AGENTS.md)",
    "status": "filled",
    "runs_on": "H",
-   "note": "Front Door"
+   "note": "Front Door",
+   "link": "https://connabyss.github.io/llms.txt"
   },
   {
    "dept": "Docs",
@@ -488,7 +506,8 @@
    "name": "Translations",
    "status": "partial",
    "runs_on": "C",
-   "note": "one-off README translations"
+   "note": "one-off README translations",
+   "link": "#co-C"
   },
   {
    "dept": "Design",
@@ -579,7 +598,8 @@
    "name": "One-click dev box",
    "status": "filled",
    "runs_on": "A",
-   "note": ".devcontainer in all 3"
+   "note": ".devcontainer in all 3",
+   "link": "https://github.com/connabyss/bite/tree/main/.devcontainer"
   },
   {
    "dept": "DevRel",
@@ -599,7 +619,8 @@
    "name": "Contributor ladder",
    "status": "building",
    "runs_on": "C",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "#co-new"
   },
   {
    "dept": "Growth",
@@ -630,7 +651,8 @@
    "name": "Awesome-list scout",
    "status": "filled",
    "runs_on": "C",
-   "note": "weekly Claude task"
+   "note": "weekly Claude task",
+   "link": "#co-C"
   },
   {
    "dept": "Growth",
@@ -671,14 +693,16 @@
    "move": "Winners stay, losers get logged with their numbers, so the README improves itself from real visitors instead of from taste calls. GitHub has no true A/B split, so it is a weekly before/after. Honest, but noisy.",
    "what": "Each week Night Clerk writes one challenger hero line per README. It runs for a week, and the traffic archivist compares visitors-to-stars against the champion.",
    "catch": "Needs #1 (archivist) running first; tiny traffic means weeks of noise. Hero changes still pass findability.yml.",
-   "door": "all 3 doors"
+   "door": "all 3 doors",
+   "link": "#co-new"
   },
   {
    "dept": "Growth",
    "name": "Event calendar (jams, deadlines)",
    "status": "partial",
    "runs_on": "H",
-   "note": "memory notes only"
+   "note": "memory notes only",
+   "link": "#co-H"
   },
   {
    "dept": "Community",
@@ -730,7 +754,8 @@
    "name": "Answer bots",
    "status": "filled",
    "runs_on": "PC",
-   "note": "/pf, /trawl"
+   "note": "/pf, /trawl",
+   "link": "https://github.com/connabyss/bite/blob/main/bot/NIGHT_CLERK.md"
   },
   {
    "dept": "Support",
@@ -753,7 +778,8 @@
    "name": "Upstream bug radar",
    "status": "filled",
    "runs_on": "C",
-   "note": "Sunday Claude task"
+   "note": "Sunday Claude task",
+   "link": "#co-C"
   },
   {
    "dept": "Research",
@@ -768,14 +794,16 @@
    "name": "Census of tiny loops",
    "status": "building",
    "runs_on": "C",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "https://github.com/connabyss/past-forever/tree/main/census"
   },
   {
    "dept": "Research",
    "name": "Rosetta solver",
    "status": "building",
    "runs_on": "C",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "https://github.com/connabyss/past-forever/tree/main/rosetta"
   },
   {
    "dept": "Research",
@@ -815,14 +843,16 @@
    "name": "Weekly numbers",
    "status": "filled",
    "runs_on": "C",
-   "note": "Monday digest + fan radar"
+   "note": "Monday digest + fan radar",
+   "link": "https://github.com/connabyss/connabyss/blob/main/.github/scripts/fan_radar.py"
   },
   {
    "dept": "Data",
    "name": "Insights",
    "status": "building",
    "runs_on": "C",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "https://github.com/connabyss/connabyss/blob/main/.github/scripts/insights.py"
   },
   {
    "dept": "Data",
@@ -834,14 +864,16 @@
    "move": "Cause ledger: it lines each spike up against that day's merges, releases, awesome-list merges and Siege attacks, so the Retirement Judge grades machines on real visitors, not activity.",
    "what": "Daily Action saves views, clones, top referrers and top pages (folds in the Stranger Map: its public face is a map of the doors people came through, and a door that shows up twice opens an issue) for every repo before GitHub deletes them (14-day window).",
    "catch": "Traffic API needs a token with Administration: read. WATCHDOG_TOKEN lacks it today, so one CH tap to add it (or the bots app with the same permission).",
-   "door": "all 3 doors"
+   "door": "all 3 doors",
+   "link": "https://github.com/connabyss/connabyss/blob/main/.github/scripts/insights.py"
   },
   {
    "dept": "Data",
    "name": "Cause ledger (what moved stars)",
    "status": "building",
    "runs_on": "A",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "#co-new"
   },
   {
    "dept": "BD",
@@ -856,7 +888,8 @@
    "name": "Listings / marketplaces",
    "status": "partial",
    "runs_on": "C",
-   "note": "MCP Registry, Marketplace, Agensi, by hand"
+   "note": "MCP Registry, Marketplace, Agensi, by hand",
+   "link": "#co-C"
   },
   {
    "dept": "BD",
@@ -865,20 +898,23 @@
    "runs_on": "A",
    "note": "Bite Action on Marketplace; nobody tracks who uses it",
    "rank": 13,
-   "move": "Each user repo gets an earned 'guarded by Bite' card (see cards) that links to its own latest run. Adoption becomes visible proof, and it is the Bite door."
+   "move": "Each user repo gets an earned 'guarded by Bite' card (see cards) that links to its own latest run. Adoption becomes visible proof, and it is the Bite door.",
+   "link": "https://github.com/connabyss/bite/blob/main/action.yml"
   },
   {
    "dept": "BD",
    "name": "Grants",
    "status": "partial",
-   "runs_on": "H"
+   "runs_on": "H",
+   "link": "#co-H"
   },
   {
    "dept": "Legal",
    "name": "License / AI-policy screen for upstream",
    "status": "partial",
    "runs_on": "C",
-   "note": "skip lists in memory"
+   "note": "skip lists in memory",
+   "link": "#co-C"
   },
   {
    "dept": "Legal",
@@ -903,19 +939,22 @@
    "name": "Sponsor-reward keeper",
    "status": "partial",
    "runs_on": "H",
-   "note": "CLAUDE.md rule, by hand"
+   "note": "CLAUDE.md rule, by hand",
+   "link": "https://github.com/connabyss/bite/blob/main/CLAUDE.md"
   },
   {
    "dept": "Finance",
    "name": "Trading script",
    "status": "filled",
-   "runs_on": "PC"
+   "runs_on": "PC",
+   "link": "#co-priv"
   },
   {
    "dept": "Finance",
    "name": "Gig desk",
    "status": "partial",
-   "runs_on": "H"
+   "runs_on": "H",
+   "link": "#co-H"
   },
   {
    "dept": "Recruiting",
@@ -932,7 +971,8 @@
    "name": "Backup maintainer",
    "status": "building",
    "runs_on": "C",
-   "note": "being built now"
+   "note": "being built now",
+   "link": "#co-new"
   },
   {
    "dept": "Recruiting",
@@ -955,7 +995,8 @@
    "name": "Bots app (connabyss-bots)",
    "status": "filled",
    "runs_on": "A",
-   "note": "bot PRs run their own checks"
+   "note": "bot PRs run their own checks",
+   "link": "https://github.com/apps/connabyss-bots"
   },
   {
    "dept": "Internal tools",
