@@ -94,6 +94,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media (max-width:1100px){.ir{grid-template-columns:1fr 3.6em}.ir .what{grid-column:1/-1}}
 @media (max-width:1100px){.vr{grid-template-columns:2.4em 1fr 2.6em}.vr .what{grid-column:1/-1}.vr .rec{grid-column:1/-1}.judge{grid-template-columns:1fr}}
 .heads,.fold>summary{display:none}
+.tabs{position:relative;display:flex;align-items:stretch;gap:2px;margin:18px 0 16px;border-bottom:1px solid rgba(196,238,214,.35);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tp{color:var(--dim);padding:10px 12px 10px 0;align-self:center}
+.tabs a{color:var(--soft);text-decoration:none;padding:10px 14px;border:1px solid transparent;border-bottom:0;flex:none}
+.tabs a:before{content:attr(data-n) ":";color:var(--dim)}
+.tabs a:hover{color:var(--wh);background:rgba(196,238,214,.07)}
+.tabs a[aria-selected=true]{color:var(--base);background:var(--mint);font-weight:700}
+.tabs a[aria-selected=true]:before{color:var(--base)}
+.panes.one{grid-template-columns:1fr}.panes.one>details{display:block}
+.panes.one .rows,.panes.one .key,.panes.one #t-line{max-width:940px}
+[hidden]{display:none!important}
+
 .panes>details{display:flex}.panes>details>section{flex:1}
 .short{display:none}
 @media (max-width:1100px){.panes{grid-template-columns:1fr}.pane{min-height:0}}
@@ -101,11 +113,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  .siege .r{grid-template-columns:2.2em 1fr 3.2em}.siege .r .said{display:none}.pt{font-size:19px}
  .wide,.long{display:none}.short{display:inline}
  .heads{display:block;margin:6px 0 14px}
+ .tabs{margin:10px -14px 14px;padding:0 14px}.tabs a{padding:13px 12px}.tabs .tp{display:none}
  .head{display:block;border-left:3px solid var(--bar);padding:11px 0 11px 10px;margin:4px 0;font-size:14px}
- .fold>summary{display:block;list-style:none;cursor:pointer;padding:12px 2px;border-top:1px solid rgba(196,238,214,.18);color:var(--soft);font-size:14px}
- .fold>summary::-webkit-details-marker{display:none}
- .fold>summary:before{content:"▸ ";color:var(--dim)}.fold[open]>summary:before{content:"▾ "}
- .fold[open]>summary{color:var(--wh)}
  .verdicts{margin:4px 0 14px;padding:14px 14px 10px}.zoom button{min-width:44px;height:40px}
  .panes{gap:0}.panes>details{display:block}.pane{margin:4px 0 14px}.bot{margin-top:6px}h2{margin-top:18px}}
 </style>
@@ -119,6 +128,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers that drew this picture: today's runs, failures and commits"><picture><source id="art-phone" type="image/webp" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-phone.webp"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-pulse.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/art.png" alt="Black Sun currents: today's runs and commits across Past Forever, Bite and Trawl, drawn as flowing light. Failures glow magenta." width="1680" height="760" onload="this.closest('a').classList.add('on')" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.closest('picture').querySelectorAll('source').forEach(x=>x.remove());this.src=this.src.split('?')[0].replace('art.png',matchMedia('(max-width:760px)').matches?'art-phone.png':'art.png')+'?r=1'}"></picture></a>
 <div class="legend artkey"><span class="long">the picture above: every thread is one bot run; every half hour the newest are laid on top and older days fade · <span class="soft">white passed</span> · <span class="mag">pink failed</span> · bright threads = commits · <a href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json">the numbers behind it</a> · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA: failed runs mutate it, outside PRs add permanent genes</a> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/art/paint.py">how it's painted</a></span><span class="short">every bot run, on a canvas that keeps its past · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA →</a></span></div>
 <div class="heads" id="heads"></div>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Machine Room sections"><span class="tp" aria-hidden="true">room:~$</span><a role="tab" href="#runs" data-p="f-runs">every run</a><a role="tab" href="#siege" data-p="f-siege">siege</a><a role="tab" href="#bite" data-p="f-bite">bite</a><a role="tab" href="#trawl" data-p="f-trawl">trawl</a><a role="tab" href="#verdicts" data-p="f-shop">verdicts</a><a role="tab" href="#visitors" data-p="f-doors">visitors</a><a role="tab" href="#robots" data-p="f-bots">robots</a></nav>
 <details class="fold" id="f-runs" open><summary>every run, last 24 h</summary>
 <div class="zoom" id="zoom"><button type="button" id="zin" aria-label="zoom in">+</button><button type="button" id="zout" aria-label="zoom out">−</button><button type="button" id="zall">all 24 h</button><span id="zspan">showing all 24 h</span><span class="long hint">scroll to zoom at the pointer · drag to slide · shift + drag a box to zoom into it · double-click for all 24 h · hover a mark to read it, click to open its run</span><span class="short hint">pinch or + to zoom, drag to slide</span></div>
 <div id="hero" tabindex="0" role="group" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Arrow keys move between runs, Enter opens one, plus and minus zoom, 0 shows all 24 hours."></div>
@@ -127,7 +137,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </details>
 
 <div class="panes">
- <details class="fold" open><summary>Siege: loops thrown at Past Forever</summary>
+ <details class="fold" id="f-siege" open><summary>Siege: loops thrown at Past Forever</summary>
  <section class="pane siege" style="--bar:#de2878">
   <div class="ph"><a href="https://github.com/connabyss/past-forever/tree/main/siege">past-forever · siege</a> · <span id="s-when">…</span></div>
   <div class="pt" id="s-title"><a href="https://github.com/connabyss/past-forever/tree/main/siege">loops thrown at it</a></div>
@@ -135,7 +145,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <div class="foot" id="s-foot"></div>
  </section>
  </details>
- <details class="fold" open><summary>Bite on our own pull requests</summary>
+ <details class="fold" id="f-bite" open><summary>Bite on our own pull requests</summary>
  <section class="pane bite" style="--bar:#28d6e2">
   <div class="ph"><a href="https://github.com/connabyss/bite">bite</a> · run on our own newest pull requests</div>
   <div class="pt"><a href="https://github.com/connabyss/bite#readme">does a test catch each change?</a></div>
@@ -144,7 +154,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <div class="foot" id="b-foot"></div>
  </section>
  </details>
- <details class="fold" open><summary>Trawl's hunt for a(13)</summary>
+ <details class="fold" id="f-trawl" open><summary>Trawl's hunt for a(13)</summary>
  <section class="pane trawl" style="--bar:#c4eed6">
   <div class="ph"><a href="https://github.com/connabyss/trawl">trawl</a> · hunting a(13) of <a href="https://oeis.org/A343507">OEIS A343507</a></div>
   <div class="pt"><a href="https://oeis.org/A343507">12 terms known. 13th: open.</a></div>
@@ -225,6 +235,15 @@ function code(m, now) {
 function said(m) {
   const what = {p: "passed", f: "failed", c: "a check stopped this pull request", s: "skipped or canceled", r: "running now", u: `running as of ${asOf()} ET; open it for how it ended`}[m[3]];
   return `${m[6]} · ${m[4].split("/")[1]} · ${et(new Date(m[0]), {hour: "numeric", minute: "2-digit"})} ET · ${dur(m[2])} · ${what}`;
+}
+function place(W) {  // the callout starts at its pin, or ends at it near the right edge, or slides inward with an elbow
+  const c = document.querySelector("#hero a.callout");
+  if (!c) return;
+  const t = c.querySelector("text"), x = +c.querySelector("circle").getAttribute("cx"), w = t.getComputedTextLength();
+  let tx = x, anchor = "start";
+  if (x + w > W - 6) { if (x - w >= 6) anchor = "end"; else tx = Math.max(6, W - 6 - w); }
+  t.setAttribute("x", tx); t.setAttribute("text-anchor", anchor);
+  c.querySelector(".elbow").setAttribute("x2", anchor === "end" ? x : Math.min(Math.max(x, tx), tx + w));
 }
 function ring() {  // the picked run's ring, moved in place (no redraw)
   const r = document.getElementById("ring"), g = picked && geo && geo.marks.find(g => g[1][5] === picked[5]);
@@ -308,16 +327,18 @@ function drawNow() {
     if (t >= v0 && t <= v1) {
       const look = at.filter(a => a.issue), x = X(t), y = top;
       const href = look.length ? GH + "connabyss/past-forever/issues/" + look[look.length - 1].issue : GH + "connabyss/past-forever/tree/main/siege";
-      const right = !phone && x > W * .55, tx = phone ? X0 : right ? x - 8 : x + 8;
-      s += `<a href="${href}"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${y - 40}" stroke="#de2878"/>` +
-           `<text x="${tx}" y="${y - 46}" class="co" text-anchor="${right ? "end" : "start"}">${phone ? "" : esc(et(new Date(t), {hour: "numeric", minute: "2-digit"})) + " · "}Siege: ${at.length} random loops thrown at Past Forever` +
+      // the label hangs off its pin at every zoom; place() below sets its side once its real width is known
+      const ly = y - 46;
+      s += `<a href="${href}" class="callout"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${ly + 6}" stroke="#de2878"/>` +
+           `<line class="elbow" x1="${x}" x2="${x}" y1="${ly + 6}" y2="${ly + 6}" stroke="#de2878"/>` +
+           `<text x="${x}" y="${ly}" class="co">${phone ? "" : esc(et(new Date(t), {hour: "numeric", minute: "2-digit"})) + " · "}Siege: ${at.length} random loops thrown at Past Forever` +
            (look.length ? ` · <tspan fill="#de2878">${look.length} need${look.length > 1 ? "" : "s"} a look</tspan>` : "") + `</text></a>`;
     }
   }
   s += back === 0 ? `<line x1="${X1}" x2="${X1}" y1="${top - 40}" y2="${base - 22}" stroke="#c4eed6" stroke-opacity=".7"/><text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">now</text></svg>`
                   : `<text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">${esc(et(new Date(v1), {hour: "numeric", minute: "2-digit"}))} →</text></svg>`;
   box.innerHTML = s;
-  ring();
+  ring(); place(W);
   $("zspan").textContent = span >= DAY ? "showing all 24 h" : `showing ${span < 36e5 ? Math.round(span / 6e4) + " min" : (span / 36e5).toFixed(span < 6 * 36e5 ? 1 : 0).replace(/\.0$/, "") + " h"}, ${et(new Date(v0), {hour: "numeric", minute: "2-digit"})} to ${back ? et(new Date(v1), {hour: "numeric", minute: "2-digit"}) : "now"}`;
   $("zin").disabled = span <= MINSPAN; $("zout").disabled = $("zall").disabled = span >= DAY;
   $("count").textContent = marks.length.toLocaleString("en-US") + " runs";
@@ -424,7 +445,7 @@ function robots() {
 
 function all() { draw(); siege(); bite(); trawl(); heads(); shop(); }
 
-// Phones get three headline lines; the details sit in folds you tap open (DESIGN.md).
+// Phones get three headline lines; the details sit under the tabs (DESIGN.md).
 function heads() {
   const sg = live && live.siege, st = (sg && sg.stats) || {}, hu = live && live.hunt;
   let h = "";
@@ -432,15 +453,40 @@ function heads() {
   if (hu && hu.cleared_to) h += `<a class="head" style="--bar:#c4eed6" href="${live.hunt_issue ? GH + "connabyss/trawl/issues/" + live.hunt_issue : GH + "connabyss/trawl"}">Trawl · no a(13) below ${(hu.cleared_to / 1e12).toFixed(1)} trillion <span class="cya">→</span></a>`;
   if (room) {
     const broken = room.robots.filter(r => r.state === "broken");
-    h += `<a class="head" style="--bar:#28d6e2" href="#f-bots">${room.robots.length} robots · ${broken.length ? `<span class="mag">${broken.length} broken</span>` : "none broken"} <span class="cya">→</span></a>`;
+    h += `<a class="head" style="--bar:#28d6e2" href="#robots">${room.robots.length} robots · ${broken.length ? `<span class="mag">${broken.length} broken</span>` : "none broken"} <span class="cya">→</span></a>`;
     $("bots-sum").textContent = `all ${room.robots.length} robots`;
   }
   $("heads").innerHTML = h;
 }
 const PHONE = matchMedia("(max-width:760px)");
-function folds() { document.querySelectorAll("details.fold").forEach(d => { d.open = !PHONE.matches; }); }
-folds();
-PHONE.addEventListener("change", () => { folds(); all(); robots(); });
+// Tabs (CH 12-09): one section at a time, picked from a terminal-style tab bar; the hash names the tab.
+const TABS = [...document.querySelectorAll("#tabs a")], ALIAS = { pc: "robots" };
+TABS.forEach((a, i) => a.dataset.n = i);
+function tab(name, focus) {
+  const pick = TABS.find(a => a.hash === "#" + (ALIAS[name] || name)) || TABS[0];
+  for (const a of TABS) {
+    const on = a === pick, d = $(a.dataset.p);
+    a.setAttribute("aria-selected", on); a.tabIndex = on ? 0 : -1; a.id = "tab-" + a.hash.slice(1);
+    a.setAttribute("aria-controls", a.dataset.p); d.setAttribute("role", "tabpanel"); d.setAttribute("aria-labelledby", a.id);
+    d.hidden = !on; d.open = true;
+  }
+  document.querySelector(".panes").classList.add("one");
+  document.querySelector(".panes").hidden = ![...document.querySelectorAll(".panes>details")].some(d => !d.hidden);
+  const bar = $("tabs"); if (pick.offsetLeft < bar.scrollLeft || pick.offsetLeft + pick.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = pick.offsetLeft - 14;  // sideways only: never scroll the page
+  if (focus) pick.focus();
+  all(); robots();
+  return pick;
+}
+tab(location.hash.slice(1));
+addEventListener("hashchange", () => { const p = tab(location.hash.slice(1)); if (["#pc", "#robots"].includes(location.hash) && location.hash !== p.hash) return; $("tabs").scrollIntoView({ block: "start" }); });
+TABS.forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", a.hash); tab(a.hash.slice(1)); }));
+$("tabs").addEventListener("keydown", e => {
+  const i = TABS.indexOf(document.activeElement); if (i < 0) return;
+  const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];
+  if (j == null) return; e.preventDefault();
+  const a = TABS[(j + TABS.length) % TABS.length]; history.replaceState(null, "", a.hash); tab(a.hash.slice(1), true);
+});
+PHONE.addEventListener("change", () => { all(); robots(); });
 document.querySelectorAll("details.fold").forEach(d => d.addEventListener("toggle", () => { if (d.open) { all(); robots(); } }));
 
 // Zoom and slide the timeline: wheel or pinch zooms around the pointer, a drag slides it, a tap picks the nearest

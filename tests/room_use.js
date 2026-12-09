@@ -1,7 +1,7 @@
 // How the Machine Room feels to use, checked in a real browser (room/DESIGN.md):
 // - no page is wider than the window, on a laptop or a phone
 // - the ~2,000 run marks stay out of the Tab order, and the arrow keys walk them instead
-// - every link, button and fold shows a visible focus ring
+// - every link, button and tab shows a visible focus ring
 // - the mouse wheel never traps the page: scrolling down over the timeline at all 24 h scrolls the page
 // - hovering a mark shows what it was beside the pointer
 // - phone headline lines are tall enough to tap (44 px)
@@ -20,10 +20,11 @@ for (const width of [1440, 1280, 1024]) {
   await page.goto(URL, { waitUntil: "networkidle" });
   await page.waitForTimeout(1500);
   // retired wording stays retired (same list as connabyss/connabyss tests/test_wording.py)
-  const text = await page.evaluate(() => document.body.innerText + " " + [...document.querySelectorAll("[title],[aria-label],[alt]")].map(e => e.title + " " + e.getAttribute("aria-label") + " " + e.alt).join(" "));
+  const text = await page.evaluate(() => document.body.textContent + " "  /* textContent: hidden tabs count too */ + [...document.querySelectorAll("[title],[aria-label],[alt]")].map(e => e.title + " " + e.getAttribute("aria-label") + " " + e.alt).join(" "));
   const retired = [/top\s*=\s*midnight/i, /bottom\s*=\s*11\s*pm/i, /band of the hour/i].filter(r => r.test(text));
   if (width === 1440) retired.length ? bad("retired wording is back on the page: " + retired.join(", ")) : ok("no retired wording on the page");
-  const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  const wide = await page.evaluate(() => { let w = 0; const tabs = [...document.querySelectorAll("#tabs a")];  // every tab, not just the first
+    for (const a of [...tabs, tabs[0]]) { a.click(); w = Math.max(w, document.documentElement.scrollWidth - innerWidth); } return w; });
   wide > 1 ? bad(`at ${width} px the page is ${wide} px wider than the window`) : ok(`no sideways scroll at ${width} px`);
   if (width !== 1440) { await page.close(); continue; }
 
@@ -53,8 +54,8 @@ for (const width of [1440, 1280, 1024]) {
   const ring = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle + " " + s.outlineColor; });
   /none|rgb\(16, 16, 16\)|rgb\(0, 0, 0\)/.test(ring) ? bad(`keyboard focus ring is invisible on the dark page: ${ring}`) : ok(`keyboard focus ring shows: ${ring}`);
 
-  // wheel: scrolling down over the timeline at all 24 h scrolls the page
-  await page.evaluate(() => document.querySelector("#hero").scrollIntoView({ block: "center" }));
+  // wheel: scrolling down over the timeline at all 24 h scrolls the page (timeline low on screen, so there is page left to scroll)
+  await page.evaluate(() => document.querySelector("#hero").scrollIntoView({ block: "end" }));
   await page.waitForTimeout(700);  // let the scroll settle, so the wheel below is a fresh one
   const box = await page.$eval("#hero", e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   await page.mouse.move(box.x, box.y);
@@ -63,6 +64,28 @@ for (const width of [1440, 1280, 1024]) {
   await page.waitForTimeout(400);
   const y1 = await page.evaluate(() => scrollY);
   y1 <= y0 ? bad("scrolling down over the timeline at all 24 h didn't scroll the page") : ok("the wheel never traps the page at all 24 h");
+
+  // tabs (CH 12-09): one section at a time, each with its own link, arrow keys move between them
+  {
+    const shown = () => page.evaluate(() => [...document.querySelectorAll("[role=tabpanel]")].filter(d => d.checkVisibility()).map(d => d.id).join(","));
+    const t = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await t.goto(URL + "#verdicts", { waitUntil: "networkidle" });
+    const v = await t.evaluate(() => [...document.querySelectorAll("[role=tabpanel]")].filter(d => d.checkVisibility()).map(d => d.id).join(","));
+    v === "f-shop" ? ok("a link to #verdicts opens the verdicts tab") : bad(`#verdicts opened: ${v}`);
+    await t.close();
+    await page.click("#tabs a[href='#siege']");
+    const s1 = await shown(), h1 = await page.evaluate(() => location.hash);
+    s1 === "f-siege" && h1 === "#siege" ? ok("clicking a tab shows only it and puts it in the link") : bad(`clicking siege showed ${s1}, link ${h1}`);
+    await page.keyboard.press("ArrowRight");
+    const s2 = await shown(), f2 = await page.evaluate(() => document.activeElement.getAttribute("href"));
+    s2 === "f-bite" && f2 === "#bite" ? ok("right arrow moves to the next tab") : bad(`right arrow: showing ${s2}, focus ${f2}`);
+    await page.keyboard.press("End");
+    (await shown()) === "f-bots" ? ok("End jumps to the last tab (robots)") : bad("End didn't reach robots");
+    const sel = await page.$$eval("#tabs [aria-selected=true]", es => es.length);
+    sel === 1 ? ok("exactly one tab is marked picked for screen readers") : bad(`${sel} tabs marked picked`);
+    await page.click("#tabs a[href='#runs']");
+    await page.waitForTimeout(300);
+  }
 
   // a resting wheel up still zooms
   await page.waitForTimeout(700);
@@ -90,10 +113,38 @@ const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isM
 phone.on("pageerror", e => errors.push(e.message));
 await phone.goto(URL, { waitUntil: "networkidle" });
 await phone.waitForTimeout(1500);
-const small = await phone.$$eval("#heads .head, .fold > summary, .zoom button", es => es.filter(e => e.getClientRects().length).map(e => [e.textContent.trim().slice(0, 30), Math.round(e.getBoundingClientRect().height)]).filter(([, h]) => h < 40));
-small.length ? bad("phone tap targets under 40 px tall: " + JSON.stringify(small)) : ok("phone headlines, folds and zoom buttons are tall enough to tap");
-const pw = await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+const small = await phone.$$eval("#heads .head, #tabs a, .zoom button", es => es.filter(e => e.getClientRects().length).map(e => [e.textContent.trim().slice(0, 30), Math.round(e.getBoundingClientRect().height)]).filter(([, h]) => h < 40));
+small.length ? bad("phone tap targets under 40 px tall: " + JSON.stringify(small)) : ok("phone headlines, tabs and zoom buttons are tall enough to tap");
+const pw = await phone.evaluate(() => { let w = 0; const tabs = [...document.querySelectorAll("#tabs a")];
+  for (const a of [...tabs, tabs[0]]) { a.click(); w = Math.max(w, document.documentElement.scrollWidth - innerWidth); } return w; });
 pw > 1 ? bad(`the phone page is ${pw} px wider than the screen`) : ok("no sideways scroll on a phone");
+
+// Zoom edges (CH 12-09: at full zoom the Siege label floated away from its pin): at all 24 h, at the closest zoom
+// with the pin in the middle and at either edge, and at both ends of the day, the label stays on screen and touches
+// its pin (starts at it, ends at it, or sits right above it), and a mark can still be picked.
+for (const [vp, mob] of [[{ width: 1440, height: 900 }, false], [{ width: 390, height: 844 }, true]]) {
+  const pg = await browser.newPage({ viewport: vp, isMobile: mob, hasTouch: mob });
+  await pg.goto(URL, { waitUntil: "networkidle" });
+  await pg.waitForTimeout(1500);
+  const where = { "all 24 h": "span=DAY;back=0", "closest, pin centered": "S(.5)", "closest, pin at left edge": "S(.97)",
+    "closest, pin at right edge": "S(.03)", "closest, oldest end": "span=MINSPAN;back=DAY", "closest, now end": "span=MINSPAN;back=0" };
+  for (const [name, js] of Object.entries(where)) {
+    const r = await pg.evaluate(js => {
+      const S = f => { const a = live.siege.attacks, t = Date.parse(a[a.length - 1].at); span = MINSPAN; back = Date.now() - t - span * f; };
+      void S; eval(js); drawNow();
+      const W = document.getElementById("hero").clientWidth, c = document.querySelector("#hero a.callout");
+      const out = { marks: roomMarks().length, span };
+      if (c) { const b = c.querySelector("text").getBBox(), x = +c.querySelector("circle").getAttribute("cx");
+        out.call = { inside: b.x >= -1 && b.x + b.width <= W + 1, touches: x >= b.x - 2 && x <= b.x + b.width + 2 }; }
+      return out;
+    }, js);
+    const label = `${mob ? "phone" : "desktop"}, ${name}`;
+    if (r.span < 15 * 6e4 - 1) bad(`${label}: zoomed past 15 minutes`);
+    if (r.call && !(r.call.inside && r.call.touches)) bad(`${label}: Siege label off screen or away from its pin ${JSON.stringify(r.call)}`);
+    else ok(`${label}: ${r.marks} marks${r.call ? ", Siege label on its pin" : ""}`);
+  }
+  await pg.close();
+}
 
 // "running now" means GitHub says so now: a run the snapshot caught mid-run gets its real result from the poll,
 // and if GitHub can't be asked, it says "running as of <snapshot time>" instead (CH 12-09: stale "running now").
