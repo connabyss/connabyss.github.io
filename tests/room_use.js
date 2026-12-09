@@ -95,6 +95,33 @@ small.length ? bad("phone tap targets under 40 px tall: " + JSON.stringify(small
 const pw = await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 pw > 1 ? bad(`the phone page is ${pw} px wider than the screen`) : ok("no sideways scroll on a phone");
 
+// Zoom edges (CH 12-09: at full zoom the Siege label floated away from its pin): at all 24 h, at the closest zoom
+// with the pin in the middle and at either edge, and at both ends of the day, the label stays on screen and touches
+// its pin (starts at it, ends at it, or sits right above it), and a mark can still be picked.
+for (const [vp, mob] of [[{ width: 1440, height: 900 }, false], [{ width: 390, height: 844 }, true]]) {
+  const pg = await browser.newPage({ viewport: vp, isMobile: mob, hasTouch: mob });
+  await pg.goto(URL, { waitUntil: "networkidle" });
+  await pg.waitForTimeout(1500);
+  const where = { "all 24 h": "span=DAY;back=0", "closest, pin centered": "S(.5)", "closest, pin at left edge": "S(.97)",
+    "closest, pin at right edge": "S(.03)", "closest, oldest end": "span=MINSPAN;back=DAY", "closest, now end": "span=MINSPAN;back=0" };
+  for (const [name, js] of Object.entries(where)) {
+    const r = await pg.evaluate(js => {
+      const S = f => { const a = live.siege.attacks, t = Date.parse(a[a.length - 1].at); span = MINSPAN; back = Date.now() - t - span * f; };
+      void S; eval(js); drawNow();
+      const W = document.getElementById("hero").clientWidth, c = document.querySelector("#hero a.callout");
+      const out = { marks: roomMarks().length, span };
+      if (c) { const b = c.querySelector("text").getBBox(), x = +c.querySelector("circle").getAttribute("cx");
+        out.call = { inside: b.x >= -1 && b.x + b.width <= W + 1, touches: x >= b.x - 2 && x <= b.x + b.width + 2 }; }
+      return out;
+    }, js);
+    const label = `${mob ? "phone" : "desktop"}, ${name}`;
+    if (r.span < 15 * 6e4 - 1) bad(`${label}: zoomed past 15 minutes`);
+    if (r.call && !(r.call.inside && r.call.touches)) bad(`${label}: Siege label off screen or away from its pin ${JSON.stringify(r.call)}`);
+    else ok(`${label}: ${r.marks} marks${r.call ? ", Siege label on its pin" : ""}`);
+  }
+  await pg.close();
+}
+
 // "running now" means GitHub says so now: a run the snapshot caught mid-run gets its real result from the poll,
 // and if GitHub can't be asked, it says "running as of <snapshot time>" instead (CH 12-09: stale "running now").
 for (const api of ["finished", "blocked"]) {

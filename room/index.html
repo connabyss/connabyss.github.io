@@ -226,6 +226,15 @@ function said(m) {
   const what = {p: "passed", f: "failed", c: "a check stopped this pull request", s: "skipped or canceled", r: "running now", u: `running as of ${asOf()} ET; open it for how it ended`}[m[3]];
   return `${m[6]} · ${m[4].split("/")[1]} · ${et(new Date(m[0]), {hour: "numeric", minute: "2-digit"})} ET · ${dur(m[2])} · ${what}`;
 }
+function place(W) {  // the callout starts at its pin, or ends at it near the right edge, or slides inward with an elbow
+  const c = document.querySelector("#hero a.callout");
+  if (!c) return;
+  const t = c.querySelector("text"), x = +c.querySelector("circle").getAttribute("cx"), w = t.getComputedTextLength();
+  let tx = x, anchor = "start";
+  if (x + w > W - 6) { if (x - w >= 6) anchor = "end"; else tx = Math.max(6, W - 6 - w); }
+  t.setAttribute("x", tx); t.setAttribute("text-anchor", anchor);
+  c.querySelector(".elbow").setAttribute("x2", anchor === "end" ? x : Math.min(Math.max(x, tx), tx + w));
+}
 function ring() {  // the picked run's ring, moved in place (no redraw)
   const r = document.getElementById("ring"), g = picked && geo && geo.marks.find(g => g[1][5] === picked[5]);
   if (!r) return;
@@ -308,16 +317,18 @@ function drawNow() {
     if (t >= v0 && t <= v1) {
       const look = at.filter(a => a.issue), x = X(t), y = top;
       const href = look.length ? GH + "connabyss/past-forever/issues/" + look[look.length - 1].issue : GH + "connabyss/past-forever/tree/main/siege";
-      const right = !phone && x > W * .55, tx = phone ? X0 : right ? x - 8 : x + 8;
-      s += `<a href="${href}"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${y - 40}" stroke="#de2878"/>` +
-           `<text x="${tx}" y="${y - 46}" class="co" text-anchor="${right ? "end" : "start"}">${phone ? "" : esc(et(new Date(t), {hour: "numeric", minute: "2-digit"})) + " · "}Siege: ${at.length} random loops thrown at Past Forever` +
+      // the label hangs off its pin at every zoom; place() below sets its side once its real width is known
+      const ly = y - 46;
+      s += `<a href="${href}" class="callout"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${ly + 6}" stroke="#de2878"/>` +
+           `<line class="elbow" x1="${x}" x2="${x}" y1="${ly + 6}" y2="${ly + 6}" stroke="#de2878"/>` +
+           `<text x="${x}" y="${ly}" class="co">${phone ? "" : esc(et(new Date(t), {hour: "numeric", minute: "2-digit"})) + " · "}Siege: ${at.length} random loops thrown at Past Forever` +
            (look.length ? ` · <tspan fill="#de2878">${look.length} need${look.length > 1 ? "" : "s"} a look</tspan>` : "") + `</text></a>`;
     }
   }
   s += back === 0 ? `<line x1="${X1}" x2="${X1}" y1="${top - 40}" y2="${base - 22}" stroke="#c4eed6" stroke-opacity=".7"/><text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">now</text></svg>`
                   : `<text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">${esc(et(new Date(v1), {hour: "numeric", minute: "2-digit"}))} →</text></svg>`;
   box.innerHTML = s;
-  ring();
+  ring(); place(W);
   $("zspan").textContent = span >= DAY ? "showing all 24 h" : `showing ${span < 36e5 ? Math.round(span / 6e4) + " min" : (span / 36e5).toFixed(span < 6 * 36e5 ? 1 : 0).replace(/\.0$/, "") + " h"}, ${et(new Date(v0), {hour: "numeric", minute: "2-digit"})} to ${back ? et(new Date(v1), {hour: "numeric", minute: "2-digit"}) : "now"}`;
   $("zin").disabled = span <= MINSPAN; $("zout").disabled = $("zall").disabled = span >= DAY;
   $("count").textContent = marks.length.toLocaleString("en-US") + " runs";
