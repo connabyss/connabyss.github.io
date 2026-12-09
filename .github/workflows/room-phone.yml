@@ -6,6 +6,7 @@ on:
     paths:
       - "room/**"
       - "tests/room_phone.js"
+      - "tests/room_use.js"
       - ".github/workflows/room-phone.yml"
   workflow_dispatch:
 permissions:
@@ -30,6 +31,7 @@ jobs:
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           node tests/room_phone.js
+          node tests/room_use.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:

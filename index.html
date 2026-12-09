@@ -41,7 +41,10 @@ a{color:inherit}
 /* the black band: 1 / 7 written both ways, full width */
 .band{background:var(--night);color:#e9e1cf;padding:26px 0 34px;overflow:hidden}
 .band .who{font:900 16px/1 var(--display);letter-spacing:.06em;margin:0 32px 18px;display:flex;justify-content:space-between;align-items:baseline}
-.band .who a{font:500 16px/1 var(--display);letter-spacing:.04em;text-decoration:none;color:#9a917f;margin-left:18px}
+.band .who a{font:500 16px/1 var(--display);letter-spacing:.04em;text-decoration:none;color:#9a917f;margin:-14px 0 -14px 6px;padding:14px 6px;display:inline-block}
+.band .who>span:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end}
+a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.band a:focus-visible,footer a:focus-visible{outline-color:var(--gold)}
 .band .who a:hover{color:#e9e1cf}
 .row{white-space:nowrap;font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:700;line-height:1;overflow:hidden}
 .row.right{display:flex;justify-content:flex-end;font-size:clamp(44px,9vw,132px);color:var(--gold);padding-right:32px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
@@ -100,6 +103,7 @@ footer a:hover{border-color:#e9e1cf}
 footer .d{margin-left:auto;font:500 18px var(--display);font-variant-numeric:tabular-nums;color:#8f8774}
 footer .d b{color:var(--gold);font-weight:500}
 
+@media (max-width:480px){.band .who a{padding:14px 4px;margin-left:2px}}
 @media (max-width:900px){
   main{padding:0 20px 32px}
   .band .who,.band .say{margin-left:20px;margin-right:20px}
@@ -126,7 +130,7 @@ footer .d b{color:var(--gold);font-weight:500}
 <body>
 
 <header class="band">
-  <div class="who"><span>CH</span><span><a href="repairs/">repairs</a><a href="https://github.com/connabyss">github</a><a href="https://connabyss.itch.io/">itch</a><a href="https://dev.to/connabyss">dev</a><a href="https://www.fiverr.com/connabyss">hire me</a></span></div>
+  <div class="who"><span>CH</span><span><a href="room/">machine room</a><a href="repairs/">repairs</a><a href="https://github.com/connabyss">github</a><a href="https://connabyss.itch.io/">itch</a><a href="https://dev.to/connabyss">dev</a><a href="https://www.fiverr.com/connabyss">hire me</a></span></div>
   <div class="row left" aria-hidden="true">0.142857142857142857142857142857142857142857142857142857…</div>
   <div class="row right" aria-hidden="true"><span>…142857142857142857142857142857142857142857142857142857143</span></div>
   <p class="say">I make <em>strange games</em> and a few odd tools. Everything here runs in your browser, free.<small>Both gold and gray rows above are 1 ÷ 7.</small></p>
@@ -202,6 +206,7 @@ footer .d b{color:var(--gold);font-weight:500}
     <a href="https://github.com/connabyss">GitHub</a>
     <a href="https://connabyss.itch.io/">itch.io</a>
     <a href="https://dev.to/connabyss">DEV</a>
+    <a href="room/">Machine Room (live)</a>
     <a href="repairs/">Repair log</a>
     <a href="https://www.fiverr.com/connabyss">Hire me on Fiverr</a>
     <span class="d">1 ÷ 7 = <b>…142857143</b></span>

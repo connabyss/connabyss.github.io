@@ -78,12 +78,15 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
 .zoom button:hover{border-color:var(--mint)}.zoom button:disabled{opacity:.4;cursor:default}
 .zoom .hint{flex-basis:100%}
 #pick{min-height:1.5em;font-size:13px;margin:0 0 4px}#pick a{color:var(--cya)}
+#tip{position:fixed;z-index:5;pointer-events:none;display:none;max-width:340px;padding:6px 10px;background:rgba(3,14,9,.95);border:1px solid var(--cya);border-radius:6px;font-size:12.5px;line-height:1.45;color:var(--soft)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cya);outline-offset:3px;border-radius:2px}
+#hero:focus{outline:none}#hero:focus-visible{outline:2px solid var(--cya);outline-offset:-2px}
 .verdicts{background:rgba(5,22,14,.88);border:1px solid rgba(62,124,100,.55);border-radius:14px;padding:18px 20px 14px;margin:22px 0 0}
 .judge{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;font-size:13px;margin:6px 0 14px}
 .judge pre{margin:0;padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 "JetBrains Mono",monospace;color:var(--soft)}
 .judge i{font-style:normal;color:var(--dim)}
-.vr{display:grid;grid-template-columns:2.6em 19em 3.2em 1fr 12em;gap:4px 14px;padding:9px 0;border-top:1px solid rgba(196,238,214,.09);font-size:13.2px;align-items:baseline}
-.vr .big{font-weight:700;font-size:20px;color:var(--wh)}.vr .rec a{color:var(--cya);margin-right:10px;white-space:nowrap}
+.vr{display:grid;grid-template-columns:2.6em 19em 3.2em minmax(0,1fr) minmax(12em,15em);gap:4px 14px;padding:9px 0;border-top:1px solid rgba(196,238,214,.09);font-size:13.2px;align-items:baseline}
+.vr .big{font-weight:700;font-size:20px;color:var(--wh)}.vr .rec{display:flex;flex-wrap:wrap;gap:0 12px;min-width:0}.vr .rec a{color:var(--cya)}
 @media (max-width:1100px){.vr{grid-template-columns:2.4em 1fr 2.6em}.vr .what{grid-column:1/-1}.vr .rec{grid-column:1/-1}.judge{grid-template-columns:1fr}}
 .heads,.fold>summary{display:none}
 .panes>details{display:flex}.panes>details>section{flex:1}
@@ -93,7 +96,7 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
  .siege .r{grid-template-columns:2.2em 1fr 3.2em}.siege .r .said{display:none}.pt{font-size:19px}
  .wide,.long{display:none}.short{display:inline}
  .heads{display:block;margin:6px 0 14px}
- .head{display:block;border-left:3px solid var(--bar);padding:3px 0 3px 10px;margin:8px 0;font-size:14px}
+ .head{display:block;border-left:3px solid var(--bar);padding:11px 0 11px 10px;margin:4px 0;font-size:14px}
  .fold>summary{display:block;list-style:none;cursor:pointer;padding:12px 2px;border-top:1px solid rgba(196,238,214,.18);color:var(--soft);font-size:14px}
  .fold>summary::-webkit-details-marker{display:none}
  .fold>summary:before{content:"▸ ";color:var(--dim)}.fold[open]>summary:before{content:"▾ "}
@@ -108,14 +111,14 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
  <span><b>MACHINE ROOM</b><span class="wide"> &nbsp; <a class="dim" href="https://github.com/connabyss">connabyss</a><span class="dim">@room:~$</span> watch --last 24h</span></span>
  <span><span class="cya">●</span> live · <a id="count" href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json" title="the raw data">… runs</a> in the last 24 h<span class="wide"> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">every mark is one real run</a> · <span id="clock"></span></span></span>
 </div>
-<a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers that drew this picture: today's runs, failures and commits"><picture><source id="art-phone" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-phone.png"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-pulse.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/art.png" alt="Black Sun currents: today's runs and commits across Past Forever, Bite and Trawl, drawn as flowing light. Failures glow magenta." width="1680" height="760" onload="this.closest('a').classList.add('on')"></picture></a>
+<a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers that drew this picture: today's runs, failures and commits"><picture><source id="art-phone" type="image/webp" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-phone.webp"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-pulse.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/art.png" alt="Black Sun currents: today's runs and commits across Past Forever, Bite and Trawl, drawn as flowing light. Failures glow magenta." width="1680" height="760" onload="this.closest('a').classList.add('on')" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.closest('picture').querySelectorAll('source').forEach(x=>x.remove());this.src=this.src.split('?')[0].replace('art.png',matchMedia('(max-width:760px)').matches?'art-phone.png':'art.png')+'?r=1'}"></picture></a>
 <div class="legend artkey"><span class="long">the picture above: every thread is one bot run; every half hour the newest are laid on top and older days fade · <span class="soft">white passed</span> · <span class="mag">pink failed</span> · bright threads = commits · <a href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json">the numbers behind it</a> · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA: failed runs mutate it, outside PRs add permanent genes</a> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/art/paint.py">how it's painted</a></span><span class="short">every bot run, on a canvas that keeps its past · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA →</a></span></div>
 <div class="heads" id="heads"></div>
 <details class="fold" id="f-runs" open><summary>every run, last 24 h</summary>
 <div class="zoom" id="zoom"><button type="button" id="zin" aria-label="zoom in">+</button><button type="button" id="zout" aria-label="zoom out">−</button><button type="button" id="zall">all 24 h</button><span id="zspan">showing all 24 h</span><span class="long hint">scroll to zoom at the pointer · drag to slide · shift + drag a box to zoom into it · double-click for all 24 h · hover a mark to read it, click to open its run</span><span class="short hint">pinch or + to zoom, drag to slide</span></div>
-<div id="hero" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Each mark links to its run."></div>
+<div id="hero" tabindex="0" role="group" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Arrow keys move between runs, Enter opens one, plus and minus zoom, 0 shows all 24 hours."></div>
 <div class="legend">tall = long run · <span class="soft">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span> in 24 h)</span> · <span class="dim">▮ a check stopped a pull request, or skipped / canceled</span> · <span class="cya">▮ running now</span> · tap near a mark to pick it <span id="now"></span></div>
-<div id="pick" class="dim"></div>
+<div id="pick" class="dim" aria-live="polite"></div>
 </details>
 
 <div class="panes">
@@ -210,7 +213,7 @@ function allMarks(now) {
 function draw() {
   const box = $("hero"), W = box.clientWidth || 360, phone = W < 760, now = Date.now();  // folded on a phone: still count the runs
   const H = phone ? 360 : 410, base = H - 12;
-  const X0 = phone ? 14 : 200, X1 = W - (phone ? 46 : 160);
+  const X0 = phone ? 14 : 270, X1 = W - (phone ? 46 : 160);
   const top = phone ? 92 : 122, gap = phone ? 66 : 62;
   span = Math.min(DAY, Math.max(MINSPAN, span)); back = Math.min(DAY - span, Math.max(0, back));
   const v0 = now - back - span, v1 = now - back;
@@ -251,7 +254,7 @@ function draw() {
     const what = {p: "passed", f: "failed", c: "a check stopped this pull request (doing its job)", s: "skipped or canceled", r: "running now"}[c];
     const tip = `${m[6]} · ${m[4].split("/")[1]} · ${et(new Date(m[0]), {hour: "numeric", minute: "2-digit"})} ET · ${dur(m[2])} · ${what}`;
     const on = picked && picked[5] === m[5];
-    s += `<a href="${GH}${esc(m[4])}/actions/runs/${m[5]}" aria-label="${esc(tip)}"><title>${esc(tip)}</title>` +
+    s += `<a href="${GH}${esc(m[4])}/actions/runs/${m[5]}" tabindex="-1" aria-label="${esc(tip)}"><title>${esc(tip)}</title>` +
          (on ? `<rect x="${x - 6}" y="${(y - h / 2 - 5).toFixed(1)}" width="12" height="${(h + 10).toFixed(1)}" rx="3" fill="none" stroke="#28d6e2" stroke-width="1.5"/>` : "") +
          `<line class="m" x1="${x}" x2="${x}" y1="${(y - h / 2).toFixed(1)}" y2="${(y + h / 2).toFixed(1)}" stroke="${col}" stroke-opacity="${op}" stroke-width="${on ? 3 : w}"/></a>`;
   }
@@ -406,30 +409,79 @@ function zoomAt(f, px) {
 function pickAt(px, py, hover) {
   if (!geo) return null;
   const lane = Math.round((py - geo.top) / geo.gap);
-  if (lane < 0 || lane >= LANES.length || Math.abs(py - (geo.top + lane * geo.gap)) > geo.gap * .6) { if (hover && picked) { picked = null; draw(); $("pick").innerHTML = ""; } return null; }
+  if (lane < 0 || lane >= LANES.length || Math.abs(py - (geo.top + lane * geo.gap)) > geo.gap * .6) { if (hover && picked) choose(null); return null; }
   let best = null, bd = 28;  // up to 28 px either side counts as a hit
   for (const [x, m] of geo.marks) if (m[1] === lane && Math.abs(x - px) < bd) { bd = Math.abs(x - px); best = m; }
   if (hover && (best && best[5]) === (picked && picked[5])) return best;
-  picked = best; draw();
-  if (!best) { $("pick").innerHTML = ""; return null; }
-  const what = {p: "passed", f: "failed", c: "a check stopped this pull request", s: "skipped or canceled", r: "running now"}[best[3]];
-  $("pick").innerHTML = `<span class="wh">${esc(best[6])}</span> · ${esc(best[4].split("/")[1])} · ${esc(et(new Date(best[0]), {hour: "numeric", minute: "2-digit"}))} ET · ${esc(dur(best[2]))} · ` +
-    `<span class="${best[3] === "f" ? "mag" : ""}">${what}</span> · <a href="${GH}${esc(best[4])}/actions/runs/${best[5]}">${hover ? "click to open the run" : "open the run"} →</a>`;
+  choose(best, hover ? "click to open the run" : "open the run");
   return best;
+}
+// Pick one mark: ring it, and say what it was under the timeline (and, for a mouse, beside the pointer).
+function choose(m, verb) {
+  picked = m; draw();
+  if (!m) { $("pick").innerHTML = ""; tip.style.display = "none"; return; }
+  const what = {p: "passed", f: "failed", c: "a check stopped this pull request", s: "skipped or canceled", r: "running now"}[m[3]];
+  const head = `<span class="wh">${esc(m[6])}</span> · ${esc(m[4].split("/")[1])} · ${esc(et(new Date(m[0]), {hour: "numeric", minute: "2-digit"}))} ET · ${esc(dur(m[2]))} · ` +
+    `<span class="${m[3] === "f" ? "mag" : ""}">${what}</span>`;
+  $("pick").innerHTML = head + ` · <a href="${GH}${esc(m[4])}/actions/runs/${m[5]}">${verb || "open the run"} →</a>`;
+  tip.innerHTML = head + `<br><span class="cya">${verb === "click to open the run" ? "click to open the run" : "Enter opens the run"}</span>`;
+}
+const tip = document.createElement("div"); tip.id = "tip"; tip.setAttribute("aria-hidden", "true"); document.body.appendChild(tip);
+function tipAt(cx, cy) {  // keep the hover note beside the pointer, inside the window
+  if (!picked) { tip.style.display = "none"; return; }
+  tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, cx + 14)) + "px";
+  tip.style.top = (cy - h - 14 < 8 ? cy + 18 : cy - h - 14) + "px";
+}
+// Keyboard: arrow keys walk the runs in a lane, up and down change lanes, Enter opens, + and - zoom, 0 shows all.
+function step(dir, laneStep) {
+  if (!geo) return;
+  const lane = Math.min(LANES.length - 1, Math.max(0, (picked ? picked[1] : 0) + laneStep));
+  const at = picked ? (geo.marks.find(([, m]) => m[5] === picked[5]) || [geo.X1])[0] : geo.X1;
+  const row = geo.marks.filter(([, m]) => m[1] === lane).sort((a, b) => a[0] - b[0]);
+  if (!row.length) return;
+  let next;
+  if (laneStep || !picked) next = row.reduce((b, r) => Math.abs(r[0] - at) < Math.abs(b[0] - at) ? r : b);
+  else next = dir > 0 ? row.find(r => r[0] > at + .01) : [...row].reverse().find(r => r[0] < at - .01);
+  if (!next) {  // ran off the edge of the view: slide half a view that way, if there's more day there
+    const before = back; back -= dir * span / 2; draw();
+    if (back !== before) step(dir, 0);
+    return;
+  }
+  choose(next[1]);
 }
 (() => {
   const box = $("hero"), pts = new Map();
+  let pageScrolled = 0;
+  addEventListener("scroll", () => { pageScrolled = Date.now(); }, {passive: true});
+  box.addEventListener("keydown", e => {
+    const k = e.key;
+    if (k === "ArrowRight" || k === "ArrowLeft") step(k === "ArrowRight" ? 1 : -1, 0);
+    else if (k === "ArrowUp" || k === "ArrowDown") step(0, k === "ArrowDown" ? 1 : -1);
+    else if (k === "Enter" && picked) location.href = GH + picked[4] + "/actions/runs/" + picked[5];
+    else if (k === "+" || k === "=" || k === "-" || k === "_") {
+      const x = picked && geo ? (geo.marks.find(([, m]) => m[5] === picked[5]) || [geo.X1])[0] : geo ? (geo.X0 + geo.X1) / 2 : 0;
+      zoomAt(k === "+" || k === "=" ? .5 : 2, x);
+    } else if (k === "0" || k === "Escape") { span = DAY; back = 0; choose(null); }
+    else return;
+    e.preventDefault();
+  });
   let start = null, moved = false, pinch = null, band = null, go = 0;
   const bandEl = document.createElement("div"); bandEl.id = "band";
   const local = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   box.addEventListener("wheel", e => {
+    // Don't trap the page: a wheel that is already scrolling the page keeps scrolling it, and so does scrolling
+    // past the end of the zoom (down at all 24 h, up at the closest zoom).
+    if (!e.ctrlKey && (Date.now() - pageScrolled < 500 || (Math.abs(e.deltaY) > Math.abs(e.deltaX) && (e.deltaY > 0 ? span >= DAY : span <= MINSPAN)))) return;
     if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {  // sideways scroll slides
       if (!geo) return; e.preventDefault(); back += e.deltaX / (geo.X1 - geo.X0) * span; draw(); return;
     }
-    e.preventDefault(); zoomAt(Math.exp(e.deltaY * (e.ctrlKey ? .01 : .0018)), local(e)[0]);
+    e.preventDefault(); tip.style.display = "none"; zoomAt(Math.exp(e.deltaY * (e.ctrlKey ? .01 : .0018)), local(e)[0]);
   }, {passive: false});
   box.addEventListener("pointerdown", e => {
     if (e.button) return;
+    tip.style.display = "none";
     pts.set(e.pointerId, local(e));
     box.setPointerCapture(e.pointerId);
     if (pts.size === 1) { start = {p: local(e), back, box: e.shiftKey && e.pointerType === "mouse"}; moved = false; }
@@ -437,7 +489,7 @@ function pickAt(px, py, hover) {
   });
   box.addEventListener("pointermove", e => {
     if (!geo) return;
-    if (!pts.has(e.pointerId)) { if (e.pointerType === "mouse") { const [x, y] = local(e); pickAt(x, y, true); } return; }
+    if (!pts.has(e.pointerId)) { if (e.pointerType === "mouse") { const [x, y] = local(e); pickAt(x, y, true); tipAt(e.clientX, e.clientY); } return; }
     pts.set(e.pointerId, local(e));
     if (pts.size >= 2 && pinch) {
       const [a, b] = [...pts.values()], d = Math.abs(a[0] - b[0]) || 1;
@@ -474,7 +526,7 @@ function pickAt(px, py, hover) {
     } else { const p = [...pts.values()][0]; start = {p, back}; }
   };
   box.addEventListener("dblclick", e => { e.preventDefault(); clearTimeout(go); span = DAY; back = 0; draw(); });
-  box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !pts.size && picked) { picked = null; draw(); $("pick").innerHTML = ""; } });
+  box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !pts.size && picked) choose(null); tip.style.display = "none"; });
   box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
   box.addEventListener("click", e => { if (e.target.closest("a") && e.detail) e.preventDefault(); });  // pointer taps pick; keyboard Enter still follows the link
   $("zin").onclick = () => zoomAt(.5, geo ? geo.X1 - (geo.X1 - geo.X0) * .5 : 0);
@@ -533,7 +585,7 @@ function art() {
     const first = artAt === null; artAt = a.now;
     if (first) return;
     const q = "?v=" + encodeURIComponent(a.now);
-    for (const id of ["art-phone", "art-pulse"]) $(id).srcset = $(id).srcset.split("?")[0] + q;
+    for (const id of ["art-phone", "art-pulse"]) if ($(id)) $(id).srcset = $(id).srcset.split("?")[0] + q;  // gone if the picture fell back to PNG
     $("art-img").src = $("art-img").src.split("?")[0] + q;
   }).catch(() => {});
 }
