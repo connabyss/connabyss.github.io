@@ -19,6 +19,10 @@ for (const width of [1440, 1280, 1024]) {
   page.on("pageerror", e => errors.push(e.message));
   await page.goto(URL, { waitUntil: "networkidle" });
   await page.waitForTimeout(1500);
+  // retired wording stays retired (same list as connabyss/connabyss tests/test_wording.py)
+  const text = await page.evaluate(() => document.body.innerText + " " + [...document.querySelectorAll("[title],[aria-label],[alt]")].map(e => e.title + " " + e.getAttribute("aria-label") + " " + e.alt).join(" "));
+  const retired = [/top\s*=\s*midnight/i, /bottom\s*=\s*11\s*pm/i, /band of the hour/i].filter(r => r.test(text));
+  if (width === 1440) retired.length ? bad("retired wording is back on the page: " + retired.join(", ")) : ok("no retired wording on the page");
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   wide > 1 ? bad(`at ${width} px the page is ${wide} px wider than the window`) : ok(`no sideways scroll at ${width} px`);
   if (width !== 1440) { await page.close(); continue; }
