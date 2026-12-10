@@ -39,7 +39,7 @@ def test_every_open_seat_has_a_job_post_or_says_why():
 
 
 def test_every_seat_links_somewhere_real():
-    # CH 12-09: some seats had no link. Every seat links to its robot, its job post, or a "who runs it" note.
+    # CH 12-09: some seats had no link. Every seat links to its robot, its job post, or says who runs it (WHO map).
     seats = json.loads((ROOT / "room" / "seats.json").read_text(encoding="utf-8"))["seats"]
     page = (ROOT / "room" / "index.html").read_text(encoding="utf-8")
     for s in seats:
@@ -47,4 +47,5 @@ def test_every_seat_links_somewhere_real():
         assert href, f"{s['name']} has no link"
         assert href.startswith(("https://", "#co-")), f"{s['name']}: {href}"
         if href.startswith("#"):
-            assert f'id="{href[1:]}"' in page, f"{s['name']} points at {href}, which the page doesn't have"
+            # CH 12-10: no notes block; the page's WHO map says who does it in plain words under the seat.
+            assert f'"{href[1:]}": [' in page, f"{s['name']} points at {href}, which the page's WHO map doesn't explain"

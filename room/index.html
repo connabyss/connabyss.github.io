@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--base:#0c2c1f;--grid:#3e7c64;--mint:#c4eed6;--cya:#28d6e2;--mag:#de2878;--dim:#5f9c80;--soft:#a9d8bf;--wh:#e6fff1}
+:root{--base:#0c2c1f;--grid:#3e7c64;--mint:#c4eed6;--cya:#28d6e2;--mag:#de2878;--magt:#ff6fa3;--dim:#86bfa3;--soft:#a9d8bf;--wh:#e6fff1}
 *{box-sizing:border-box}
 html{background:#0c2c1f}
 body{margin:0;color:var(--mint);font:15px/1.5 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;min-height:100vh;
@@ -27,21 +27,21 @@ body{margin:0;color:var(--mint);font:15px/1.5 "JetBrains Mono",ui-monospace,Menl
  linear-gradient(90deg,rgba(62,124,100,.16) 1px,transparent 1px) 0 0/40px 40px,
  linear-gradient(rgba(62,124,100,.34) 1px,transparent 1px) 0 0/200px 200px,
  linear-gradient(90deg,rgba(62,124,100,.34) 1px,transparent 1px) 0 0/200px 200px,#0c2c1f}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 35%,transparent 55%,rgba(3,14,9,.7))}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 35%,transparent 65%,rgba(3,14,9,.35))}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline;text-decoration-color:rgba(196,238,214,.5)}
 .wrap{max-width:1640px;margin:0 auto;padding:22px 20px 40px}
-.top{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;color:#7fb79c;font-size:14px}
+.top{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;color:#86bfa3;font-size:14px}
 .top b{color:var(--mint);letter-spacing:.32em;font-size:16px}
-.dim{color:var(--dim)}.mag{color:var(--mag)}.cya{color:var(--cya)}.wh{color:var(--wh)}.soft{color:var(--soft)}
+.dim{color:var(--dim)}.mag{color:var(--magt)}.cya{color:var(--cya)}.wh{color:var(--wh)}.soft{color:var(--soft)}
 #art{display:none;margin:14px -20px 0;line-height:0}#art.on{display:block}#art img{width:100%;height:auto;display:block}
 @media (min-width:761px){#art img{max-height:max(300px,calc(100vh - 400px));object-fit:cover;object-position:50% 100%}}  /* desktop: the timeline peeks above the fold; the caption at the bottom always shows */
 h1{margin:0;font:inherit}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #hero{position:relative;margin:0 -20px 0;min-height:360px}
 #hero svg{display:block}
-#hero .tk{font:12px "JetBrains Mono",monospace;fill:#5f9c80;text-anchor:middle}
+#hero .tk{font:12px "JetBrains Mono",monospace;fill:#86bfa3;text-anchor:middle}
 #hero .ln{font:700 14px "JetBrains Mono",monospace;fill:var(--mint);letter-spacing:.14em}
-#hero .ls{font:11.5px "JetBrains Mono",monospace;fill:#5f9c80}
+#hero .ls{font:11.5px "JetBrains Mono",monospace;fill:#86bfa3}
 #hero .co{font:12.5px "JetBrains Mono",monospace;fill:var(--mint)}
 #hero a:hover line.m{stroke-opacity:1!important;stroke-width:3}
 .legend{font-size:12px;color:var(--dim);margin:2px 0 18px}
@@ -57,9 +57,9 @@ h1{margin:0;font:inherit}.sr{position:absolute;width:1px;height:1px;overflow:hid
 .siege .r{grid-template-columns:2.4em 1fr 11.5em 3.4em}
 .bite .r{grid-template-columns:7.5em auto 1fr}
 .r>*{overflow:hidden;text-overflow:ellipsis}
-.why{white-space:normal;color:var(--mag);padding-left:3.2em;margin-bottom:2px}
+.why{white-space:normal;color:var(--magt);padding-left:3.2em;margin-bottom:2px}
 .foot{border-top:1px solid rgba(62,124,100,.5);padding-top:10px;margin-top:12px;font-size:14px}
-.bot{display:flex;gap:10px 30px;flex-wrap:wrap;align-items:center;font-size:14px;color:#7fb79c;margin:22px 0 0}
+.bot{display:flex;gap:10px 30px;flex-wrap:wrap;align-items:center;font-size:14px;color:#86bfa3;margin:22px 0 0}
 .cur{display:inline-block;width:9px;height:16px;background:var(--mint);vertical-align:-3px;animation:b 1.1s steps(1) infinite}
 @keyframes b{50%{opacity:0}}
 #now{color:var(--cya)}
@@ -69,10 +69,10 @@ li{break-inside:avoid;display:grid;grid-template-columns:16px 1fr;gap:2px 10px;p
 .lamp{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--cya);box-shadow:0 0 8px var(--cya)}
 .broken .lamp{background:var(--mag);box-shadow:0 0 8px var(--mag)}
 .late .lamp{background:none;border:2px solid var(--mint);box-shadow:none}
-.asleep .lamp{background:none;border:2px solid #5a8270;box-shadow:none}
+.asleep .lamp{background:none;border:2px solid #7fa392;box-shadow:none}
 .name{font-weight:700;color:var(--wh)}.broken .name{color:#f078aa}
-.what{color:var(--dim)}.note{grid-column:2;color:var(--cya)}.broken .note{color:var(--mag)}.asleep .note{color:#5a8270}
-.end{color:#5a8270;margin-top:26px;font-size:13px}
+.what{color:var(--dim)}.note{grid-column:2;color:var(--cya)}.broken .note{color:var(--magt)}.asleep .note{color:#7fa392}
+.end{color:#7fa392;margin-top:26px;font-size:13px}
 #band{position:absolute;top:0;bottom:22px;background:rgba(40,214,226,.12);border-left:1px solid var(--cya);border-right:1px solid var(--cya);pointer-events:none;display:none}
 #hero{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}#hero.drag{cursor:grabbing}
 .zoom{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:12px;color:var(--dim);margin:2px 0 4px}
@@ -121,10 +121,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .co-grid{columns:5 210px;column-gap:22px}.co-grid section{break-inside:avoid;margin:0 0 14px;border-left:1px solid rgba(196,238,214,.18);padding-left:10px}
 .co-grid h3{font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--dim);margin:0 0 4px}.co-grid h3 span{color:var(--mint)}
 .co-grid ul{list-style:none;margin:0;padding:0;columns:auto}.co-grid li{display:block;line-height:1.45;margin:0 0 3px;padding:0 0 0 16px;text-indent:-16px;border:0;font-size:13px;overflow-wrap:anywhere}
-.co-grid li a{color:inherit;text-decoration:none;border-bottom:1px dotted #2d6b50}.co-grid .s-e,.co-grid .s-e a{color:var(--dim)}.co-grid .s-e a{border-bottom-style:dashed}.co-grid .s-b{color:var(--cya)}
-.co-grid li i,.co-key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle;position:relative;top:-1px;box-sizing:border-box;font-style:normal}
-i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint)}i.d-b{background:var(--cya)}i.d-e{border:1px dashed var(--dim)}
-.co-key{font-size:12px;color:var(--dim);margin:4px 0}.co-who{margin:14px 0 0;font-size:12.5px;color:var(--dim);display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.co-who dt{color:var(--wh);font-weight:500}.co-who dd{margin:0}.co-who dt:target,.co-who dt:target+dd{color:var(--cya)}@media(max-width:760px){.co-who{grid-template-columns:1fr;gap:2px}.co-who dd{margin-bottom:8px}}.co-key i{margin-left:12px}.co-by{color:var(--cya)}
+.co-grid li a{color:inherit;text-decoration:none}.co-grid li a:hover,.co-grid li a:focus-visible{text-decoration:underline}.co-grid .s-e,.co-grid .s-e a{color:var(--dim)}.co-grid .s-b{color:var(--mint)}
+.co-grid li i,.co-key i,.co-tally i,#bot i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle;position:relative;top:-1px;box-sizing:border-box;font-style:normal}
+i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint);background:linear-gradient(90deg,var(--mint) 50%,transparent 50%)}i.d-b{background:var(--cya)}i.d-e{border:1.5px dashed var(--soft)}
+.did{list-style:none;margin:10px 0 18px;padding:0;display:grid;gap:10px}.did li{display:block;padding:0;border:0;font-size:15px;line-height:1.45}.did a{color:var(--mint);text-decoration:none}.did a:hover,.did a:focus-visible{text-decoration:underline}.did b{color:var(--wh);font-weight:500;font-size:19px;margin-right:8px}.did .x b,.did .x{color:var(--magt)}.did .dw{display:block;margin-top:2px;color:var(--dim);font-size:12.5px}
+.co-more{margin:6px 0 0}.co-more>summary{cursor:pointer;color:var(--cya);font-size:14px;padding:12px 0;min-height:44px;box-sizing:border-box}.co-more>summary:focus-visible{outline:2px solid var(--cya);outline-offset:2px}
+.co-keys{border:1px solid rgba(196,238,214,.18);border-radius:10px;padding:12px 14px;margin:8px 0 18px;background:rgba(5,22,14,.55)}.co-keys .bot{margin:0 0 10px}.co-keys .co-tally{margin:0 0 10px}
+.co-key{font-size:12.5px;color:var(--soft);margin:4px 0;display:flex;flex-wrap:wrap;gap:4px 16px}.co-key span{white-space:nowrap}
+i.l-r,i.l-l,i.l-x,i.l-a{display:inline-block;width:7px;height:7px;border-radius:1px;margin:0 6px 0 0;vertical-align:middle;position:relative;top:-1px;box-sizing:border-box}
+i.l-r,i.l-l,i.l-a{background:var(--wh)}i.l-x{background:var(--mag)}#bot i.l-r,#bot i.l-x,.co-grid li i.l-r,.co-grid li i.l-l,.co-grid li i.l-a,.co-grid li i.l-x,.co-key i.l-r,.co-key i.l-x{border-radius:1px}
+.co-grid li .co-r{white-space:nowrap;margin-left:6px}.co-grid li .co-r i{margin:0 2px 0 0}.co-x{font-size:11px;color:var(--soft);margin-left:2px}.co-grid .co-n{display:block;text-indent:0;font-size:11.5px;color:var(--cya)}.co-grid .co-n.x{color:var(--magt)}
+.co-w{display:block;color:var(--dim);font-size:11.5px}.co-w a{color:var(--dim)}.co-grid .co-hw{color:var(--cya);font-size:11.5px;white-space:nowrap}.co-by{color:var(--cya)}
 </style>
 </head>
 <body>
@@ -136,7 +143,7 @@ i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint)}i.d-b{backgrou
 <a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers that drew this picture: today's runs, failures and commits"><picture><source id="art-phone" type="image/webp" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-phone.webp"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/art-pulse.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/art.png" alt="Black Sun currents: today's runs and commits across Past Forever, Bite and Trawl, drawn as flowing light. Failures glow magenta." width="1680" height="760" onload="this.closest('a').classList.add('on')" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.closest('picture').querySelectorAll('source').forEach(x=>x.remove());this.src=this.src.split('?')[0].replace('art.png',matchMedia('(max-width:760px)').matches?'art-phone.png':'art.png')+'?r=1'}"></picture></a>
 <div class="legend artkey"><span class="long">the picture above: every thread is one bot run; every half hour the newest are laid on top and older days fade · <span class="soft">white passed</span> · <span class="mag">pink failed</span> · bright threads = commits · <a href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json">the numbers behind it</a> · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA: failed runs mutate it, outside PRs add permanent genes</a> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/art/paint.py">how it's painted</a></span><span class="short">every bot run, on a canvas that keeps its past · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA →</a></span></div>
 <div class="heads" id="heads"></div>
-<nav class="tabs" id="tabs" role="tablist" aria-label="Machine Room sections"><span class="tp" aria-hidden="true">room:~$</span><a role="tab" href="#runs" data-p="f-runs">every run</a><a role="tab" href="#siege" data-p="f-siege">siege</a><a role="tab" href="#bite" data-p="f-bite">bite</a><a role="tab" href="#trawl" data-p="f-trawl">trawl</a><a role="tab" href="#verdicts" data-p="f-shop">verdicts</a><a role="tab" href="#visitors" data-p="f-doors">visitors</a><a role="tab" href="#robots" data-p="f-bots">robots</a><a role="tab" href="#company" data-p="f-seats">company</a></nav>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Machine Room sections"><span class="tp" aria-hidden="true">room:~$</span><a role="tab" href="#runs" data-p="f-runs">every run</a><a role="tab" href="#siege" data-p="f-siege">siege</a><a role="tab" href="#bite" data-p="f-bite">bite</a><a role="tab" href="#trawl" data-p="f-trawl">trawl</a><a role="tab" href="#verdicts" data-p="f-shop">verdicts</a><a role="tab" href="#visitors" data-p="f-doors">visitors</a><a role="tab" href="#company" data-p="f-seats">company</a></nav>
 <details class="fold" id="f-runs" open><summary>every run, last 24 h</summary>
 <div class="zoom" id="zoom"><button type="button" id="zin" aria-label="zoom in">+</button><button type="button" id="zout" aria-label="zoom out">−</button><button type="button" id="zall">all 24 h</button><span id="zspan">showing all 24 h</span><span class="long hint">scroll to zoom at the pointer · drag to slide · shift + drag a box to zoom into it · double-click for all 24 h · hover a mark to read it, click to open its run</span><span class="short hint">pinch or + to zoom, drag to slide</span></div>
 <div id="hero" tabindex="0" role="group" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Arrow keys move between runs, Enter opens one, plus and minus zoom, 0 shows all 24 hours."></div>
@@ -202,25 +209,18 @@ why retire</pre><pre id="v-say"></pre></div>
 </details>
 <details class="fold" id="f-seats" open><summary>the company: every job a real team has</summary>
 <section class="company">
- <div class="ph"><a href="seats.json">room/seats.json</a> · <span id="co-sum">…</span></div>
- <div class="pt">Org chart of a one-person company</div>
- <div class="dim">Every seat links to the robot doing the job, or to its job post if nobody has it yet. Build an open seat's robot and it lights up with your name.</div>
+ <div class="ph"><a href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json">live.json</a> · <span id="did-at">the last 24 hours</span></div>
+ <div class="pt">What the robots did in the last 24 hours</div>
+ <ul class="did" id="did"><li class="dim">Loading…</li></ul>
+ <details class="co-more" id="co-more"><summary>The full org chart: <span id="co-sum">every job</span></summary>
+ <div class="dim">Who does each job. A white square is a robot doing it (×3 means three robots). <span class="cya">help wanted</span> means nobody has it yet: build its robot and the seat gets your name.</div>
+ <div class="co-keys">
  <div class="co-tally" id="co-tally"></div>
- <div class="co-grid" id="co-grid"></div>
- <div class="co-key"><i class="d-f"></i>filled <i class="d-p"></i>partly <i class="d-b"></i>being built now <i class="d-e"></i>open seat: a job post</div>
- <dl class="co-who" aria-label="who runs the seats that have no script to link">
-  <dt id="co-H">CH, by hand</dt><dd>Jobs CH still does himself. No robot has the seat yet, so there's no file to show. Each one is a seat a robot could take.</dd>
-  <dt id="co-C">Claude, steered by CH</dt><dd>Claude sessions CH starts and steers: a coordinator, weekly tasks and build threads. They run in Claude, not in a repo, so there's no script to link. What they make lands as pull requests: <a href="https://github.com/search?q=user%3Aconnabyss+is%3Apr+is%3Amerged&amp;type=pullrequests&amp;s=created&amp;o=desc">every merged one</a>.</dd>
-  <dt id="co-PC">CH's PC</dt><dd>Plain scripts on CH's own computer, like the task that reopens an app when it quits. Machine-only, nothing to publish. The PC's public robot is <a href="https://github.com/connabyss/bite/blob/main/bot/NIGHT_CLERK.md">Night Clerk</a>.</dd>
-  <dt id="co-new">Being built</dt><dd>A thread is building it right now. The link moves to its file once it merges.</dd>
-  <dt id="co-priv">Private</dt><dd>Runs with CH's own accounts, so its code stays private.</dd>
- </dl>
+ <div class="bot" id="bot"></div>
+ </div>
+ <div class="co-grid" id="co-grid"><noscript><p>This page draws itself from <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json">live.json</a>, <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/room.json">room.json</a> and <a href="seats.json">seats.json</a>, which needs JavaScript.</p></noscript></div>
+ </details>
 </section>
-</details>
-<details class="fold" id="f-bots" open><summary id="bots-sum">every robot</summary>
-<div class="bot" id="bot"></div>
-
-<div id="list"><noscript><p>This page draws itself from <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json">live.json</a> and <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/room.json">room.json</a>, which needs JavaScript.</p></noscript></div>
 </details>
 <p class="end"><span class="long">A plain script draws this page from real GitHub data (no AI writes it): a GitHub Action reads every run every half hour (<a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">live.py</a>), and this page asks GitHub for runs that are going right now. A broken robot in Bite, Trawl or Past Forever gets an issue: the Machine Room files a <b>starter issue</b> (label machine-room) unless one already covers it, like the fuzzer's own. Fix it and it shows here with your name. A red check on a pull request isn't a broken robot: it's the check stopping a change before it reaches main, so it's drawn dim, not pink. Robots on CH's PC sleep when he does: gray, not red.</span><span class="short">A plain script draws this page from real GitHub data (no AI writes it). <a href="https://github.com/connabyss/connabyss.github.io/blob/HEAD/room/DESIGN.md">How it's laid out →</a></span></p>
 </main>
@@ -421,7 +421,7 @@ function trawl() {
   TERMS.forEach((v, i) => {
     const x = X(v).toFixed(1);
     s += `<a href="https://oeis.org/A343507"><title>a(${i + 1}) = ${v.toLocaleString("en-US")}</title><rect x="${x - 4}" y="48" width="8" height="28" fill="transparent"/><line x1="${x}" x2="${x}" y1="50" y2="74" stroke="#c4eed6" stroke-width="2"/></a>`;
-    if ([0, 4, 8, 11].includes(i)) s += `<text x="${x}" y="94" style="font:12px 'JetBrains Mono',monospace;fill:#7fb79c;text-anchor:middle">a(${i + 1})</text>`;
+    if ([0, 4, 8, 11].includes(i)) s += `<text x="${x}" y="94" style="font:12px 'JetBrains Mono',monospace;fill:#86bfa3;text-anchor:middle">a(${i + 1})</text>`;
   });
   const hu = live && live.hunt, a = X(TERMS[11]), b = X(1e14);
   const cleared = hu && hu.cleared_to ? X(hu.cleared_to) : a;
@@ -450,25 +450,18 @@ function trawl() {
 function robots() {
   if (!room) return;
   const c = room.count, broken = room.robots.filter(r => r.state === "broken"), pc = room.robots.filter(r => r.group === "On CH's PC");
-  let h = `<a href="#robots"><span class="wh">${room.robots.length} robots</span></a><a href="#robots"><span class="cya">●</span> ${c.running} on schedule</a>`;
-  if (c.late) h += `<a href="#robots"><span class="wh">○</span> ${c.late} late</a>`;
-  if (pc.length) h += `<a href="#pc">○ ${pc.length} on CH's PC (${c.awake ? "awake" : "asleep"})</a>`;
+  let h = `<a href="#robots"><span class="wh"><i class="l-r"></i>${room.robots.length} robots:</span></a><a href="#robots">${c.running} on schedule</a>`;
+  if (c.late) h += `<a href="#robots">${c.late} late</a>`;
+  if (pc.length) h += `<a href="#pc">${pc.length} run on CH's PC${c.awake ? "" : " (PC off now)"}</a>`;
   for (const r of broken) {
     const href = r.issue_url || r.run || GH + r.repo + "/blob/HEAD/" + r.path;
-    h += `<a href="${esc(href)}"><span class="mag">✕ broken:</span> ${esc(r.group.toLowerCase())} ${esc(r.name.toLowerCase())}${r.issue ? " · issue #" + r.issue : ""}</a>`;
+    h += `<a href="${esc(href)}" title="${esc(r.what || "")}"><span class="mag"><i class="l-x"></i>1 broken:</span> ${esc(r.name)} (${esc(r.group)})${r.issue ? " · issue #" + r.issue : ""}</a>`;
   }
-  $("bot").innerHTML = h + '<span style="margin-left:auto"><span class="cur"></span></span>';
-  let list = "", group = null;
-  for (const r of room.robots) {
-    if (r.group !== group) { list += (group ? "</ul>" : "") + `<h2${group ? "" : ' id="robots"'}${r.group === "On CH's PC" ? ' id="pc"' : ""}>${esc(r.group).toUpperCase()}</h2><ul>`; group = r.group; }
-    const link = r.issue_url ? ` · <a href="${esc(r.issue_url)}">open the issue</a>` : r.run ? ` · <a href="${esc(r.run)}">failed run</a>` : "";
-    const wf = r.repo ? `<a class="name" href="${GH}${esc(r.repo)}/actions/workflows/${esc(r.path.split("/").pop())}">${esc(r.name)}</a>` : `<span class="name">${esc(r.name)}</span>`;
-    list += `<li class="${esc(r.state)}"><span class="lamp"></span><span>${wf} <span class="what">${esc(r.what)}</span></span><span class="note">${esc(r.note)}${link}</span></li>`;
-  }
-  $("list").innerHTML = list + "</ul>";
+  $("bot").innerHTML = h;
+  drawCompany();
 }
 
-function all() { draw(); siege(); bite(); trawl(); heads(); shop(); }
+function all() { draw(); siege(); bite(); trawl(); heads(); shop(); did(); }
 
 // Phones get three headline lines; the details sit under the tabs (DESIGN.md).
 function heads() {
@@ -479,13 +472,12 @@ function heads() {
   if (room) {
     const broken = room.robots.filter(r => r.state === "broken");
     h += `<a class="head" style="--bar:#28d6e2" href="#robots">${room.robots.length} robots · ${broken.length ? `<span class="mag">${broken.length} broken</span>` : "none broken"} <span class="cya">→</span></a>`;
-    $("bots-sum").textContent = `all ${room.robots.length} robots`;
   }
   $("heads").innerHTML = h;
 }
 const PHONE = matchMedia("(max-width:760px)");
 // Tabs (CH 12-09): one section at a time, picked from a terminal-style tab bar; the hash names the tab.
-const TABS = [...document.querySelectorAll("#tabs a")], ALIAS = { pc: "robots", "f-seats": "company" };
+const TABS = [...document.querySelectorAll("#tabs a")], ALIAS = { pc: "company", robots: "company", "f-seats": "company" };
 TABS.forEach((a, i) => a.dataset.n = i);
 function tab(name, focus) {
   const key = ALIAS[name] || (name.startsWith("co-") ? "company" : name);  // #co-H etc: a "who runs it" note in the company tab
@@ -712,7 +704,7 @@ function load() {
   fetch("verdicts.json", {cache: "no-store"}).then(r => r.json()).then(d => { verdicts = d; shop(); }).catch(() => {});
   fetch("https://raw.githubusercontent.com/connabyss/connabyss/insights/week.json", {cache: "no-store"}).then(r => r.json()).then(d => { insights = d; doors(); }).catch(() => {});
   fetch(RAW + "live.json", {cache: "no-store"}).then(r => r.json()).then(d => { live = d; all(); }).catch(() => {});
-  fetch(RAW + "room.json", {cache: "no-store"}).then(r => r.json()).then(d => { room = d; robots(); heads(); }).catch(() => {});
+  fetch(RAW + "room.json", {cache: "no-store"}).then(r => r.json()).then(d => { room = d; robots(); heads(); did(); }).catch(() => {});
 }
 
 // Runs going right now: ask GitHub, one repo at a time, without a key (60 asks an hour is GitHub's limit, so one a
@@ -755,25 +747,80 @@ setInterval(poll, 75e3);
 setTimeout(() => { poll(); poll(); poll(); poll(); }, 1500);  // a first look at all four lanes, then one a turn
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(all, 150); });
 
-// The company fold: room/seats.json, one dot per seat, each linking to its robot or its job post.
+// The company tab: room/seats.json, one dot per seat, each with the robots doing that job (room.json, matched by
+// workflow file) and their lights. Robots that have no seat yet get a section of their own, so none go missing.
+let seats = null;
 function company() {
-  fetch("seats.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
-    const by = {}, n = {filled: 0, partial: 0, building: 0, empty: 0};
-    for (const s of d.seats) { (by[s.dept] = by[s.dept] || []).push(s); n[s.status]++; }
-    const free = d.seats.filter(s => s.status === "filled" && (s.runs_on === "A" || s.runs_on === "PC")).length;
-    $("co-sum").textContent = `1 human · ${free} robots on the payroll at $0 · ${d.seats.length} seats`;
-    $("co-tally").innerHTML = `<span><b>${n.filled}</b>filled</span><span><b>${n.partial}</b>partly</span><span><b class="cya">${n.building}</b>being built</span><span><b>${n.empty}</b>open seats</span>`;
-    const dot = {filled: "f", partial: "p", building: "b", empty: "e"};
-    $("co-grid").innerHTML = d.depts.map(dep => {
-      const list = by[dep] || [], full = list.filter(s => s.status === "filled").length;
-      return `<section><h3>${esc(dep.toUpperCase())} <span>${full}/${list.length}</span></h3><ul>` + list.map(s => {
-        const href = s.status === "empty" ? (s.issue || "") : (s.link || "");
-        const tip = esc((s.note || "") + (s.status === "empty" && s.issue ? " · open: build it" : ""));
-        const name = esc(s.name) + (s.by ? ` <span class="co-by">@${esc(s.by)}</span>` : "");
-        return `<li class="s-${dot[s.status]}" title="${tip}"><i class="d-${dot[s.status]}"></i>${href ? `<a href="${esc(href)}">${name}</a>` : name}</li>`;
-      }).join("") + "</ul></section>";
-    }).join("");
-  }).catch(() => { $("co-sum").textContent = "couldn't load room/seats.json"; });
+  fetch("seats.json", {cache: "no-cache"}).then(r => r.json()).then(d => { seats = d; drawCompany(); })
+    .catch(() => { $("co-sum").textContent = "couldn't load room/seats.json"; });
+}
+// Seats with no public file say who does the job in plain words, right under the name (CH 12-10: no notes block to decode).
+const WHO = {
+  "co-H": ["CH does this one by hand", ""],
+  "co-C": ["a Claude session does this", "https://github.com/search?q=user%3Aconnabyss+is%3Apr+is%3Amerged&type=pullrequests&s=created&o=desc"],
+  "co-PC": ["a script on CH's PC (not public)", "https://github.com/connabyss/bite/blob/main/bot/NIGHT_CLERK.md"],
+  "co-new": ["being built right now", ""],
+  "co-priv": ["private: runs with CH's accounts", ""],
+};
+// The company tab leads with what the robots did, from live data, rebuilt on every refresh (CH 12-10: most people
+// don't know why a department matters, so show outcomes, not job titles). Every line links to its proof.
+let merged = null;
+function did() {
+  if (!live) return;
+  const day = Date.parse(live.at) - 864e5, recent = a => Date.parse(a) >= day, N = n => n.toLocaleString("en-US");
+  const L = [], line = (href, n, text, why, bad) => L.push(`<li${bad ? ' class="x"' : ""}><a href="${esc(href)}"><b>${n}</b>${text}</a>${why ? `<span class="dw">${why}</span>` : ""}</li>`);
+  const c = live.count || {};
+  line("#runs", N(c.runs || 0), `robot runs${c.failed ? `, ${c.failed} failed` : ", none failed"}`, "every check, build and post the robots did on their own");
+  if (merged != null) line(`${GH}search?q=user%3Aconnabyss+is%3Apr+is%3Amerged+merged%3A%3E%3D${merged.since}&type=pullrequests&s=updated&o=desc`, N(merged.n), `pull request${merged.n === 1 ? "" : "s"} merged`, "changes that landed in the projects");
+  const b = (live.bite || []).filter(r => recent(r.at)), guarded = b.reduce((k, r) => k + [...r.marks].filter(m => m === "y").length, 0);
+  if (b.length) line("#bite", N(b.length), `pull request${b.length === 1 ? "" : "s"} checked by Bite: ${guarded} fix${guarded === 1 ? "" : "es"} in them proven by a test`, "Bite is the tool that checks a \"fixed\" claim has a test that fails without it");
+  const at = ((live.siege || {}).attacks || []).filter(a => recent(a.at)), held = at.filter(a => a.verdict === "held").length;
+  if (at.length) line("#siege", N(at.length), `attack${at.length === 1 ? "" : "s"} on Past Forever, ${held === at.length ? "none found a wrong answer" : `${at.length - held} found a wrong answer`}`, "Past Forever is the language here; anyone can throw a loop at it to catch it lying", held !== at.length);
+  const hu = live.hunt;
+  if (hu && hu.per_hour) line("#trawl", `${(hu.per_hour * 24 / 1e12).toFixed(1)} trillion`, "more numbers ruled out in the hunt for a(13)", `a(13) is the next unknown term of a math sequence; nothing below ${(hu.cleared_to / 1e12).toFixed(2)} trillion so far`);
+  for (const r of ((room && room.robots) || []).filter(r => r.state === "broken"))
+    line(r.issue_url || r.run || GH + r.repo, "1", `robot broken: ${esc(r.group)}'s ${esc(r.name)} check, ${esc(r.note)}`, "listed here until its next run passes", true);
+  $("did").innerHTML = L.join("");
+  $("did-at").textContent = `the 24 hours up to ${new Date(live.at).toLocaleString("en-US", {hour: "numeric", minute: "2-digit", timeZoneName: "short"})}`;
+}
+(() => {
+  const since = new Date(Date.now() - 864e5).toISOString().slice(0, 19) + "Z";
+  fetch(`https://api.github.com/search/issues?q=${encodeURIComponent(`user:connabyss is:pr is:merged merged:>=${since}`)}&per_page=1`)
+    .then(r => r.ok ? r.json() : null).then(d => { if (d) { merged = {n: d.total_count, since}; did(); } }).catch(() => {});
+})();
+
+function drawCompany() {
+  if (!seats) return;
+  const d = seats, by = {}, n = {filled: 0, partial: 0, building: 0, empty: 0};
+  for (const s of d.seats) { (by[s.dept] = by[s.dept] || []).push(s); n[s.status]++; }
+  const free = d.seats.filter(s => s.status === "filled" && (s.runs_on === "A" || s.runs_on === "PC")).length;
+  $("co-sum").textContent = `${d.seats.length} jobs a real team has, and who does each`;
+  $("co-tally").innerHTML = `<span><i class="d-f"></i><b>${n.filled}</b>filled</span><span><i class="d-p"></i><b>${n.partial}</b>partly</span><span><i class="d-b"></i><b class="cya">${n.building}</b>being built</span><span><i class="d-e"></i><b>${n.empty}</b>help wanted</span>`;
+  const bots = (room && room.robots) || [], seated = new Set(), file = r => (r.path || "").split("/").pop();
+  const lampOf = r => r.state === "broken" ? "x" : r.state === "late" ? "l" : r.state === "asleep" ? "a" : "r";
+  const robotsFor = s => { const l = s.link || ""; return bots.filter(r => file(r) && l.endsWith("/" + file(r))); };
+  const lamps = rs => rs.length ? `<span class="co-r" title="${esc(rs.map(r => `${r.group}: ${r.name}, ${r.note}`).join("\n"))}">${rs.some(r => r.state === "broken") ? `<i class="l-x"></i>` : `<i class="l-r"></i>`}${rs.length > 1 ? `<span class="co-x">×${rs.length}</span>` : ""}</span>` : "";
+  const noteOf = rs => { const bad = rs.find(r => r.state === "broken"); const r = bad || rs[0]; return r ? `<span class="co-n${bad ? " x" : ""}">${esc(bad ? "broken: " + r.note : r.note)}</span>` : ""; };
+  const dot = {filled: "f", partial: "p", building: "b", empty: "e"};
+  const dept = (title, items, tail) => `<section><h3>${esc(title.toUpperCase())} <span>${tail || `${items.full} of ${items.list.length} filled`}</span></h3><ul>${items.html}</ul></section>`;
+  let html = d.depts.map(dep => {
+    const list = by[dep] || [];
+    return dept(dep, {list, full: list.filter(s => s.status === "filled").length, html: list.map(s => {
+      const rs = s.status === "empty" ? [] : robotsFor(s); rs.forEach(r => seated.add(r.key));
+      const raw = s.status === "empty" ? (s.issue || "") : (s.link || ""), who = WHO[raw.slice(1)];
+      const href = who ? who[1] : raw;
+      const name = esc(s.name) + (s.by ? ` <span class="co-by">@${esc(s.by)}</span>` : "");
+      const hw = s.status === "empty" ? ` <span class="co-hw">help wanted${s.issue ? " →" : ""}</span>` : "";
+      return `<li class="s-${dot[s.status]}" title="${esc(s.note || "")}"><i class="d-${dot[s.status]}"></i>${href ? `<a href="${esc(href)}">${name}${hw}</a>` : name + hw}${lamps(rs)}${noteOf(rs)}${who ? `<span class="co-w">${who[0]}</span>` : ""}</li>`;
+    }).join("")});
+  }).join("");
+  const loose = bots.filter(r => !seated.has(r.key));
+  if (loose.length) html += dept("Robots not in a seat yet", {list: loose, full: loose.length, html: loose.map(r => {
+    const href = r.repo ? `${GH}${r.repo}/actions/workflows/${file(r)}` : "";
+    const name = `${esc(r.name)} <span class="dim">(${esc(r.group)})</span>`;
+    return `<li class="s-f"><i class="d-f"></i>${href ? `<a href="${esc(href)}">${name}</a>` : name}${lamps([r])}${noteOf([r])}</li>`;
+  }).join("")}, `${loose.length} robots`);
+  $("co-grid").innerHTML = html;
 }
 company();
 </script>

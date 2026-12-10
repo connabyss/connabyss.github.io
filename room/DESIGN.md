@@ -11,14 +11,16 @@ This is the one design. New things fit into it. They don't add to the first phon
 4. At most **3 headline lines**, each one link:
    - Past Forever · unbroken N days → (attack it)
    - Trawl · no a(13) below X trillion → (the hunt)
-   - N robots · K broken → (the robot list)
+   - N robots · K broken → (the company tab, robot lights)
 
-**Everything else sits under one tab bar** (CH 12-09: "a lot of scrolling through a mess of beautiful data"). It goes right under the art's key line (under the 3 headlines on a phone) and looks like a terminal: `room:~$ 0:every run 1:siege 2:bite 3:trawl 4:verdicts 5:visitors 6:robots 7:company`. One section shows at a time. The picked tab is filled mint.
-- Each tab has a link: `/room/#runs`, `#siege`, `#bite`, `#trawl`, `#verdicts`, `#visitors`, `#robots`, `#company` (`#pc` opens robots too, `#f-seats` opens company, and `#co-H`, `#co-C`, `#co-PC`, `#co-new`, `#co-priv` open company at that "who runs it" note). With no hash, "every run" shows.
+**Everything else sits under one tab bar** (CH 12-09: "a lot of scrolling through a mess of beautiful data"). It goes right under the art's key line (under the 3 headlines on a phone) and looks like a terminal: `room:~$ 0:every run 1:siege 2:bite 3:trawl 4:verdicts 5:visitors 6:company`. One section shows at a time. The picked tab is filled mint.
+- Each tab has a link: `/room/#runs`, `#siege`, `#bite`, `#trawl`, `#verdicts`, `#visitors`, `#company` (`#robots`, `#pc` and `#f-seats` open company too, old `#co-…` links open company too). With no hash, "every run" shows.
 - Keyboard: Tab reaches the picked tab; left and right arrows (Home, End) move between tabs and show them.
 - Phone: the bar scrolls sideways, every tab is at least 44 px tall, and picking a tab never scrolls the page.
 - A new section is a new tab at the end, never a new block on the page.
-- company (room/seats.json): one dot per seat, mint filled, ring partly, cyan being built, dashed dim open with its job post. Every seat links somewhere (CH 12-09, LINK EVERYTHING; tests/test_company.py fails otherwise): its script, its job post, or a "who runs it" note under the grid for seats with no public file (by hand, Claude, CH's PC, being built, private). Long names wrap with a hanging indent, never cut off with "…".
+- company LEADS with "What the robots did in the last 24 hours" (CH picked 12-10: most people don't know why a department matters): 5-6 outcome lines built from live.json, room.json and one GitHub search on every load, each a big number + plain words + one dim line saying why it matters, each linked to proof. No job titles there. The org chart below sits in one closed fold.
+- the org chart (room/seats.json + room.json, CH 12-10 merged the robots tab in): one dot per seat, mint filled, ring partly, cyan being built, dashed dim open. Each seat shows the robot in it as a small white square (magenta if broken) with its note in words ("ran 25 min ago", "late", "asleep"); an empty seat says **help wanted →** and links its job post. Robots with no seat yet are listed last.
+- **A key sits right next to what it explains** (CH 12-10: "info should be tastefully altogether"): tally, robot summary and ONE legend (4 seat marks, each a different shape or color, plus the robot square) sit in one box above the grid, never at the bottom after a long list. No notes block: a seat with no public file says who does it in plain words right under its name (CH 12-10: "a ton of info... ambiguous"). Never reuse one mark for two meanings. Every seat links somewhere (CH 12-09, LINK EVERYTHING; tests/test_company.py fails otherwise): its script, its job post, or plain words under the seat for ones with no public file (by hand, a Claude session, CH's PC, being built, private). Long names wrap with a hanging indent, never cut off with "…".
 
 **The run timeline zooms.** Desktop: wheel zooms at the pointer (a wheel already scrolling the page keeps scrolling it, and so does scrolling past the end of the zoom), drag slides, shift + drag a box zooms into it,
 double-click shows all 24 h, hover reads a mark beside the pointer and click opens its run. Keyboard: Tab to the timeline, arrow keys walk the runs (up and down change lanes), Enter opens one, + and − zoom, 0 shows all 24 h. The marks stay out of the Tab order, so Tab never has to walk 2,000 runs. Phone: pinch, drag, + and − buttons, and a
@@ -39,7 +41,7 @@ the 3 headline lines. It never makes a fourth.
 ## Look
 
 - The Black Sun palette only: background `#0c2c1f`, mint `#c4eed6`, white `#f4fffa`, magenta `#de2878`
-  (failed or broken, nothing else), cyan `#28d6e2` (links, running now), dim `#7fb79c`.
+  (failed or broken, nothing else), cyan `#28d6e2` (links, running now), dim `#86bfa3` (7:1 on the background; CH 12-10 couldn't read the old one). The vignette stays light (35%) so edge text keeps its contrast.
 - JetBrains Mono, terminal feel, no emoji, no glows or pulses added on top.
 - Every number links to its proof: a run, an issue, an OEIS entry, the raw JSON.
 
