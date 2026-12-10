@@ -123,7 +123,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .co-grid ul{list-style:none;margin:0;padding:0;columns:auto}.co-grid li{display:block;line-height:1.45;margin:0 0 3px;padding:0 0 0 16px;text-indent:-16px;border:0;font-size:13px;overflow-wrap:anywhere}
 .co-grid li a{color:inherit;text-decoration:none}.co-grid li a:hover,.co-grid li a:focus-visible{text-decoration:underline}.co-grid .s-e,.co-grid .s-e a{color:var(--dim)}.co-grid .s-b{color:var(--mint)}
 .co-grid li i,.co-key i,.co-tally i,#bot i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle;position:relative;top:-1px;box-sizing:border-box;font-style:normal}
-i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint);background:linear-gradient(90deg,var(--mint) 50%,transparent 50%)}i.d-b{background:var(--cya)}i.d-e{border:1.5px dashed var(--soft)}
+/* seat marks: each state its own color AND shape (CH 12-10, 2nd reject: filled and partly looked the same). tests/test_seat_marks.py checks them. */:root{--st-f:#c4eed6;--st-p:#f2b84b;--st-b:#28d6e2;--st-e:#28d6e2}.co-grid li i.d-f,.co-grid li i.d-p,.co-grid li i.d-b,.co-grid li i.d-e,.co-tally i{width:13px;height:13px;top:0}i.d-f{background:var(--st-f)}i.d-p{border:2px solid var(--st-p);background:linear-gradient(90deg,var(--st-p) 50%,transparent 50%)}i.d-b{background:var(--st-b);border-radius:2px!important;transform:rotate(45deg) scale(.85)}i.d-e{border:2.5px dashed var(--st-e);background:none}
 .did{list-style:none;margin:10px 0 18px;padding:0;display:grid;gap:10px}.did li{display:block;padding:0;border:0;font-size:15px;line-height:1.45}.did a{color:var(--mint);text-decoration:none}.did a:hover,.did a:focus-visible{text-decoration:underline}.did b{color:var(--wh);font-weight:500;font-size:19px;margin-right:8px}.did .x b,.did .x{color:var(--magt)}.did .dw{display:block;margin-top:2px;color:var(--dim);font-size:12.5px}
 .co-more{margin:6px 0 0}.co-more>summary{cursor:pointer;color:var(--cya);font-size:14px;padding:12px 0;min-height:44px;box-sizing:border-box}.co-more>summary:focus-visible{outline:2px solid var(--cya);outline-offset:2px}
 .co-keys{border:1px solid rgba(196,238,214,.18);border-radius:10px;padding:12px 14px;margin:8px 0 18px;background:rgba(5,22,14,.55)}.co-keys .bot{margin:0 0 10px}.co-keys .co-tally{margin:0 0 10px}
@@ -147,7 +147,7 @@ i.l-r,i.l-l,i.l-a{background:var(--wh)}i.l-x{background:var(--mag)}#bot i.l-r,#b
 <details class="fold" id="f-runs" open><summary>every run, last 24 h</summary>
 <div class="zoom" id="zoom"><button type="button" id="zin" aria-label="zoom in">+</button><button type="button" id="zout" aria-label="zoom out">−</button><button type="button" id="zall">all 24 h</button><span id="zspan">showing all 24 h</span><span class="long hint">scroll to zoom at the pointer · drag to slide · shift + drag a box to zoom into it · double-click for all 24 h · hover a mark to read it, click to open its run</span><span class="short hint">pinch or + to zoom, drag to slide</span></div>
 <div id="hero" tabindex="0" role="group" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Arrow keys move between runs, Enter opens one, plus and minus zoom, 0 shows all 24 hours."></div>
-<div class="legend">tall = long run · <span class="soft">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span> in 24 h)</span> · <span class="dim">▮ a check stopped a pull request, or skipped / canceled</span> · <span class="cya">▮ running now</span> · tap near a mark to pick it <span id="now"></span></div>
+<div class="legend">tall = long run · <span class="wh">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span> in 24 h)</span> · <span style="color:#f2b84b">▮ a check stopped a pull request</span> · <span style="color:#86bfa3">┆ skipped / canceled (dotted)</span> · <span class="cya">▮ running now</span> · tap near a mark to pick it <span id="now"></span></div>
 <div id="pick" class="dim" aria-live="polite"></div>
 </details>
 
@@ -340,11 +340,11 @@ function drawNow() {
   for (const g of geo.marks) {
     const [x, m] = g, y = top + m[1] * gap, h = 6 + Math.min(phone ? 30 : 38, 6 * Math.log2(1 + m[2] / 15));
     g.push(y, h);
-    const c = m[3], col = c === "p" ? "#c4eed6" : c === "f" ? "#de2878" : c === "r" ? "#28d6e2" : c === "u" ? "#7fb79c" : "#3e7c64";
-    const op = c === "p" ? .55 : c === "s" ? .6 : 1, w = c === "f" || c === "r" ? 2.4 : 1.6, k = col + " " + op + " " + w;
+    const c = m[3], col = c === "p" ? "#e6fff1" : c === "f" ? "#de2878" : c === "r" ? "#28d6e2" : c === "c" ? "#f2b84b" : c === "u" ? "#86bfa3" : "#3e7c64";  // one color per state (tests/test_marks.py)
+    const op = c === "p" ? .85 : c === "s" ? .9 : 1, w = c === "f" || c === "r" || c === "c" ? 2.4 : 1.6, k = col + " " + op + " " + w;
     paths[k] = (paths[k] || "") + `M${x.toFixed(1)} ${(y - h / 2).toFixed(1)}V${(y + h / 2).toFixed(1)}`;
   }
-  for (const k in paths) { const [col, op, w] = k.split(" "); s += `<path class="m" d="${paths[k]}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${w}"/>`; }
+  for (const k in paths) { const [col, op, w] = k.split(" "); s += `<path class="m" d="${paths[k]}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${w}"${col === "#3e7c64" ? ' stroke-dasharray="2 2"' : ""}/>`; }  // skipped/canceled: dotted, so it never passes for a pass
   s += `<rect id="ring" width="12" rx="3" fill="none" stroke="#28d6e2" stroke-width="1.5" style="display:none"/>`;
   // the Siege's last attack round, ringed on its lane, linked to what needs a person (or the board)
   if (live && live.siege && live.siege.attacks.length) {
