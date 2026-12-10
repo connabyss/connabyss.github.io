@@ -123,13 +123,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .co-grid ul{list-style:none;margin:0;padding:0;columns:auto}.co-grid li{display:block;line-height:1.45;margin:0 0 3px;padding:0 0 0 16px;text-indent:-16px;border:0;font-size:13px;overflow-wrap:anywhere}
 .co-grid li a{color:inherit;text-decoration:none;border-bottom:1px dotted #2d6b50}.co-grid .s-e,.co-grid .s-e a{color:var(--dim)}.co-grid .s-e a{border-bottom-style:dashed}.co-grid .s-b{color:var(--cya)}
 .co-grid li i,.co-key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle;position:relative;top:-1px;box-sizing:border-box;font-style:normal}
-i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint)}i.d-b{background:var(--cya)}i.d-e{border:1px dashed var(--dim)}
+i.d-f{background:var(--mint)}i.d-p{border:1.5px solid var(--mint);background:linear-gradient(90deg,var(--mint) 50%,transparent 50%)}i.d-b{background:var(--cya)}i.d-e{border:1px dashed var(--dim)}
 .co-keys{border:1px solid rgba(196,238,214,.18);border-radius:10px;padding:12px 14px;margin:8px 0 18px;background:rgba(5,22,14,.55)}.co-keys .bot{margin:0 0 10px}.co-keys .co-tally{margin:0 0 10px}
 .co-key{font-size:12.5px;color:var(--soft);margin:4px 0;display:flex;flex-wrap:wrap;gap:4px 16px}.co-key span{white-space:nowrap}
-i.l-r,i.l-l,i.l-x,i.l-a{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 6px 0 0;vertical-align:middle;position:relative;top:-1px;box-sizing:border-box}
-i.l-r{background:var(--cya)}i.l-l{border:1.5px solid var(--mint)}i.l-x{background:var(--mag)}i.l-a{border:1.5px solid #7fa392}
+i.l-r,i.l-l,i.l-x,i.l-a{display:inline-block;width:7px;height:7px;border-radius:1px;margin:0 6px 0 0;vertical-align:middle;position:relative;top:-1px;box-sizing:border-box}
+i.l-r,i.l-l,i.l-a{background:var(--wh)}i.l-x{background:var(--mag)}.co-grid li i.l-r,.co-grid li i.l-l,.co-grid li i.l-a,.co-grid li i.l-x,.co-key i.l-r,.co-key i.l-x{border-radius:1px}
 .co-grid li .co-r{white-space:nowrap;margin-left:6px}.co-grid li .co-r i{margin:0 2px 0 0}.co-grid .co-n{display:block;text-indent:0;font-size:11.5px;color:var(--cya)}.co-grid .co-n.x{color:var(--mag)}
-.co-grid .co-hw{color:var(--cya);font-size:11.5px;white-space:nowrap}.co-who{margin:14px 0 0;font-size:12.5px;color:var(--dim);display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.co-who dt{color:var(--wh);font-weight:500}.co-who dd{margin:0}.co-who dt:target,.co-who dt:target+dd{color:var(--cya)}@media(max-width:760px){.co-who{grid-template-columns:1fr;gap:2px}.co-who dd{margin-bottom:8px}}.co-by{color:var(--cya)}
+.co-w{display:block;color:var(--dim);font-size:11.5px}.co-w a{color:var(--dim)}.co-grid .co-hw{color:var(--cya);font-size:11.5px;white-space:nowrap}.co-by{color:var(--cya)}
 </style>
 </head>
 <body>
@@ -209,18 +209,11 @@ why retire</pre><pre id="v-say"></pre></div>
 <section class="company">
  <div class="ph"><a href="seats.json">room/seats.json</a> · <span id="co-sum">…</span></div>
  <div class="pt">Org chart of a one-person company</div>
- <div class="dim">Every seat shows the robot doing the job, with its light. A seat nobody has yet says <span class="cya">help wanted</span> and links to its job post: build its robot and it lights up with your name.</div>
+ <div class="dim">Every seat shows the robot doing the job as a small square, with what it last did. A seat nobody has yet says <span class="cya">help wanted</span> and links to its job post: build its robot and it lights up with your name.</div>
  <div class="co-keys">
  <div class="co-tally" id="co-tally"></div>
  <div class="bot" id="bot"></div>
- <div class="co-key"><span><i class="d-f"></i>filled</span><span><i class="d-p"></i>partly</span><span><i class="d-b"></i>being built now</span><span><i class="d-e"></i>help wanted</span><span><i class="l-r"></i>robot on schedule</span><span><i class="l-l"></i>late</span><span><i class="l-x"></i>broken</span><span><i class="l-a"></i>on CH's PC, asleep</span></div>
- <dl class="co-who" aria-label="who runs the seats that have no script to link">
-  <dt id="co-H">CH, by hand</dt><dd>Jobs CH still does himself. No robot has the seat yet, so there's no file to show. Each one is a seat a robot could take.</dd>
-  <dt id="co-C">Claude, steered by CH</dt><dd>Claude sessions CH starts and steers: a coordinator, weekly tasks and build threads. They run in Claude, not in a repo, so there's no script to link. What they make lands as pull requests: <a href="https://github.com/search?q=user%3Aconnabyss+is%3Apr+is%3Amerged&amp;type=pullrequests&amp;s=created&amp;o=desc">every merged one</a>.</dd>
-  <dt id="co-PC">CH's PC</dt><dd>Plain scripts on CH's own computer, like the task that reopens an app when it quits. Machine-only, nothing to publish. The PC's public robot is <a href="https://github.com/connabyss/bite/blob/main/bot/NIGHT_CLERK.md">Night Clerk</a>.</dd>
-  <dt id="co-new">Being built</dt><dd>A thread is building it right now. The link moves to its file once it merges.</dd>
-  <dt id="co-priv">Private</dt><dd>Runs with CH's own accounts, so its code stays private.</dd>
- </dl>
+ <div class="co-key"><span><i class="d-f"></i>filled</span><span><i class="d-p"></i>partly</span><span><i class="d-b"></i>being built</span><span><i class="d-e"></i>help wanted</span><span><i class="l-r"></i>the robot doing it</span><span><i class="l-x"></i>a broken robot</span></div>
  </div>
  <div class="co-grid" id="co-grid"><noscript><p>This page draws itself from <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json">live.json</a>, <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/room.json">room.json</a> and <a href="seats.json">seats.json</a>, which needs JavaScript.</p></noscript></div>
 </section>
@@ -453,12 +446,12 @@ function trawl() {
 function robots() {
   if (!room) return;
   const c = room.count, broken = room.robots.filter(r => r.state === "broken"), pc = room.robots.filter(r => r.group === "On CH's PC");
-  let h = `<a href="#robots"><span class="wh">${room.robots.length} robots</span></a><a href="#robots"><span class="cya">●</span> ${c.running} on schedule</a>`;
-  if (c.late) h += `<a href="#robots"><span class="wh">○</span> ${c.late} late</a>`;
-  if (pc.length) h += `<a href="#pc">○ ${pc.length} on CH's PC (${c.awake ? "awake" : "asleep"})</a>`;
+  let h = `<a href="#robots"><span class="wh">${room.robots.length} robots</span></a><a href="#robots">${c.running} on schedule</a>`;
+  if (c.late) h += `<a href="#robots">${c.late} late</a>`;
+  if (pc.length) h += `<a href="#pc">${pc.length} on CH's PC (${c.awake ? "awake" : "asleep"})</a>`;
   for (const r of broken) {
     const href = r.issue_url || r.run || GH + r.repo + "/blob/HEAD/" + r.path;
-    h += `<a href="${esc(href)}"><span class="mag">✕ broken:</span> ${esc(r.group.toLowerCase())} ${esc(r.name.toLowerCase())}${r.issue ? " · issue #" + r.issue : ""}</a>`;
+    h += `<a href="${esc(href)}"><span class="mag">broken:</span> ${esc(r.group.toLowerCase())} ${esc(r.name.toLowerCase())}${r.issue ? " · issue #" + r.issue : ""}</a>`;
   }
   $("bot").innerHTML = h;
   drawCompany();
@@ -757,12 +750,20 @@ function company() {
   fetch("seats.json", {cache: "no-cache"}).then(r => r.json()).then(d => { seats = d; drawCompany(); })
     .catch(() => { $("co-sum").textContent = "couldn't load room/seats.json"; });
 }
+// Seats with no public file say who does the job in plain words, right under the name (CH 12-10: no notes block to decode).
+const WHO = {
+  "co-H": ["CH does this one by hand", ""],
+  "co-C": ["a Claude session does this", "https://github.com/search?q=user%3Aconnabyss+is%3Apr+is%3Amerged&type=pullrequests&s=created&o=desc"],
+  "co-PC": ["a script on CH's PC (not public)", "https://github.com/connabyss/bite/blob/main/bot/NIGHT_CLERK.md"],
+  "co-new": ["being built right now", ""],
+  "co-priv": ["private: runs with CH's accounts", ""],
+};
 function drawCompany() {
   if (!seats) return;
   const d = seats, by = {}, n = {filled: 0, partial: 0, building: 0, empty: 0};
   for (const s of d.seats) { (by[s.dept] = by[s.dept] || []).push(s); n[s.status]++; }
   const free = d.seats.filter(s => s.status === "filled" && (s.runs_on === "A" || s.runs_on === "PC")).length;
-  $("co-sum").textContent = `1 human · ${free} robots on the payroll at $0 · ${d.seats.length} seats`;
+  $("co-sum").textContent = `1 human · ${free} seats run by robots at $0 · ${d.seats.length} seats`;
   $("co-tally").innerHTML = `<span><b>${n.filled}</b>filled</span><span><b>${n.partial}</b>partly</span><span><b class="cya">${n.building}</b>being built</span><span><b>${n.empty}</b>help wanted</span>`;
   const bots = (room && room.robots) || [], seated = new Set(), file = r => (r.path || "").split("/").pop();
   const lampOf = r => r.state === "broken" ? "x" : r.state === "late" ? "l" : r.state === "asleep" ? "a" : "r";
@@ -775,10 +776,11 @@ function drawCompany() {
     const list = by[dep] || [];
     return dept(dep, {list, full: list.filter(s => s.status === "filled").length, html: list.map(s => {
       const rs = s.status === "empty" ? [] : robotsFor(s); rs.forEach(r => seated.add(r.key));
-      const href = s.status === "empty" ? (s.issue || "") : (s.link || "");
+      const raw = s.status === "empty" ? (s.issue || "") : (s.link || ""), who = WHO[raw.slice(1)];
+      const href = who ? who[1] : raw;
       const name = esc(s.name) + (s.by ? ` <span class="co-by">@${esc(s.by)}</span>` : "");
       const hw = s.status === "empty" ? ` <span class="co-hw">help wanted${s.issue ? " →" : ""}</span>` : "";
-      return `<li class="s-${dot[s.status]}" title="${esc(s.note || "")}"><i class="d-${dot[s.status]}"></i>${href ? `<a href="${esc(href)}">${name}${hw}</a>` : name + hw}${lamps(rs)}${noteOf(rs)}</li>`;
+      return `<li class="s-${dot[s.status]}" title="${esc(s.note || "")}"><i class="d-${dot[s.status]}"></i>${href ? `<a href="${esc(href)}">${name}${hw}</a>` : name + hw}${lamps(rs)}${noteOf(rs)}${who ? `<span class="co-w">${who[0]}</span>` : ""}</li>`;
     }).join("")});
   }).join("");
   const loose = bots.filter(r => !seated.has(r.key));
