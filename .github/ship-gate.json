@@ -25,5 +25,12 @@
   "crowd_words": 70,
   "min_font_px": 12,
   "min_image_text_px": 7,
-  "ignore": []
+  "ignore": [
+    {
+      "page": "room",
+      "check": "contrast",
+      "match": "text in picture art-pulse.webp",
+      "why": "art-pulse.webp is the live thread art, redrawn every half hour on the connabyss art branch; it has no words, so OCR hits like \"WA\" are thread shapes and change run to run."
+    }
+  ]
 }
