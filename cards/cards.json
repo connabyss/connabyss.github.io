@@ -62,6 +62,14 @@
    "svg": "https://connabyss.github.io/cards/Beehtrix.svg"
   },
   {
+   "login": "dongheun89",
+   "merged": {
+    "Bite": 2
+   },
+   "proof": "https://github.com/search?type=pullrequests&q=repo%3Aconnabyss/bite+repo%3Aconnabyss/trawl+repo%3Aconnabyss/past-forever+is%3Amerged+author%3Adongheun89",
+   "svg": "https://connabyss.github.io/cards/dongheun89.svg"
+  },
+  {
    "login": "harshita-aggarwal",
    "merged": {
     "Trawl": 2
@@ -110,20 +118,20 @@
    "svg": "https://connabyss.github.io/cards/arpitgoswami.svg"
   },
   {
+   "login": "chenxiaokeng666-prog",
+   "merged": {
+    "Bite": 1
+   },
+   "proof": "https://github.com/search?type=pullrequests&q=repo%3Aconnabyss/bite+repo%3Aconnabyss/trawl+repo%3Aconnabyss/past-forever+is%3Amerged+author%3Achenxiaokeng666-prog",
+   "svg": "https://connabyss.github.io/cards/chenxiaokeng666-prog.svg"
+  },
+  {
    "login": "daocuong11",
    "merged": {
     "Past Forever": 1
    },
    "proof": "https://github.com/search?type=pullrequests&q=repo%3Aconnabyss/bite+repo%3Aconnabyss/trawl+repo%3Aconnabyss/past-forever+is%3Amerged+author%3Adaocuong11",
    "svg": "https://connabyss.github.io/cards/daocuong11.svg"
-  },
-  {
-   "login": "dongheun89",
-   "merged": {
-    "Bite": 1
-   },
-   "proof": "https://github.com/search?type=pullrequests&q=repo%3Aconnabyss/bite+repo%3Aconnabyss/trawl+repo%3Aconnabyss/past-forever+is%3Amerged+author%3Adongheun89",
-   "svg": "https://connabyss.github.io/cards/dongheun89.svg"
   },
   {
    "login": "gauravjangra3165",
