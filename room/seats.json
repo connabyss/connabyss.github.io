@@ -244,12 +244,14 @@
   {
    "dept": "QA",
    "name": "Flaky-test hunter",
-   "status": "empty",
+   "status": "filled",
    "runs_on": "A",
-   "note": "nobody",
+   "note": "built by @mohamednabel91",
    "rank": 15,
    "move": "The flaky test becomes a starter issue with both logs attached.",
-   "issue": "https://github.com/connabyss/trawl/issues/136"
+   "issue": "https://github.com/connabyss/trawl/issues/136",
+   "by": "mohamednabel91",
+   "link": "https://github.com/connabyss/trawl/pull/166"
   },
   {
    "dept": "QA",
