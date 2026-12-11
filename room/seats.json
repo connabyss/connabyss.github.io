@@ -182,7 +182,7 @@
    "dept": "Engineering",
    "name": "Tech-debt scout",
    "status": "filled",
-   "runs_on": "PC",
+   "runs_on": "A",
    "note": "built by @mohamednabel91",
    "rank": 24,
    "move": "Top item becomes a starter issue.",
