@@ -774,6 +774,8 @@ function did() {
   if (merged != null) line(`${GH}search?q=user%3Aconnabyss+is%3Apr+is%3Amerged+merged%3A%3E%3D${merged.since}&type=pullrequests&s=updated&o=desc`, N(merged.n), `pull request${merged.n === 1 ? "" : "s"} merged`, "changes that landed in the projects");
   const b = (live.bite || []).filter(r => recent(r.at)), guarded = b.reduce((k, r) => k + [...r.marks].filter(m => m === "y").length, 0);
   if (b.length) line("#bite", N(b.length), `pull request${b.length === 1 ? "" : "s"} checked by Bite: ${guarded} fix${guarded === 1 ? "" : "es"} in them proven by a test`, "Bite is the tool that checks a \"fixed\" claim has a test that fails without it");
+  const cdk = live.copy_desk;
+  if (cdk && cdk.week) line(cdk.latest || cdk.ledger, N(cdk.week), `slip${cdk.week === 1 ? "" : "s"} in our own words fixed by Copy Desk this week`, `doubled sign-offs, UK spellings and stray "#N", fixed before CH had to spot them · <a href="${esc(cdk.ledger)}">every one, with links</a>`);
   const at = ((live.siege || {}).attacks || []).filter(a => recent(a.at)), held = at.filter(a => a.verdict === "held").length;
   if (at.length) line("#siege", N(at.length), `attack${at.length === 1 ? "" : "s"} on Past Forever, ${held === at.length ? "none found a wrong answer" : `${at.length - held} found a wrong answer`}`, "Past Forever is the language here; anyone can throw a loop at it to catch it lying", held !== at.length);
   const hu = live.hunt;
