@@ -260,14 +260,19 @@ function said(m) {
   const what = {p: "passed", f: "failed", c: "a check stopped this pull request", s: "skipped or canceled", r: "running now", u: `running as of ${asOf()} ET; open it for how it ended`}[m[3]];
   return `${m[6]} · ${m[4].split("/")[1]} · ${et(new Date(m[0]), {hour: "numeric", minute: "2-digit"})} ET · ${dur(m[2])} · ${what}`;
 }
-function place(W) {  // the callout starts at its pin, or ends at it near the right edge, or slides inward with an elbow
+function place(W) {  // the callout hangs off its pin like a flag: it starts at the pin (or ends at it near the right
+  // edge, or slides inward), and a pink rule under it runs from the pin across the whole label, on a dark plate, so
+  // it never reads as a caption for the white marks beside it (CH 12-11: "this still happens")
   const c = document.querySelector("#hero a.callout");
   if (!c) return;
   const t = c.querySelector("text"), x = +c.querySelector("circle").getAttribute("cx"), w = t.getComputedTextLength();
   let tx = x, anchor = "start";
   if (x + w > W - 6) { if (x - w >= 6) anchor = "end"; else tx = Math.max(6, W - 6 - w); }
   t.setAttribute("x", tx); t.setAttribute("text-anchor", anchor);
-  c.querySelector(".elbow").setAttribute("x2", anchor === "end" ? x : Math.min(Math.max(x, tx), tx + w));
+  const a = anchor === "end" ? tx - w : tx, b = a + w, e = c.querySelector(".elbow"), y = +e.getAttribute("y1");
+  e.setAttribute("x1", Math.min(x, a)); e.setAttribute("x2", Math.max(x, b));
+  const p = c.querySelector(".plate");
+  p.setAttribute("x", a - 4); p.setAttribute("width", w + 8); p.setAttribute("y", y - 17); p.setAttribute("height", 15);
 }
 function ring() {  // the picked run's ring, moved in place (no redraw)
   const r = document.getElementById("ring"), g = picked && geo && geo.marks.find(g => g[1][5] === picked[5]);
@@ -276,7 +281,11 @@ function ring() {  // the picked run's ring, moved in place (no redraw)
   const [x, , y, h] = g;
   Object.assign(r.style, {display: ""}); r.setAttribute("x", x - 6); r.setAttribute("y", y - h / 2 - 5); r.setAttribute("height", h + 10);
 }
-window.roomMarks = () => geo ? geo.marks.map(([x, m, y]) => ({x, y, id: m[5], code: m[3], label: said(m)})) : [];  // for tests
+window.roomMarks = () => geo ? geo.marks.map(([x, m, y]) => ({x, y, id: m[5], code: m[3], name: m[6], repo: m[4], label: said(m)})) : [];  // for tests
+function ago(ms) {  // "40 min ago", "6 h ago": the same wherever the reader is
+  const m = Math.max(0, Math.round(ms / 6e4));
+  return m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.round(m / 60) + " h ago";
+}
 function asOf() { return live ? et(new Date(Date.parse(live.at)), {hour: "numeric", minute: "2-digit"}) : "?"; }
 
 function allMarks(now) {
@@ -349,13 +358,17 @@ function drawNow() {
   if (live && live.siege && live.siege.attacks.length) {
     const at = live.siege.attacks, t = Date.parse(at[at.length - 1].at);
     if (t >= v0 && t <= v1) {
-      const look = at.filter(a => a.issue), x = X(t), y = top;
+      // the ring goes round the Siege run that threw this round (its tick), not round the moment the round ended:
+      // that left it circling empty space beside the tick (CH 12-11: "the circle circles nothing instead of the line")
+      const run = geo.marks.filter(g => g[1][6] === "siege" && g[1][4] === "connabyss/past-forever" && g[1][0] <= t + 6e4 && t - g[1][0] < 36e5)
+        .sort((a, b) => b[1][0] - a[1][0])[0];
+      const look = at.filter(a => a.issue), x = run ? run[0] : X(t), y = run ? run[2] : top;
       const href = look.length ? GH + "connabyss/past-forever/issues/" + look[look.length - 1].issue : GH + "connabyss/past-forever/tree/main/siege";
       // the label hangs off its pin at every zoom; place() below sets its side once its real width is known
       const ly = y - 46;
-      s += `<a href="${href}" class="callout"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${ly + 6}" stroke="#de2878"/>` +
-           `<line class="elbow" x1="${x}" x2="${x}" y1="${ly + 6}" y2="${ly + 6}" stroke="#de2878"/>` +
-           `<text x="${x}" y="${ly}" class="co">${phone ? "" : esc(et(new Date(t), {hour: "numeric", minute: "2-digit"})) + " · "}Siege: ${at.length} random loops thrown at Past Forever` +
+      s += `<a href="${href}" class="callout"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${ly + 4}" stroke="#de2878" stroke-width="1.5"/>` +
+           `<rect class="plate" rx="3" fill="#06180f" fill-opacity=".92"/><line class="elbow" x1="${x}" x2="${x}" y1="${ly + 4}" y2="${ly + 4}" stroke="#de2878" stroke-width="1.5"/>` +
+           `<text x="${x}" y="${ly}" class="co" style="fill:#ff9cc6">${phone ? "" : ago(now - t) + " · "}Siege: ${at.length} random loops thrown at Past Forever` +
            (look.length ? ` · <tspan fill="#de2878">${look.length} need${look.length > 1 ? "" : "s"} a look</tspan>` : "") + `</text></a>`;
     }
   }
