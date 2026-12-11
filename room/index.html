@@ -43,6 +43,13 @@ h1{margin:0;font:inherit}.sr{position:absolute;width:1px;height:1px;overflow:hid
 #hero .ls{font:11.5px "JetBrains Mono",monospace;fill:#9cd3b7}
 #hero .co{font:12.5px "JetBrains Mono",monospace;fill:var(--mint)}
 #hero a:hover line.m{stroke-opacity:1!important;stroke-width:3}
+.tsub{color:var(--soft);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:640px;margin:4px 0 22px}
+ul.team{columns:1;max-width:760px}ul.team li{grid-template-columns:16px 1fr auto;align-items:baseline;padding:12px 0;font-size:14.5px;border-bottom:1px solid rgba(62,124,100,.45)}
+ul.team li i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 9px var(--mint);transform:translateY(-1px)}
+ul.team li.late i{background:#f2b84b;box-shadow:0 0 9px #f2b84b}ul.team li.x i{background:var(--mag);box-shadow:0 0 10px var(--mag)}
+ul.team li .tn{color:var(--wh)}ul.team li .tn a{color:var(--wh)}ul.team li .ts{grid-column:2/4;color:var(--dim);font-size:13px}ul.team li.x .ts{color:var(--magt)}
+ul.team li .tc{color:#7fe9f0;text-align:right;font-size:13.5px}ul.team li .tc a{color:#7fe9f0}
+@media(max-width:600px){ul.team li{grid-template-columns:16px 1fr}ul.team li .tc{grid-column:2;text-align:left}}
 .legend{font-size:12px;color:var(--dim);margin:2px 0 18px}
 .artkey{margin:10px 0 6px}
 .key{font-size:12px;margin:-6px 0 10px}
@@ -97,10 +104,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .tabs::-webkit-scrollbar{display:none}
 .tabs .tp{color:var(--dim);padding:10px 12px 10px 0;align-self:center}
 .tabs a{color:var(--soft);text-decoration:none;padding:10px 14px;border:1px solid transparent;border-bottom:0;flex:none}
-.tabs a:before{content:attr(data-n) ":";color:var(--dim)}
 .tabs a:hover{color:var(--wh);background:rgba(196,238,214,.07)}
-.tabs a[aria-selected=true]{color:var(--base);background:var(--mint);font-weight:700}
-.tabs a[aria-selected=true]:before{color:var(--base)}
+.tabs a[aria-selected=true]{color:var(--wh);box-shadow:inset 0 -2px 0 var(--mint)}
 .panes.one{grid-template-columns:1fr}.panes.one>details{display:block}
 .panes.one .rows,.panes.one .key,.panes.one #t-line{max-width:940px}
 [hidden]{display:none!important}
@@ -136,13 +141,13 @@ i.l-r,i.l-l,i.l-a{background:var(--wh)}i.l-x{background:var(--mag)}#bot i.l-r,#b
 <body>
 <main class="wrap">
 <div class="top">
- <span><h1 style="display:inline"><b>MACHINE ROOM</b></h1><span class="wide"> &nbsp; <a class="dim" href="https://github.com/connabyss">connabyss</a><span class="dim">@room:~$</span> watch --last 24h</span></span>
+ <span><h1 style="display:inline"><b>MACHINE ROOM</b></h1><span class="wide"> &nbsp; <span class="dim">the robots behind <a href="https://github.com/connabyss">connabyss</a>'s projects, live</span></span></span>
  <span><span class="cya">●</span> live · <a id="count" href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json" title="the raw data">… runs</a> in the last 24 h<span class="wide"> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">every mark is one real run</a> · <span id="clock"></span></span></span>
 </div>
-<a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers behind this chart"><picture><source id="art-phone" type="image/webp" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/pen-phone.webp"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/pen.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/pen.png" alt="A chart recorder of the robots' last 24 hours, one pen per project: every wiggle is a real run, pink marks and names the failures, gold credits pull requests other people merged." width="1680" height="820" onload="this.closest('a').classList.add('on')" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.closest('picture').querySelectorAll('source').forEach(x=>x.remove());this.src=this.src.split('?')[0].replace('pen.png',matchMedia('(max-width:760px)').matches?'pen-phone.png':'pen.png')+'?r=1'}"></picture></a>
-<div class="legend artkey"><span class="long">the chart above: one pen per project over the last 24 hours · each wiggle is one run, taller = ran longer · <span class="mag">pink ✕ failed</span>, named · gold ◆ = someone else's merged PR · <a href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json">the numbers behind it</a> · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA: failed runs mutate the pen's wobble, outside PRs add permanent genes</a> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/art/pen.py">how it's drawn</a></span><span class="short">every bot run, one pen per project · <a href="https://github.com/connabyss/connabyss/blob/art/DNA.md">its DNA →</a></span></div>
+<a id="art" href="https://raw.githubusercontent.com/connabyss/connabyss/art/art.json" title="the numbers behind this chart"><picture><source id="art-phone" type="image/webp" media="(max-width:760px)" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/pen-phone.webp"><source id="art-pulse" type="image/webp" srcset="https://raw.githubusercontent.com/connabyss/connabyss/art/pen.webp"><img id="art-img" src="https://raw.githubusercontent.com/connabyss/connabyss/art/pen.png" alt="A chart of the robots' last 24 hours, one row per project: the line shows how many automated runs started, pink dots are failures and gold diamonds are pull requests other people got merged." width="1680" height="1080" onload="this.closest('a').classList.add('on')" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.closest('picture').querySelectorAll('source').forEach(x=>x.remove());this.src=this.src.split('?')[0].replace('pen.png',matchMedia('(max-width:760px)').matches?'pen-phone.png':'pen.png')+'?r=1'}"></picture></a>
+<div class="legend artkey"><span class="long">Every robot run in the last 24 hours, one row per project; the key is under the chart · <a href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json">the numbers behind it</a> · <a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/art/pen.py">how it's drawn</a></span><span class="short">Every robot run, one row per project</span></div>
 <div class="heads" id="heads"></div>
-<nav class="tabs" id="tabs" role="tablist" aria-label="Machine Room sections"><span class="tp" aria-hidden="true">room:~$</span><a role="tab" href="#runs" data-p="f-runs">every run</a><a role="tab" href="#siege" data-p="f-siege">siege</a><a role="tab" href="#bite" data-p="f-bite">bite</a><a role="tab" href="#trawl" data-p="f-trawl">trawl</a><a role="tab" href="#verdicts" data-p="f-shop">verdicts</a><a role="tab" href="#visitors" data-p="f-doors">visitors</a><a role="tab" href="#company" data-p="f-seats">company</a></nav>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Machine Room sections"><a role="tab" href="#runs" data-p="f-runs">Every run</a><a role="tab" href="#siege" data-p="f-siege">Break-it game</a><a role="tab" href="#bite" data-p="f-bite">Bite</a><a role="tab" href="#trawl" data-p="f-trawl">Trawl</a><a role="tab" href="#verdicts" data-p="f-shop">Verdicts</a><a role="tab" href="#visitors" data-p="f-doors">Visitors</a><a role="tab" href="#company" data-p="f-seats">Team</a></nav>
 <details class="fold" id="f-runs" open><summary>every run, last 24 h</summary>
 <div class="zoom" id="zoom"><button type="button" id="zin" aria-label="zoom in">+</button><button type="button" id="zout" aria-label="zoom out">−</button><button type="button" id="zall">all 24 h</button><span id="zspan">showing all 24 h</span><span class="long hint">scroll to zoom at the pointer · drag to slide · shift + drag a box to zoom into it · double-click for all 24 h · hover a mark to read it, click to open its run</span><span class="short hint">pinch or + to zoom, drag to slide</span></div>
 <div id="hero" tabindex="0" role="group" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Arrow keys move between runs, Enter opens one, plus and minus zoom, 0 shows all 24 hours."></div>
@@ -206,12 +211,12 @@ why retire</pre><pre id="v-say"></pre></div>
  <div class="foot" id="i-foot"></div>
 </section>
 </details>
-<details class="fold" id="f-seats" open><summary>the company: every job a real team has</summary>
+<details class="fold" id="f-seats" open><summary>the robot team</summary>
 <section class="company">
- <div class="ph"><a href="https://raw.githubusercontent.com/connabyss/connabyss/room/live.json">live.json</a> · <span id="did-at">the last 24 hours</span></div>
- <div class="pt">What the robots did in the last 24 hours</div>
- <ul class="did" id="did"><li class="dim">Loading…</li></ul>
- <details class="co-more" id="co-more"><summary>The full org chart: <span id="co-sum">every job</span></summary>
+ <div class="pt">The robot team</div>
+ <p class="tsub">One developer (connabyss) runs these projects with help from small automated programs. They greet newcomers, keep the docs right, check the code and merge finished work. A manager program keeps an eye on the rest and pings connabyss only when he's needed.</p>
+ <ul class="team" id="team"><li class="dim">Loading…</li></ul>
+<details class="co-more" id="co-more"><summary><span id="co-sum">Every job a real software team has, and who does each</span></summary>
  <div class="dim">Who does each job. A white square is a robot doing it (×3 means three robots). <span class="cya">help wanted</span> means nobody has it yet: build its robot and the seat gets your name.</div>
  <div class="co-keys">
  <div class="co-tally" id="co-tally"></div>
@@ -221,7 +226,7 @@ why retire</pre><pre id="v-say"></pre></div>
  </details>
 </section>
 </details>
-<p class="end"><span class="long">A plain script draws this page from real GitHub data (no AI writes it): a GitHub Action reads every run every half hour (<a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">live.py</a>), and this page asks GitHub for runs that are going right now. A broken robot in Bite, Trawl or Past Forever gets an issue: the Machine Room files a <b>starter issue</b> (label machine-room) unless one already covers it, like the fuzzer's own. Fix it and it shows here with your name. A red check on a pull request isn't a broken robot: it's the check stopping a change before it reaches main, so it's drawn dim, not pink. Robots on CH's PC sleep when he does: gray, not red.</span><span class="short">A plain script draws this page from real GitHub data (no AI writes it). <a href="https://github.com/connabyss/connabyss.github.io/blob/HEAD/room/DESIGN.md">How it's laid out →</a></span></p>
+<p class="end"><span class="long">A plain script draws this page from real GitHub data (no AI writes it): a GitHub Action reads every run every half hour (<a href="https://github.com/connabyss/connabyss/blob/main/.github/scripts/room/live.py">live.py</a>), and this page asks GitHub for runs that are going right now. A broken robot in Bite, Trawl or Past Forever gets an issue: the Machine Room files a <b>starter issue</b> (label machine-room) unless one already covers it, like the fuzzer's own. Fix it and it shows here with your name. A red check on a pull request isn't a broken robot: it's the check stopping a change before it reaches main, so it's drawn dim, not pink. Robots on connabyss's own PC sleep when he does: gray, not red.</span><span class="short">A plain script draws this page from real GitHub data (no AI writes it). <a href="https://github.com/connabyss/connabyss.github.io/blob/HEAD/room/DESIGN.md">How it's laid out →</a></span></p>
 </main>
 <script>
 "use strict";
@@ -368,8 +373,9 @@ function drawNow() {
       const ly = y - 46;
       s += `<a href="${href}" class="callout"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#de2878" stroke-width="1.5"/><line x1="${x}" x2="${x}" y1="${y - 8}" y2="${ly + 4}" stroke="#de2878" stroke-width="1.5"/>` +
            `<rect class="plate" rx="3" fill="#06180f" fill-opacity=".92"/><line class="elbow" x1="${x}" x2="${x}" y1="${ly + 4}" y2="${ly + 4}" stroke="#de2878" stroke-width="1.5"/>` +
-           `<text x="${x}" y="${ly}" class="co" style="fill:#ff9cc6">${phone ? "" : ago(now - t) + " · "}Siege: ${at.length} random loops thrown at Past Forever` +
-           (look.length ? ` · <tspan fill="#de2878">${look.length} need${look.length > 1 ? "" : "s"} a look</tspan>` : "") + `</text></a>`;
+           // a phone gets the short form: the long one ran off a 390 px screen once some rounds needed a look (12-11)
+           `<text x="${x}" y="${ly}" class="co" style="fill:#ff9cc6">${phone ? `Break-it game: ${at.length} tries` : `${ago(now - t)} · Break-it game: ${at.length} random loops thrown at Past Forever`}` +
+           (look.length ? ` · <tspan fill="#de2878">${look.length} ${phone ? "to check" : `need${look.length > 1 ? "" : "s"} a look`}</tspan>` : "") + `</text></a>`;
     }
   }
   s += back === 0 ? `<line x1="${X1}" x2="${X1}" y1="${top - 40}" y2="${base - 22}" stroke="#c4eed6" stroke-opacity=".7"/><text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">now</text></svg>`
@@ -488,7 +494,7 @@ function heads() {
   $("heads").innerHTML = h;
 }
 const PHONE = matchMedia("(max-width:760px)");
-// Tabs (CH 12-09): one section at a time, picked from a terminal-style tab bar; the hash names the tab.
+// Tabs (CH 12-09): one section at a time, picked from a plain tab bar (12-11: no terminal prompt); the hash names the tab.
 const TABS = [...document.querySelectorAll("#tabs a")], ALIAS = { pc: "company", robots: "company", "f-seats": "company" };
 TABS.forEach((a, i) => a.dataset.n = i);
 function tab(name, focus) {
@@ -774,28 +780,41 @@ const WHO = {
   "co-new": ["being built right now", ""],
   "co-priv": ["private: runs with CH's accounts", ""],
 };
-// The company tab leads with what the robots did, from live data, rebuilt on every refresh (CH 12-10: most people
-// don't know why a department matters, so show outcomes, not job titles). Every line links to its proof.
+// The team tab (CH 12-11, structure audit): one line per job the robots do, in plain words, each with its own
+// light and what it means written beside it (no key to decode), and a real number with its proof where one exists.
+// Which robots do which job: by workflow file, from room.json. A file no job names stays in the full chart below.
+const TEAM = [
+  ["Manager", "front-desk.yml", "keeps an eye on the others and pings connabyss only when he's needed"],
+  ["Welcomes contributors", "welcome.yml welcome-keeper.yml bot.yml pr-desk.yml seats.yml stale-claims.yml feedback-followup.yml", "says hello, answers within a day, thanks people when their work merges"],
+  ["Posts beginner tasks", "stranger-sweep.yml tech-debt-scout.yml flaky-hunter.yml Starter-issue", "turns real problems into small first issues"],
+  ["Tests and checks the code", "fuzz.yml codeql.yml scorecard.yml readme-smoke.yml self-check.yml links.yml", "throws odd inputs at the code and checks every link and example"],
+  ["Keeps docs accurate", "docs-keeper.yml findability.yml lessons.yml", "flags docs that no longer match the code"],
+  ["Merges pull requests", "doorbell.yml Night", "merges finished work once every check is green"],
+  ["Restarts stalled robots", "watchdog.yml desk.yml", "notices a robot that missed its run and starts it again"],
+  ["Profile picture and charts", "art.yml refresh.yml wall.yml room.yml insights.yml fan-radar.yml company.yml repairs.yml sitemap.yml sign.yml", "redraws the profile and this page from live data"],
+  ["Puzzles for visitors", "siege.yml fresh-catch.yml census.yml /pf", "the break-it game and number puzzles anyone can play"],
+];
 let merged = null;
 function did() {
-  if (!live) return;
-  const day = Date.parse(live.at) - 864e5, recent = a => Date.parse(a) >= day, N = n => n.toLocaleString("en-US");
-  const L = [], line = (href, n, text, why, bad) => L.push(`<li${bad ? ' class="x"' : ""}><a href="${esc(href)}"><b>${n}</b>${text}</a>${why ? `<span class="dw">${why}</span>` : ""}</li>`);
-  const c = live.count || {};
-  line("#runs", N(c.runs || 0), `robot runs${c.failed ? `, ${c.failed} failed` : ", none failed"}`, "every check, build and post the robots did on their own");
-  if (merged != null) line(`${GH}search?q=user%3Aconnabyss+is%3Apr+is%3Amerged+merged%3A%3E%3D${merged.since}&type=pullrequests&s=updated&o=desc`, N(merged.n), `pull request${merged.n === 1 ? "" : "s"} merged`, "changes that landed in the projects");
-  const b = (live.bite || []).filter(r => recent(r.at)), guarded = b.reduce((k, r) => k + [...r.marks].filter(m => m === "y").length, 0);
-  if (b.length) line("#bite", N(b.length), `pull request${b.length === 1 ? "" : "s"} checked by Bite: ${guarded} fix${guarded === 1 ? "" : "es"} in them proven by a test`, "Bite is the tool that checks a \"fixed\" claim has a test that fails without it");
-  const cdk = live.copy_desk;
-  if (cdk && cdk.week) line(cdk.latest || cdk.ledger, N(cdk.week), `slip${cdk.week === 1 ? "" : "s"} in our own words fixed by Copy Desk this week`, `doubled sign-offs, UK spellings and stray "#N", fixed before CH had to spot them · <a href="${esc(cdk.ledger)}">every one, with links</a>`);
-  const at = ((live.siege || {}).attacks || []).filter(a => recent(a.at)), held = at.filter(a => a.verdict === "held").length;
-  if (at.length) line("#siege", N(at.length), `attack${at.length === 1 ? "" : "s"} on Past Forever, ${held === at.length ? "none found a wrong answer" : `${at.length - held} found a wrong answer`}`, "Past Forever is the language here; anyone can throw a loop at it to catch it lying", held !== at.length);
-  const hu = live.hunt;
-  if (hu && hu.per_hour) line("#trawl", `${(hu.per_hour * 24 / 1e12).toFixed(1)} trillion`, "more numbers ruled out in the hunt for a(13)", `a(13) is the next unknown term of a math sequence; nothing below ${(hu.cleared_to / 1e12).toFixed(2)} trillion so far`);
-  for (const r of ((room && room.robots) || []).filter(r => r.state === "broken"))
-    line(r.issue_url || r.run || GH + r.repo, "1", `robot broken: ${esc(r.group)}'s ${esc(r.name)} check, ${esc(r.note)}`, "listed here until its next run passes", true);
-  $("did").innerHTML = L.join("");
-  $("did-at").textContent = `the 24 hours up to ${new Date(live.at).toLocaleString("en-US", {hour: "numeric", minute: "2-digit", timeZoneName: "short"})}`;
+  if (!room) return;
+  const bots = room.robots || [], N = n => n.toLocaleString("en-US");
+  const day = live ? Date.parse(live.at) - 864e5 : 0, recent = a => Date.parse(a) >= day;
+  const count = {  // a real number with its proof, where the live data has one
+    "Merges pull requests": merged != null && [`${GH}search?q=user%3Aconnabyss+is%3Apr+is%3Amerged+merged%3A%3E%3D${merged.since}&type=pullrequests&s=updated&o=desc`, `${N(merged.n)} merged today`],
+    "Puzzles for visitors": live && live.siege && [`#siege`, `${N(live.siege.attacks.filter(a => recent(a.at)).length)} tries today`],
+    "Profile picture and charts": live && [`#runs`, `${N((live.count || {}).runs || 0)} runs today`],
+  };
+  const L = TEAM.map(([job, files, does]) => {
+    const keys = files.split(" ");
+    const rs = bots.filter(r => keys.some(k => (r.path || "").endsWith("/" + k) || (!r.path && (r.name || "").startsWith(k))));
+    const broken = rs.filter(r => r.state === "broken"), late = rs.filter(r => r.state === "late");
+    const [cls, state] = broken.length ? ["x", `broken: ${broken[0].name}, ${broken[0].note}`] : late.length ? ["late", `running late: ${late[0].name}`] : ["", "working"];
+    const link = broken.length ? (broken[0].issue_url || broken[0].run || "") : "";
+    const c = count[job];
+    const right = c ? `<a href="${esc(c[0])}">${c[1]}</a>` : rs.length ? `${rs.length} robot${rs.length === 1 ? "" : "s"}` : "";
+    return `<li class="${cls}"><i></i><span class="tn">${esc(job)}</span><span class="tc">${right}</span><span class="ts">${link ? `<a href="${esc(link)}">${esc(state)}</a>` : esc(state)} · ${esc(does)}</span></li>`;
+  });
+  $("team").innerHTML = L.join("");
 }
 (() => {
   const since = new Date(Date.now() - 864e5).toISOString().slice(0, 19) + "Z";
