@@ -6,7 +6,7 @@ This is the one design. New things fit into it. They don't add to the first phon
 
 **Phone (760 px wide or less): the first screen.** Nothing else goes here.
 1. The title, plus `● live · N runs in the last 24 h`.
-2. The art. Its own caption is its key.
+2. The art: the chart recorder, one pen per project. Its own caption is its key.
 3. One short line under the art: what the picture is, plus a link to its DNA.
 4. At most **3 headline lines**, each one link:
    - Past Forever · unbroken N days → (attack it)
@@ -26,7 +26,7 @@ This is the one design. New things fit into it. They don't add to the first phon
 double-click shows all 24 h, hover reads a mark beside the pointer and click opens its run. Keyboard: Tab to the timeline, arrow keys walk the runs (up and down change lanes), Enter opens one, + and − zoom, 0 shows all 24 h. The marks stay out of the Tab order, so Tab never has to walk 2,000 runs. Phone: pinch, drag, + and − buttons, and a
 tap picks the nearest mark in that lane (28 px either side), then its link opens the run.
 
-**Desktop (wider than 760 px):** the same tab bar, no headlines, and a single section stretches the full width (its rows stop at 940 px so they stay readable). The art is capped at the window height minus 400 px (cropped from the top, so its caption always shows), so the top of the run timeline peeks above the fold on a 1440 × 900 laptop. Runs marked "running now" are ones GitHub reports as going right now; a run the snapshot caught mid-run says "running as of HH:MM" until the poll confirms how it ended. Desktop keeps
+**Desktop (wider than 760 px):** the same tab bar, no headlines, and a single section stretches the full width (its rows stop at 940 px so they stay readable). The art is the chart recorder (pen.png, 1680 × 820), shown whole: cropping it would cut off a project's pen (CH picked the chart 12-11). Runs marked "running now" are ones GitHub reports as going right now; a run the snapshot caught mid-run says "running as of HH:MM" until the poll confirms how it ended. Desktop keeps
 the detail.
 
 ## Limits (CI checks them: `tests/room_phone.js`)

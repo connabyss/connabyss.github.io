@@ -135,13 +135,23 @@ for (const [vp, mob] of [[{ width: 1440, height: 900 }, false], [{ width: 390, h
       const W = document.getElementById("hero").clientWidth, c = document.querySelector("#hero a.callout");
       const out = { marks: roomMarks().length, span };
       if (c) { const b = c.querySelector("text").getBBox(), x = +c.querySelector("circle").getAttribute("cx");
-        out.call = { inside: b.x >= -1 && b.x + b.width <= W + 1, touches: x >= b.x - 2 && x <= b.x + b.width + 2 }; }
+        const e = c.querySelector(".elbow"), e1 = Math.min(+e.getAttribute("x1"), +e.getAttribute("x2")), e2 = Math.max(+e.getAttribute("x1"), +e.getAttribute("x2"));
+        const words = c.querySelector("text").textContent, ring = c.querySelector("circle"), cy = +ring.getAttribute("cy");
+        // the ring sits on the Siege run's own tick (CH 12-11: it circled empty space beside it)
+        const tick = roomMarks().filter(m => m.name === "siege" && m.repo === "connabyss/past-forever").sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
+        out.ring = tick ? { onTick: Math.abs(tick.x - x) < 0.5 && Math.abs(tick.y - cy) < 0.5, dx: +(tick.x - x).toFixed(2) } : null;
+        out.call = { inside: b.x >= -1 && b.x + b.width <= W + 1, touches: x >= b.x - 2 && x <= b.x + b.width + 2,
+          // CH 12-11 ("this still happens"): the label sat beside white marks with only a bare stalk, so it read as
+          // theirs. Now a pink rule runs from the pin under the whole label, on a dark plate, and no clock time.
+          flag: e1 <= Math.min(x, b.x) + 2 && e2 >= Math.max(x, b.x + b.width) - 2 && !!c.querySelector(".plate"),
+          clock: /\d:\d\d|\b[ap]m\b/i.test(words) }; }
       return out;
     }, js);
     const label = `${mob ? "phone" : "desktop"}, ${name}`;
     if (r.span < 15 * 6e4 - 1) bad(`${label}: zoomed past 15 minutes`);
-    if (r.call && !(r.call.inside && r.call.touches)) bad(`${label}: Siege label off screen or away from its pin ${JSON.stringify(r.call)}`);
-    else ok(`${label}: ${r.marks} marks${r.call ? ", Siege label on its pin" : ""}`);
+    if (r.call && !(r.call.inside && r.call.touches && r.call.flag && !r.call.clock)) bad(`${label}: Siege label off screen, away from its pin, not flagged from it, or showing a clock time ${JSON.stringify(r.call)}`);
+    else if (r.ring && !r.ring.onTick) bad(`${label}: the Siege ring isn't on its run's tick ${JSON.stringify(r.ring)}`);
+    else ok(`${label}: ${r.marks} marks${r.call ? ", Siege label on its pin" : ""}${r.ring ? ", ring on its tick" : ""}`);
   }
   await pg.close();
 }
