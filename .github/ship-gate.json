@@ -29,8 +29,8 @@
     {
       "page": "room",
       "check": "contrast",
-      "match": "text in picture art-pulse.webp",
-      "why": "art-pulse.webp is the live thread art, redrawn every half hour on the connabyss art branch; it has no words, so OCR hits like \"WA\" are thread shapes and change run to run."
+      "match": "text in picture pen.webp",
+      "why": "pen.webp is 1680 px wide, and a 1280 px PC screen at 2x shows it at 2560 px, so the gate reads the browser's blurred upscale (short words like \"as\" read 3.0:1). The same picture passes at its own pixels: connabyss art.yml runs this gate's picture check on every repaint, and the phone copy passes here. It is redrawn every half hour, so its words change from run to run. CH OK'd this exception 2026-12-11."
     }
   ]
 }
