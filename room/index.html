@@ -151,7 +151,7 @@ i.l-r,i.l-l,i.l-a{background:var(--wh)}i.l-x{background:var(--mag)}#bot i.l-r,#b
 <details class="fold" id="f-runs" open><summary>every run, last 24 h</summary>
 <div class="zoom" id="zoom"><button type="button" id="zin" aria-label="zoom in">+</button><button type="button" id="zout" aria-label="zoom out">−</button><button type="button" id="zall">all 24 h</button><span id="zspan">showing all 24 h</span><span class="long hint">scroll to zoom at the pointer · drag to slide · shift + drag a box to zoom into it · double-click for all 24 h · hover a mark to read it, click to open its run</span><span class="short hint">pinch or + to zoom, drag to slide</span></div>
 <div id="hero" tabindex="0" role="group" aria-label="Every GitHub Actions run of the last 24 hours, one mark each, in four lanes: Past Forever, Bite, Trawl, and the profile and site. Arrow keys move between runs, Enter opens one, plus and minus zoom, 0 shows all 24 hours."></div>
-<div class="legend">tall = long run · <span class="wh">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span> in 24 h)</span> · <span style="color:#f2b84b">▮ a check stopped a pull request</span> · <span style="color:#86bfa3">┆ skipped / canceled (dotted)</span> · <span class="cya">▮ running now</span> · tap near a mark to pick it <span id="now"></span></div>
+<div class="legend">tall = long run · <span class="wh">▮ passed</span> · <span class="mag">▮ failed (<span id="nfail">0</span> in 24 h)</span> · <span style="color:#f2b84b">▮ a check stopped a pull request</span> · <span class="soft">┆ skipped / canceled (dotted)</span> · <span class="cya">▮ running now</span> · <span class="soft">tap near a mark to pick it</span> <span id="now"></span></div>
 <div id="pick" class="dim" aria-live="polite"></div>
 </details>
 
@@ -375,7 +375,7 @@ function drawNow() {
            `<rect class="plate" rx="3" fill="#06180f" fill-opacity=".92"/><line class="elbow" x1="${x}" x2="${x}" y1="${ly + 4}" y2="${ly + 4}" stroke="#de2878" stroke-width="1.5"/>` +
            // a phone gets the short form: the long one ran off a 390 px screen once some rounds needed a look (12-11)
            `<text x="${x}" y="${ly}" class="co" style="fill:#ff9cc6">${phone ? `Break-it game: ${at.length} tries` : `${ago(now - t)} · Break-it game: ${at.length} random loops thrown at Past Forever`}` +
-           (look.length ? ` · <tspan fill="#de2878">${look.length} ${phone ? "to check" : `need${look.length > 1 ? "" : "s"} a look`}</tspan>` : "") + `</text></a>`;
+           (look.length ? ` · <tspan fill="#ff6fa3">${look.length} ${phone ? "to check" : `need${look.length > 1 ? "" : "s"} a look`}</tspan>` : "") + `</text></a>`;
     }
   }
   s += back === 0 ? `<line x1="${X1}" x2="${X1}" y1="${top - 40}" y2="${base - 22}" stroke="#c4eed6" stroke-opacity=".7"/><text x="${X1}" y="${base + 18}" class="tk" style="fill:#c4eed6">now</text></svg>`
