@@ -181,12 +181,14 @@
   {
    "dept": "Engineering",
    "name": "Tech-debt scout",
-   "status": "empty",
+   "status": "filled",
    "runs_on": "PC",
-   "note": "nobody",
+   "note": "built by @mohamednabel91",
    "rank": 24,
    "move": "Top item becomes a starter issue.",
-   "issue": "https://github.com/connabyss/bite/issues/363"
+   "issue": "https://github.com/connabyss/bite/issues/363",
+   "by": "mohamednabel91",
+   "link": "https://github.com/connabyss/bite/pull/413"
   },
   {
    "dept": "QA",
