@@ -1,9 +1,11 @@
 name: company
-# Once a day: light up org chart seats whose robot an outside contributor merged (room/seats.json), and redraw the
+# Every hour: light up org chart seats whose robot an outside contributor merged (room/seats.json), and redraw the
 # earned cards from real merged pull requests (cards/). Commits only when something changed. Plain Python, no AI.
+# Hourly, not daily (12-11): a builder should see their name on the seat within the hour, not the next day, and
+# nobody should have to light it by hand.
 on:
   schedule:
-    - cron: "29 11 * * *"   # daily 11:29 UTC
+    - cron: "29 * * * *"   # hourly at :29
   workflow_dispatch:
   pull_request:
     paths: [".github/scripts/company.py", ".github/workflows/company.yml", "tests/test_company.py", "tests/test_marks.py", "room/seats.json", "room/index.html", "speed/index.html"]
