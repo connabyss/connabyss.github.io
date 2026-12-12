@@ -923,12 +923,14 @@
   {
    "dept": "Legal",
    "name": "Dependency license check",
-   "status": "empty",
+   "status": "filled",
    "runs_on": "A",
-   "note": "nobody",
+   "note": "built by @mohamednabel91",
    "rank": 23,
    "move": "A badge listing every license in the tree.",
-   "issue": "https://github.com/connabyss/bite/issues/367"
+   "issue": "https://github.com/connabyss/bite/issues/367",
+   "by": "mohamednabel91",
+   "link": "https://github.com/connabyss/bite/pull/455"
   },
   {
    "dept": "Legal",
