@@ -578,8 +578,8 @@
    "name": "Stale-claim cleaner",
    "status": "filled",
    "runs_on": "A",
-   "note": "stale-claims.yml",
-   "link": "https://github.com/connabyss/bite/blob/main/.github/workflows/stale-claims.yml"
+   "note": "the Greeter (welcome.yml) in all 3",
+   "link": "https://github.com/connabyss/bite/blob/main/.github/stale_claims.py"
   },
   {
    "dept": "DevRel",
@@ -610,7 +610,7 @@
    "name": "Contributor 'next issue' nudge",
    "status": "filled",
    "runs_on": "A",
-   "note": "seats.yml in all 3: a second issue, 7 days after a first merge",
+   "note": "the Greeter in all 3: a second issue, 7 days after a first merge",
    "link": "https://github.com/connabyss/bite/blob/main/.github/seats.py",
    "rank": 3,
    "move": "It picks from the files their merged diff touched, so the next issue fits what they already know. A first PR becomes a second, which is the jump from visitor to regular.",
@@ -737,7 +737,7 @@
    "name": "First-response clock",
    "status": "filled",
    "runs_on": "A",
-   "note": "seats.yml in all 3: one holding reply after 12 h of silence",
+   "note": "the Greeter in all 3: one holding reply after 12 h of silence",
    "link": "https://github.com/connabyss/bite/blob/main/.github/seats.py",
    "rank": 9,
    "move": "If 12 hours pass with no answer, Night Clerk posts a holding reply that names what happens next. A stranger never meets silence.",
