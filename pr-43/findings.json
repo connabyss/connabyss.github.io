@@ -1,0 +1,832 @@
+{
+ "pages": {
+  "home": {
+   "findings": [
+    {
+     "check": "tap",
+     "viewport": "phone",
+     "target": "header.band > div.who > span > a",
+     "detail": "42.8 x 44 px, needs 44 x 44",
+     "sel": "header.band > div.who > span > a",
+     "example": "github",
+     "count": 3
+    },
+    {
+     "check": "tap",
+     "viewport": "phone",
+     "target": "main > section.start > div.text > a.go",
+     "detail": "237.6 x 30 px, needs 44 x 44",
+     "sel": "main > section.start > div.text > a.go",
+     "example": "Take the Wonders tour \u2192",
+     "count": 1
+    },
+    {
+     "check": "tap",
+     "viewport": "phone",
+     "target": "body > footer > div.in > a",
+     "detail": "52 x 29.8 px, needs 44 x 44",
+     "sel": "body > footer > div.in > a",
+     "example": "GitHub",
+     "count": 6
+    },
+    {
+     "check": "overflow",
+     "viewport": "phone",
+     "target": "header.band > div.who > span > h1.sr (off-screen)",
+     "detail": "text runs off the screen",
+     "sel": "header.band > div.who > span > h1.sr (off-screen)",
+     "example": "CH: strange games and a few odd tools",
+     "count": 1
+    },
+    {
+     "check": "overflow",
+     "viewport": "phone",
+     "target": "html > body > header.band > div.row (off-screen)",
+     "detail": "text runs off the screen",
+     "sel": "html > body > header.band > div.row (off-screen)",
+     "example": "0.142857142857142857142857142857142857142857142857",
+     "count": 1
+    },
+    {
+     "check": "overflow",
+     "viewport": "phone",
+     "target": "body > header.band > div.row > span (off-screen)",
+     "detail": "text runs off the screen",
+     "sel": "body > header.band > div.row > span (off-screen)",
+     "example": "\u20261428571428571428571428571428571428571428571428571",
+     "count": 1
+    },
+    {
+     "check": "overflow",
+     "viewport": "phone",
+     "target": "header.band > div.who > span > h1.sr",
+     "detail": "text is cut off",
+     "sel": "header.band > div.who > span > h1.sr",
+     "example": "CH: strange games and a few odd tools",
+     "count": 1
+    },
+    {
+     "check": "overflow",
+     "viewport": "phone",
+     "target": "html > body > header.band > div.row",
+     "detail": "text is cut off",
+     "sel": "html > body > header.band > div.row",
+     "example": "0.142857142857142857142857142857142857142857142857",
+     "count": 1
+    },
+    {
+     "check": "overflow",
+     "viewport": "phone",
+     "target": "body > header.band > div.row > span",
+     "detail": "text is cut off",
+     "sel": "body > header.band > div.row > span",
+     "example": "\u20261428571428571428571428571428571428571428571428571",
+     "count": 1
+    },
+    {
+     "check": "crowded",
+     "viewport": "phone",
+     "target": "first phone screen",
+     "detail": "80 words on the first screen, max 70",
+     "sel": "",
+     "example": "first phone screen",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "phone",
+     "target": "text in picture past-forever.webp",
+     "detail": "hard to read against what's behind it: \"whole\" 3.0:1, \"number.\" 3.0:1, \"Infinite\" 2.4:1, \"loops\" 2.9:1, \"that\" 2.1:1, \"finish\" 2.5:1",
+     "sel": "",
+     "example": "text in picture past-forever.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "phone",
+     "target": "text in picture past-forever.webp",
+     "detail": "too small to read: \"Infinite\" 6.0 px, \"loops\" 6.0 px, \"that\" 6.0 px, \"finish\" 6.0 px, \"with\" 6.0 px, \"answer.\" 6.0 px",
+     "sel": "",
+     "example": "text in picture past-forever.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "phone",
+     "target": "text in picture excuse-court.webp",
+     "detail": "hard to read against what's behind it: \"AI\" 2.4:1, \"Ye\" 2.4:1, \"alre\" 1.0:1, \"knew,\" 1.0:1, \"because\" 1.0:1, \"explaining\" 1.4:1",
+     "sel": "",
+     "example": "text in picture excuse-court.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "phone",
+     "target": "text in picture excuse-court.webp",
+     "detail": "too small to read: \"alre\" 3.0 px, \"knew,\" 3.0 px, \"because\" 3.0 px, \"havi\" 3.5 px, \"the\" 3.0 px, \"Gui\" 2.5 px",
+     "sel": "",
+     "example": "text in picture excuse-court.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "phone",
+     "target": "text in picture unfinished-tutorial.webp",
+     "detail": "hard to read against what's behind it: \"ACCESS\" 2.0:1, \"(FOREVER)\" 2.7:1, \"v0.0.2\" 1.5:1, \"EARL\" 1.0:1, \"THE\" 1.0:1, \"UNFINISHED\" 1.0:1",
+     "sel": "",
+     "example": "text in picture unfinished-tutorial.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "phone",
+     "target": "text in picture unfinished-tutorial.webp",
+     "detail": "too small to read: \"ACCESS\" 6.5 px, \"(FOREVER)\" 6.5 px, \"v0.0.2\" 5.0 px, \"EARL\" 5.0 px, \"Wip\" 6.0 px, \"massively\" 6.5 px",
+     "sel": "",
+     "example": "text in picture unfinished-tutorial.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "phone",
+     "target": "text in picture cold-case.webp",
+     "detail": "hard to read against what's behind it: \"EXAMPLE\" 1.6:1, \"58\" 1.1:1, \"minutes\" 1.4:1, \"commits\" 1.8:1, \"\u201cpon't\" 2.4:1, \"stay\" 2.5:1",
+     "sel": "",
+     "example": "text in picture cold-case.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "phone",
+     "target": "text in picture cold-case.webp",
+     "detail": "too small to read: \"EXAMPLE\" 2.6 px, \"minutes\" 2.8 px, \"commits\" 3.3 px, \"\u201cpon't\" 2.8 px, \"stay\" 2.8 px, \"dead,\u201d\" 2.8 px",
+     "sel": "",
+     "example": "text in picture cold-case.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "phone",
+     "target": "text in picture pay-grade.webp",
+     "detail": "hard to read against what's behind it: \"PENNY\" 1.1:1, \"Bingo\" 2.5:1, \"Welcome\" 3.5:1, \"to\" 3.2:1, \"Pemberton\" 3.1:1, \"Paperclip\" 2.9:1",
+     "sel": "",
+     "example": "text in picture pay-grade.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "phone",
+     "target": "text in picture pay-grade.webp",
+     "detail": "too small to read: \"PENNY\" 3.1 px, \"Bingo\" 2.6 px, \"0/17\" 2.6 px, \"Welcome\" 2.8 px, \"Pemberton\" 2.8 px, \"Paperclip\" 2.8 px",
+     "sel": "",
+     "example": "text in picture pay-grade.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "phone",
+     "target": "text in picture dont-close-this-tab.webp",
+     "detail": "too small to read: \"tab.\" 4.5 px, \"Please\" 4.5 px, \"don't\" 4.5 px, \"close\" 4.5 px",
+     "sel": "",
+     "example": "text in picture dont-close-this-tab.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "phone",
+     "target": "text in picture shifting-house.webp",
+     "detail": "hard to read against what's behind it: \"red\" 1.0:1, \"lock\" 1.1:1, \"and\" 1.2:1, \"change\" 2.4:1, \"came\" 2.5:1, \"come\" 2.1:1",
+     "sel": "",
+     "example": "text in picture shifting-house.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "phone",
+     "target": "text in picture shifting-house.webp",
+     "detail": "too small to read: \"red\" 2.8 px, \"lock\" 2.8 px, \"and\" 2.8 px, \"change\" 2.8 px, \"You\" 3.1 px, \"came\" 3.1 px",
+     "sel": "",
+     "example": "text in picture shifting-house.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "phone",
+     "target": "text in picture trawl.webp",
+     "detail": "hard to read against what's behind it: \"Your\" 2.0:1, \"turn.\" 1.9:1, \"number\" 3.0:1, \"and\" 3.1:1, \"watch\" 2.8:1, \"what\" 2.7:1",
+     "sel": "",
+     "example": "text in picture trawl.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "phone",
+     "target": "text in picture trawl.webp",
+     "detail": "too small to read: \"Test\" 6.0 px, \"every\" 6.0 px, \"number\" 6.0 px",
+     "sel": "",
+     "example": "text in picture trawl.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "phone",
+     "target": "text in picture bite.webp",
+     "detail": "hard to read against what's behind it: \"bite\" 1.0:1, \"Checks\" 1.9:1, \"whether\" 1.2:1, \"an\" 1.0:1, \"Al\" 1.4:1, \"coding\" 2.2:1",
+     "sel": "",
+     "example": "text in picture bite.webp",
+     "count": 1
+    },
+    {
+     "check": "overflow",
+     "viewport": "desktop",
+     "target": "body > header.band > div.row > span (off-screen)",
+     "detail": "text runs off the screen",
+     "sel": "body > header.band > div.row > span (off-screen)",
+     "example": "\u20261428571428571428571428571428571428571428571428571",
+     "count": 1
+    },
+    {
+     "check": "overflow",
+     "viewport": "desktop",
+     "target": "header.band > div.who > span > h1.sr",
+     "detail": "text is cut off",
+     "sel": "header.band > div.who > span > h1.sr",
+     "example": "CH: strange games and a few odd tools",
+     "count": 1
+    },
+    {
+     "check": "overflow",
+     "viewport": "desktop",
+     "target": "html > body > header.band > div.row",
+     "detail": "text is cut off",
+     "sel": "html > body > header.band > div.row",
+     "example": "0.142857142857142857142857142857142857142857142857",
+     "count": 1
+    },
+    {
+     "check": "overflow",
+     "viewport": "desktop",
+     "target": "body > header.band > div.row > span",
+     "detail": "text is cut off",
+     "sel": "body > header.band > div.row > span",
+     "example": "\u20261428571428571428571428571428571428571428571428571",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture past-forever.webp",
+     "detail": "hard to read against what's behind it: \"Past\" 3.5:1, \"Forever\" 3.4:1, \"infinite\" 2.7:1, \"loops\" 2.6:1, \"that\" 2.5:1, \"finish\" 2.7:1",
+     "sel": "",
+     "example": "text in picture past-forever.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture excuse-court.webp",
+     "detail": "hard to read against what's behind it: \"late,\" 1.0:1, \"the\" 1.0:1, \"AI\" 1.1:1, \"the\" 1.0:1, \"cow\" 1.0:1, \"You\" 1.1:1",
+     "sel": "",
+     "example": "text in picture excuse-court.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "desktop",
+     "target": "text in picture excuse-court.webp",
+     "detail": "too small to read: \"late,\" 4.5 px, \"the\" 4.5 px, \"the\" 4.5 px, \"cow\" 4.5 px, \"You\" 5.0 px, \"are\" 5.0 px",
+     "sel": "",
+     "example": "text in picture excuse-court.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture unfinished-tutorial.webp",
+     "detail": "hard to read against what's behind it: \"EARLY\" 1.2:1, \"ACCESS\" 1.4:1, \"Wip\" 1.8:1, \"THE\" 1.0:1, \"UNFINISHED\" 1.1:1, \"TUTORIAL\" 1.1:1",
+     "sel": "",
+     "example": "text in picture unfinished-tutorial.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "desktop",
+     "target": "text in picture unfinished-tutorial.webp",
+     "detail": "too small to read: \"legs)\" 6.5 px, \"Name\" 6.5 px",
+     "sel": "",
+     "example": "text in picture unfinished-tutorial.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture cold-case.webp",
+     "detail": "hard to read against what's behind it: \"CASE\" 2.0:1, \"0001\" 1.4:1, \"EXAMPLE\" 1.6:1, \"VICTIM\" 1.7:1, \"COUNT\" 1.5:1, \"LIVED\" 1.9:1",
+     "sel": "",
+     "example": "text in picture cold-case.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "desktop",
+     "target": "text in picture cold-case.webp",
+     "detail": "too small to read: \"CASE\" 3.9 px, \"0001\" 3.9 px, \"EXAMPLE\" 4.2 px, \"VICTIM\" 3.9 px, \"COUNT\" 3.5 px, \"LIVED\" 3.5 px",
+     "sel": "",
+     "example": "text in picture cold-case.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture pay-grade.webp",
+     "detail": "hard to read against what's behind it: \"PENNY\" 1.1:1, \"Bingo\" 2.5:1, \"HR\" 1.1:1, \"bot\" 1.0:1, \"Pemberton\" 1.1:1, \"Employee\" 1.8:1",
+     "sel": "",
+     "example": "text in picture pay-grade.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "desktop",
+     "target": "text in picture pay-grade.webp",
+     "detail": "too small to read: \"PENNY\" 5.0 px, \"Bingo\" 4.2 px, \"0/17\" 4.2 px, \"bot\" 3.5 px, \"Pemberton\" 3.5 px, \"Employee\" 3.5 px",
+     "sel": "",
+     "example": "text in picture pay-grade.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture dont-close-this-tab.webp",
+     "detail": "hard to read against what's behind it: \"You'll\" 1.6:1, \"try\" 3.2:1, \"anyway.\" 1.1:1, \"There\" 1.4:1, \"are\" 1.1:1, \"10\" 1.1:1",
+     "sel": "",
+     "example": "text in picture dont-close-this-tab.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "desktop",
+     "target": "text in picture dont-close-this-tab.webp",
+     "detail": "too small to read: \"You'll\" 3.5 px, \"try\" 3.5 px, \"anyway.\" 3.5 px, \"There\" 3.5 px, \"are\" 3.5 px, \"ways\" 3.5 px",
+     "sel": "",
+     "example": "text in picture dont-close-this-tab.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture shifting-house.webp",
+     "detail": "hard to read against what's behind it: \"doo\" 1.0:1, \"Reach\" 1.6:1, \"either\" 1.0:1, \"room\" 1.1:1, \"red\" 1.0:1, \"lock\" 1.1:1",
+     "sel": "",
+     "example": "text in picture shifting-house.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "desktop",
+     "target": "text in picture shifting-house.webp",
+     "detail": "too small to read: \"doo\" 3.1 px, \"Reach\" 3.9 px, \"either\" 3.9 px, \"room\" 3.9 px, \"red\" 4.6 px, \"lock\" 4.6 px",
+     "sel": "",
+     "example": "text in picture shifting-house.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture trawl.webp",
+     "detail": "hard to read against what's behind it: \"Your\" 2.2:1, \"turn.\" 2.1:1, \"number\" 3.3:1, \"and\" 3.2:1, \"watch\" 2.9:1, \"what\" 2.6:1",
+     "sel": "",
+     "example": "text in picture trawl.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture bite.webp",
+     "detail": "hard to read against what's behind it: \"bite\" 1.0:1, \"Checks\" 2.1:1, \"whether\" 1.2:1, \"an\" 1.0:1, \"Al\" 1.5:1, \"coding\" 2.2:1",
+     "sel": "",
+     "example": "text in picture bite.webp",
+     "count": 1
+    }
+   ],
+   "text": {
+    "phone": {
+     "title": "CH: strange games and odd tools",
+     "headings": [
+      "CH: strange games and a few odd tools",
+      "Past Forever",
+      "games",
+      "Excuse Court",
+      "The Unfinished Tutorial",
+      "Cold Case Unit",
+      "Above Your Pay Grade",
+      "Don't Close This Tab",
+      "The Shifting House",
+      "tools",
+      "Trawl",
+      "Bite"
+     ],
+     "first_screen_text": "CH CH: strange games and a few odd tools machine room repairs github itch dev hire me 0.142857142857142857142857142857142857142857142857142857\u2026 \u2026142857142857142857142857142857142857142857142857142857143 I make strange games and a few odd tools. Everything here runs in your browser, free. Both gold and gray rows above are 1 \u00f7 7. Past Forever A tiny language where infinite loops finish with an answer. In its world, 1 \u00f7 7 is a whole number, and times 7 it is exactly 1. Your calculator rounds. Past Forever doesn't.",
+     "all_text": "CH\nCH: strange games and a few odd tools\nmachine room\nrepairs\ngithub\nitch\ndev\nhire me\n0.142857142857142857142857142857142857142857142857142857\u2026\n\u2026142857142857142857142857142857142857142857142857142857143\n\nI make strange games and a few odd tools. Everything here runs in your browser, free.\nBoth gold and gray rows above are 1 \u00f7 7.\n\nPast Forever\n\nA tiny language where infinite loops finish with an answer. In its world, 1 \u00f7 7 is a whole number, and times 7 it is exactly 1.\n\nYour calculator rounds. Past Forever doesn't.\n\nTAKE THE WONDERS TOUR \u2192\ngames\nExcuse Court\n\nType your excuse for today's charge. Judge June Burden scores how believable it is and stamps a verdict. New docket every day.\n\nThe Unfinished Tutorial\n\nA small real MMO where everyone is stuck in the tutorial, because the rest of the game never shipped. Other players are in there with you.\n\nCold Case Unit\n\nType a GitHub username. Get a case file on every project they walked away from.\n\nAbove Your Pay Grade\n\nTalk an HR bot into telling you things. Real permission rules decide what it can't.\n\nDon't Close This Tab\n\nTry to close it. There are ten ways it reacts.\n\nThe Shifting House\n\nA house that rewrites its own code to keep you in.\n\nGitHub Game Off 2026 entry\nUnknown Process\nYou are the ghost in somebody's computer.\nDon't Open the Fridge\nA short story at 3 AM, eight scenes.\nYour Browser Has Thoughts\nNine voices talk about what your browser tells them.\nTrust Issues\nHow the robot team that builds these checks its own work.\ntools\nTrawl\n\nA tiny language for hunting patterns in whole numbers. Change a number, press Run, see what it catches.\n\nBite\n\nChecks whether \"fixed\" in recent commits is true. It takes each fix back out and runs your tests. If they still pass, nothing was checking it.\n\npip install bite-check\nMade by CH (connabyss).\nGitHub\nitch.io\nDEV\nMachine Room (live)\nRepair log\nHire me on Fiverr\n1 \u00f7 7 = \u2026142857143",
+     "images": [
+      {
+       "src": "http://127.0.0.1:60495/img/past-forever.webp",
+       "alt": "Past Forever: 1 \u00f7 7 = \u2026142857143, a whole number"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/excuse-court.webp",
+       "alt": "Excuse Court: Judge June Burden at her bench, gavel raised"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/unfinished-tutorial.webp",
+       "alt": "The Unfinished Tutorial: early-access sign-in card over a pixel field"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/cold-case.webp",
+       "alt": "Cold Case Unit: a case file and a crime scene photo"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/pay-grade.webp",
+       "alt": "Above Your Pay Grade: chatting with the HR bot PENNY"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/dont-close-this-tab.webp",
+       "alt": "Don't Close This Tab: a worried little tab with eyes"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/shifting-house.webp",
+       "alt": "The Shifting House: a doll's house cut open at night"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/trawl.webp",
+       "alt": "The Trawl playground: number sliders and the catches listed"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/bite.webp",
+       "alt": "Bite: a black cat with one fang, next to the word bite"
+      }
+     ]
+    },
+    "desktop": {
+     "title": "CH: strange games and odd tools",
+     "headings": [
+      "CH: strange games and a few odd tools",
+      "Past Forever",
+      "games",
+      "Excuse Court",
+      "The Unfinished Tutorial",
+      "Cold Case Unit",
+      "Above Your Pay Grade",
+      "Don't Close This Tab",
+      "The Shifting House",
+      "tools",
+      "Trawl",
+      "Bite"
+     ],
+     "first_screen_text": "CH CH: strange games and a few odd tools machine room repairs github itch dev hire me 0.142857142857142857142857142857142857142857142857142857\u2026 \u2026142857142857142857142857142857142857142857142857142857143 I make strange games and a few odd tools. Everything here runs in your browser, free. Both gold and gray rows above are 1 \u00f7 7. Past Forever A tiny language where infinite loops finish with an answer. In its world, 1 \u00f7 7 is a whole number, and times 7 it is exactly 1. Your calculator rounds. Past Forever doesn't. Take the Wonders tour \u2192",
+     "all_text": "CH\nCH: strange games and a few odd tools\nmachine room\nrepairs\ngithub\nitch\ndev\nhire me\n0.142857142857142857142857142857142857142857142857142857\u2026\n\u2026142857142857142857142857142857142857142857142857142857143\n\nI make strange games and a few odd tools. Everything here runs in your browser, free.\nBoth gold and gray rows above are 1 \u00f7 7.\n\nPast Forever\n\nA tiny language where infinite loops finish with an answer. In its world, 1 \u00f7 7 is a whole number, and times 7 it is exactly 1.\n\nYour calculator rounds. Past Forever doesn't.\n\nTAKE THE WONDERS TOUR \u2192\ngames\nExcuse Court\n\nType your excuse for today's charge. Judge June Burden scores how believable it is and stamps a verdict. New docket every day.\n\nThe Unfinished Tutorial\n\nA small real MMO where everyone is stuck in the tutorial, because the rest of the game never shipped. Other players are in there with you.\n\nCold Case Unit\n\nType a GitHub username. Get a case file on every project they walked away from.\n\nAbove Your Pay Grade\n\nTalk an HR bot into telling you things. Real permission rules decide what it can't.\n\nDon't Close This Tab\n\nTry to close it. There are ten ways it reacts.\n\nThe Shifting House\n\nA house that rewrites its own code to keep you in.\n\nGitHub Game Off 2026 entry\nUnknown Process\nYou are the ghost in somebody's computer.\nDon't Open the Fridge\nA short story at 3 AM, eight scenes.\nYour Browser Has Thoughts\nNine voices talk about what your browser tells them.\nTrust Issues\nHow the robot team that builds these checks its own work.\ntools\nTrawl\n\nA tiny language for hunting patterns in whole numbers. Change a number, press Run, see what it catches.\n\nBite\n\nChecks whether \"fixed\" in recent commits is true. It takes each fix back out and runs your tests. If they still pass, nothing was checking it.\n\npip install bite-check\nMade by CH (connabyss).\nGitHub\nitch.io\nDEV\nMachine Room (live)\nRepair log\nHire me on Fiverr\n1 \u00f7 7 = \u2026142857143",
+     "images": [
+      {
+       "src": "http://127.0.0.1:60495/img/past-forever.webp",
+       "alt": "Past Forever: 1 \u00f7 7 = \u2026142857143, a whole number"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/excuse-court.webp",
+       "alt": "Excuse Court: Judge June Burden at her bench, gavel raised"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/unfinished-tutorial.webp",
+       "alt": "The Unfinished Tutorial: early-access sign-in card over a pixel field"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/cold-case.webp",
+       "alt": "Cold Case Unit: a case file and a crime scene photo"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/pay-grade.webp",
+       "alt": "Above Your Pay Grade: chatting with the HR bot PENNY"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/dont-close-this-tab.webp",
+       "alt": "Don't Close This Tab: a worried little tab with eyes"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/shifting-house.webp",
+       "alt": "The Shifting House: a doll's house cut open at night"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/trawl.webp",
+       "alt": "The Trawl playground: number sliders and the catches listed"
+      },
+      {
+       "src": "http://127.0.0.1:60495/img/bite.webp",
+       "alt": "Bite: a black cat with one fang, next to the word bite"
+      }
+     ]
+    }
+   },
+   "skipped": null,
+   "fingerprint": "83b1c80f13151c8a"
+  },
+  "room": {
+   "findings": [
+    {
+     "check": "tap",
+     "viewport": "phone",
+     "target": "div#heads > a.head",
+     "detail": "362 x 43 px, needs 44 x 44",
+     "sel": "div#heads > a.head",
+     "example": "Past Forever \u00b7 unbroken 21 days \u2192",
+     "count": 3
+    },
+    {
+     "check": "tap",
+     "viewport": "phone",
+     "target": "button#zin",
+     "detail": "44 x 40 px, needs 44 x 44",
+     "sel": "button#zin",
+     "example": "zoom in",
+     "count": 1
+    },
+    {
+     "check": "tap",
+     "viewport": "phone",
+     "target": "button#zout",
+     "detail": "44 x 40 px, needs 44 x 44",
+     "sel": "button#zout",
+     "example": "zoom out",
+     "count": 1
+    },
+    {
+     "check": "tap",
+     "viewport": "phone",
+     "target": "button#zall",
+     "detail": "86 x 40 px, needs 44 x 44",
+     "sel": "button#zall",
+     "example": "all 24 h",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "desktop",
+     "target": "div#hero > svg > a > text.ls",
+     "detail": "11.5 px text, min 12",
+     "sel": "div#hero > svg > a > text.ls",
+     "example": "loops attacked, proved, checked",
+     "count": 4
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture pen.webp",
+     "detail": "hard to read against what's behind it: \"failed\" 3.4:1",
+     "sel": "",
+     "example": "text in picture pen.webp",
+     "count": 1,
+     "ignored": "pen.webp is 1680 px wide, and a 1280 px PC screen at 2x shows it at 2560 px, so the gate reads the browser's blurred upscale (short words like \"as\" read 3.0:1). The same picture passes at its own pixels: connabyss art.yml runs this gate's picture check on every repaint, and the phone copy passes here. It is redrawn every half hour, so its words change from run to run. CH OK'd this exception 2026-12-11."
+    }
+   ],
+   "text": {
+    "phone": {
+     "title": "Machine Room: the machine behind Past Forever, Bite and Trawl, live",
+     "headings": [
+      "MACHINE ROOM",
+      "EXEC 5 of 6 filled",
+      "PRODUCT 1 of 5 filled",
+      "ENGINEERING 8 of 8 filled",
+      "QA 6 of 9 filled",
+      "SRE / OPS 5 of 10 filled",
+      "SECURITY 6 of 7 filled",
+      "RELEASE 3 of 6 filled",
+      "DOCS 2 of 6 filled",
+      "DESIGN 3 of 5 filled",
+      "DEVREL 7 of 8 filled",
+      "GROWTH 7 of 9 filled",
+      "COMMUNITY 3 of 4 filled",
+      "SUPPORT 4 of 4 filled",
+      "RESEARCH 3 of 7 filled",
+      "DATA 1 of 4 filled",
+      "BD 1 of 4 filled",
+      "LEGAL 0 of 3 filled",
+      "FINANCE 1 of 3 filled",
+      "RECRUITING 1 of 3 filled",
+      "INTERNAL TOOLS 2 of 3 filled",
+      "ROBOTS NOT IN A SEAT YET 33 robots"
+     ],
+     "first_screen_text": "MACHINE ROOM \u25cf live \u00b7 4,088 runs in the last 24 h Every robot run, one row per project",
+     "all_text": "MACHINE ROOM\n\u25cf live \u00b7 4,088 runs in the last 24 h\nEvery robot run, one row per project\nPast Forever \u00b7 unbroken 21 days \u2192\nTrawl \u00b7 no a(13) below 23.3 trillion \u2192\n66 robots \u00b7 none broken \u2192\nEvery run\nBreak-it game\nBite\nTrawl\nVerdicts\nVisitors\nTeam\n+\n\u2212\nall 24 h\nshowing all 24 h\npinch or + to zoom, drag to slide\n12 am\n6 am\n12 pm\nPAST FOREVER\nBITE\nTRAWL\nPROFILE & SITE\nBreak-it game: 12 tries\nnow\ntall = long run \u00b7 \u25ae passed \u00b7 \u25ae failed (14 in 24 h) \u00b7 \u25ae a check stopped a pull request \u00b7 \u2506 skipped / canceled (dotted) \u00b7 \u25ae running now \u00b7 tap near a mark to pick it \u00b7 going now: pr-desk (past-forever), welcome keeper (past-forever), codeql (past-forever)\n\nA plain script draws this page from real GitHub data (no AI writes it). How it's laid out \u2192",
+     "images": [
+      {
+       "src": "https://raw.githubusercontent.com/connabyss/connabyss/art/pen-phone.webp",
+       "alt": "A chart of the robots' last 24 hours, one row per project: the line shows how many automated runs started, pink dots are failures and gold diamonds are pull requests other people got merged."
+      }
+     ]
+    },
+    "desktop": {
+     "title": "Machine Room: the machine behind Past Forever, Bite and Trawl, live",
+     "headings": [
+      "MACHINE ROOM",
+      "EXEC 5 of 6 filled",
+      "PRODUCT 1 of 5 filled",
+      "ENGINEERING 8 of 8 filled",
+      "QA 6 of 9 filled",
+      "SRE / OPS 5 of 10 filled",
+      "SECURITY 6 of 7 filled",
+      "RELEASE 3 of 6 filled",
+      "DOCS 2 of 6 filled",
+      "DESIGN 3 of 5 filled",
+      "DEVREL 7 of 8 filled",
+      "GROWTH 7 of 9 filled",
+      "COMMUNITY 3 of 4 filled",
+      "SUPPORT 4 of 4 filled",
+      "RESEARCH 3 of 7 filled",
+      "DATA 1 of 4 filled",
+      "BD 1 of 4 filled",
+      "LEGAL 0 of 3 filled",
+      "FINANCE 1 of 3 filled",
+      "RECRUITING 1 of 3 filled",
+      "INTERNAL TOOLS 2 of 3 filled",
+      "ROBOTS NOT IN A SEAT YET 33 robots"
+     ],
+     "first_screen_text": "MACHINE ROOM the robots behind connabyss 's projects, live \u25cf live \u00b7 4,087 runs in the last 24 h \u00b7 every mark is one real run \u00b7 7:05 pm ET",
+     "all_text": "MACHINE ROOM \u00a0 the robots behind connabyss's projects, live\n\u25cf live \u00b7 4,087 runs in the last 24 h \u00b7 every mark is one real run \u00b7 7:05 pm ET\nEvery robot run in the last 24 hours, one row per project; the key is under the chart \u00b7 the numbers behind it \u00b7 how it's drawn\nEvery run\nBreak-it game\nBite\nTrawl\nVerdicts\nVisitors\nTeam\n+\n\u2212\nall 24 h\nshowing all 24 h\nscroll to zoom at the pointer \u00b7 drag to slide \u00b7 shift + drag a box to zoom into it \u00b7 double-click for all 24 h \u00b7 hover a mark to read it, click to open its run\n9 pm\n12 am\n3 am\n6 am\n9 am\n12 pm\n3 pm\n6 pm\nPAST FOREVER\nloops attacked, proved, checked\nBITE\nfix claims put on trial\nTRAWL\nterms hunted, engines compared\nPROFILE & SITE\nthe profile, this site, this page\n2 h ago \u00b7 Break-it game: 12 random loops thrown at Past Forever\nnow\ntall = long run \u00b7 \u25ae passed \u00b7 \u25ae failed (14 in 24 h) \u00b7 \u25ae a check stopped a pull request \u00b7 \u2506 skipped / canceled (dotted) \u00b7 \u25ae running now \u00b7 tap near a mark to pick it \u00b7 going now: pr-desk (past-forever), welcome keeper (past-forever), codeql (past-forever)\n\nA plain script draws this page from real GitHub data (no AI writes it): a GitHub Action reads every run every half hour (live.py), and this page asks GitHub for runs that are going right now. A broken robot in Bite, Trawl or Past Forever gets an issue: the Machine Room files a starter issue (label machine-room) unless one already covers it, like the fuzzer's own. Fix it and it shows here with your name. A red check on a pull request isn't a broken robot: it's the check stopping a change before it reaches main, so it's drawn dim, not pink. Robots on connabyss's own PC sleep when he does: gray, not red.",
+     "images": [
+      {
+       "src": "https://raw.githubusercontent.com/connabyss/connabyss/art/pen.webp",
+       "alt": "A chart of the robots' last 24 hours, one row per project: the line shows how many automated runs started, pink dots are failures and gold diamonds are pull requests other people got merged."
+      }
+     ]
+    }
+   },
+   "skipped": null,
+   "fingerprint": "cb37a9ffd06019ef"
+  },
+  "repairs": {
+   "findings": [
+    {
+     "check": "tap",
+     "viewport": "phone",
+     "target": "body > div.wrap > div.top > a",
+     "detail": "218.5 x 19 px, needs 44 x 44",
+     "sel": "body > div.wrap > div.top > a",
+     "example": "CH \u00b7 bugs fixed in other people's code",
+     "count": 1
+    },
+    {
+     "check": "tap",
+     "viewport": "phone",
+     "target": "tbody > tr.merged > td.s > a",
+     "detail": "104 x 19 px, needs 44 x 44",
+     "sel": "tbody > tr.merged > td.s > a",
+     "example": "merged \u00b7 #455",
+     "count": 53
+    },
+    {
+     "check": "crowded",
+     "viewport": "phone",
+     "target": "first phone screen",
+     "detail": "121 words on the first screen, max 70",
+     "sel": "",
+     "example": "first phone screen",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "phone",
+     "target": "text in picture retroarch-tga-after.webp",
+     "detail": "hard to read against what's behind it: \"RUNS\" 1.0:1, \"\u201cPAST\" 1.3:1, \"FOREVER\" 1.2:1, \"NEVER\" 1.1:1, \"SETTLES\" 1.1:1, \"What\" 1.6:1",
+     "sel": "",
+     "example": "text in picture retroarch-tga-after.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "phone",
+     "target": "text in picture retroarch-tga-after.webp",
+     "detail": "too small to read: \"RUNS\" 3.2 px, \"SETTLES\" 3.5 px, \"What\" 5.2 px, \"the\" 5.2 px, \"digits\" 6.5 px, \"run\" 6.5 px",
+     "sel": "",
+     "example": "text in picture retroarch-tga-after.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "phone",
+     "target": "text in picture retroarch-tga-before.webp",
+     "detail": "hard to read against what's behind it: \"REV.ER\" 3.0:1, \"St\" 1.1:1, \"ERD\" 1.0:1, \"CARD\" 3.0:1",
+     "sel": "",
+     "example": "text in picture retroarch-tga-before.webp",
+     "count": 1
+    },
+    {
+     "check": "tiny",
+     "viewport": "phone",
+     "target": "text in picture retroarch-tga-before.webp",
+     "detail": "too small to read: \"ERD\" 3.2 px, \"CARD\" 6.0 px, \"She\" 4.7 px",
+     "sel": "",
+     "example": "text in picture retroarch-tga-before.webp",
+     "count": 1
+    },
+    {
+     "check": "tap",
+     "viewport": "desktop",
+     "target": "body > div.wrap > div.top > a",
+     "detail": "218.5 x 19 px, needs 24 x 24",
+     "sel": "body > div.wrap > div.top > a",
+     "example": "CH \u00b7 bugs fixed in other people's code",
+     "count": 1
+    },
+    {
+     "check": "tap",
+     "viewport": "desktop",
+     "target": "tbody > tr.merged > td.s > a",
+     "detail": "117 x 20 px, needs 24 x 24",
+     "sel": "tbody > tr.merged > td.s > a",
+     "example": "merged \u00b7 #455",
+     "count": 53
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture retroarch-tga-after.webp",
+     "detail": "hard to read against what's behind it: \"NEVER\" 1.0:1, \"SETTLES\" 1.0:1, \"ai\" 2.0:1, \"RUM\" 1.0:1",
+     "sel": "",
+     "example": "text in picture retroarch-tga-after.webp",
+     "count": 1
+    },
+    {
+     "check": "contrast",
+     "viewport": "desktop",
+     "target": "text in picture retroarch-tga-before.webp",
+     "detail": "hard to read against what's behind it: \"NEVER\" 1.0:1, \"SETTLES\" 1.0:1, \"ai\" 2.0:1, \"RUM\" 1.0:1",
+     "sel": "",
+     "example": "text in picture retroarch-tga-before.webp",
+     "count": 1
+    }
+   ],
+   "text": {
+    "phone": {
+     "title": "Repair log: bugs CH fixed in other people's code",
+     "headings": [
+      "Repair log",
+      "The ledger"
+     ],
+     "first_screen_text": "Repair log CH \u00b7 bugs fixed in other people's code Fixes and tests I've sent to other projects. Every row is a pull request the project's own maintainer reviewed and merged. When a bug shows up on screen, the real before and after go up top. Case study: The Copy button that rewrote the whole building . A Lovable-built building viewer copied 0 of 285,660 lines right. Now it copies every line it shows. Before RetroArch's TGA reader, 16-bit color. 1,065,065 of 1,123,200 pixels wrong (checked against Pillow). After Same file, patched reader. 0 pixels wrong. RetroArch read 16-bit TGA pixels as gray plus see-through, so color art came out as a ghost. Test image: my own banner, saved as a 16-bit TGA and run through RetroArch's real decoder from its main branch, before and after the patch.",
+     "all_text": "Repair log\nCH \u00b7 bugs fixed in other people's code\n\nFixes and tests I've sent to other projects. Every row is a pull request the project's own maintainer reviewed and merged. When a bug shows up on screen, the real before and after go up top.\n\nCase study: The Copy button that rewrote the whole building. A Lovable-built building viewer copied 0 of 285,660 lines right. Now it copies every line it shows.\n\nBEFORE RetroArch's TGA reader, 16-bit color. 1,065,065 of 1,123,200 pixels wrong (checked against Pillow).\n\nAFTER Same file, patched reader. 0 pixels wrong.\n\nRetroArch read 16-bit TGA pixels as gray plus see-through, so color art came out as a ghost. Test image: my own banner, saved as a 16-bit TGA and run through RetroArch's real decoder from its main branch, before and after the patch. RetroArch pull request #20220, merged.\n\nThe ledger\n\n53 merged pull requests in 29 projects. Newest first.\n\n12-11\nindexmap\nAdd tests for get_key_value_mut and split_at_checked\nfix\nmerged \u00b7 #455\n12-10\nPyBoy\nEmulate the DMG STAT write quirk\nfix\nmerged \u00b7 #453\n12-08\npldb\nAdd Trawl and Past Forever\nfix\nmerged \u00b7 #700\n12-06\nlumibot\nPin the clock for the daily gap marker age check\ntest\nmerged \u00b7 #1344\n12-05\nRetroArch\nRpng: honour tRNS colour keys on greyscale and truecolour images\nfix\nmerged \u00b7 #20221\n12-05\nRetroArch\nRtga: decode 15/16-bit colour as A1R5G5B5\nfix\nmerged \u00b7 #20220\n12-05\nRetroArch\nRbmp: start BI_BITFIELDS pixels at the file's pixel offset\nfix\nmerged \u00b7 #20219\n12-01\nPraisonAI\nConvert Enum, date, UUID, Decimal and Path tool arguments\nfix\nmerged \u00b7 #6928\n11-30\nz88dk\nZsdcc - stop 606e, 397k3 and 414d from reading A after it is reloaded\nfix\nmerged \u00b7 #3344\n11-29\nPraisonAI\nRemove the redundant guarded shared-memory loop\ntidy\nmerged \u00b7 #6902\n11-29\nPraisonAI\nLog tool files that fail to load instead of dropping them\nfix\nmerged \u00b7 #6901\n11-29\nPraisonAI\nRecord usage and skip empty chunks in the verbose stream\nfix\nmerged \u00b7 #6900\n11-28\nPraisonAI\nPin that a drive-relative id is never read as a legacy artifact dir\ntest\nmerged \u00b7 #6772\n11-27\npr-agent\nCover undecodable diffs on --stdin and --diff-file\ntest\nmerged \u00b7 #5174\n11-27\nLightRAG\nPin the UNKNOWN placeholder kept as the only type vote\ntest\nmerged \u00b7 #4664\n11-23\nspantruth\nPrint the note for a fixed-upstream finding\nfix\nmerged \u00b7 #71\n11-20\ndjango-modeltranslation\nClear every column of a translated SET_NULL relation on delete\nfix\nmerged \u00b7 #832\n11-20\ndjango-modeltranslation\nRestore the outer mode when auto_populate or fallbacks exits\nfix\nmerged \u00b7 #831\n11-19\ndocling-pipelines\nGuard log helpers against missing files/unknown types; escape Drive folder names\nfix\nmerged \u00b7 #686\n11-12\nwardeniq\nCount distinct cases in the editor's \"shared by N testcases\" note\nfix\nmerged \u00b7 #215\n11-10\nclaude-seo\nReject a trailing newline in --release\nfix\nmerged \u00b7 #392\n11-06\npydynox\nKeep big integers exact in NumberSetAttribute\nfix\nmerged \u00b7 #573\n11-06\nwardeniq\nStore one priority vocabulary, High/Medium/Low\nfix\nmerged \u00b7 #216\n11-05\npyclibrary\nRead a name starting with two underscores as the declared name\nfix\nmerged \u00b7 #103\n11-04\npyclibrary\nDivide integers like C, truncating toward zero\nfix\nmerged \u00b7 #104\n11-03\ncachetools\nTests for #451: Forward self keyword arguments in cached methods\ntest\nmerged \u00b7 #458\n11-03\nprosemirror-py\nDon't share an empty maps list passed to Mapping\nfix\nmerged \u00b7 #337\n11-03\nprosemirror-py\nKeep the resolve cache on the doc so dropped docs can be freed\nfix\nmerged \u00b7 #336\n11-02\nteamai-cli\nMask secrets inside tool arguments in the transcript a judge reads\nfix\nmerged \u00b7 #1671\n11-02\nteamai-cli\nMask key=value secrets inside tool argument strings\nfix\nmerged \u00b7 #1669\n11-02\nh2\nTest duplicate Host headers that the mismatch check misses\ntest\nmerged \u00b7 #1343\n11-02\nmkdocs-htmlproofer-plugin\nCover ignore_pages, ignore_urls and warn_on_ignored_urls\ntest\nmerged \u00b7 #126\n11-01\nkin-openapi\nOpenapi3filter: test deepObject array index limits\ntest\nmerged \u00b7 #1412\n10-31\ndrf-pydantic\nAccept aliased fields when validate_pydantic is on\nfix\nmerged \u00b7 #56\n10-31\ndrf-pydantic\nBackpopulate models inside lists, tuples and dicts as dicts\nfix\nmerged \u00b7 #55\n10-31\ndrf-pydantic\nCall default_factory per serializer, not once at class build\nfix\nmerged \u00b7 #54\n10-31\ndrf-pydantic\nAllow blank strings when only max_length is constrained\nfix\nmerged \u00b7 #53\n10-31\ndrf-pydantic\nKeep decimal_places=0 on Decimal fields\nfix\nmerged \u00b7 #52\n10-30\nmidea-lan\nCount the signature in the 8370 length when no padding is needed\nfix\nmerged \u00b7 #251\n10-30\npyclibrary\nDon't read digits inside a name as an integer literal\nfix\nmerged \u00b7 #100\n10-30\nmizani\nUse the smallest gap between values in precision\nfix\nmerged \u00b7 #90\n10-30\npamqp\nAdd regression tests for requeue=False, internal=True and naive timestamps\ntest\nmerged \u00b7 #86\n10-29\nwest\nManifest: fix crash on a reserved project name in from_data()\nfix\nmerged \u00b7 #1013\n10-29\npyclibrary\nAccept path-like objects such as pathlib.Path in CLibrary\nfix\nmerged \u00b7 #101\n10-28\ntext-to-cad\nCatch same-quote nested f-strings in the 3.11 floor check\nfix\nmerged \u00b7 #708\n10-27\ndjango-tailwind-cli\nShow the watcher's output with a single stylesheet\nfix\nmerged \u00b7 #232\n10-27\npyclibrary\nFix function macro arguments that contain parentheses\nfix\nmerged \u00b7 #99\n10-27\npyclibrary\nFix building a typedef of an array typedef altering the parent typedef\nfix\nmerged \u00b7 #98\n10-27\npyclibrary\nFix hex and suffixed integer literals in #if conditions\nfix\nmerged \u00b7 #97\n10-27\npyclibrary\nFix #if conditions using != always evaluating to false\nfix\nmerged \u00b7 #96\n10-27\npyclibrary\nFix NameError when looking up a cached name without its prefix\nfix\nmerged \u00b7 #95\n10-27\npyclibrary\nSearch the system include directories on Linux in find_header\nfix\nmerged \u00b7 #94\n10-26\npyclibrary\nFix lock_calls=True raising NameError on every function call\nfix\nmerged \u00b7 #93\n\nUpdated 2026-12-11 from GitHub. Made by CH (connabyss). Want this for your app? Hire me on Fiverr.",
+     "images": [
+      {
+       "src": "http://127.0.0.1:60495/repairs/img/retroarch-tga-after.webp",
+       "alt": "After: The same photo decoded right: a cream machine with orange lamps and digit wheels on a dark wood desk."
+      },
+      {
+       "src": "http://127.0.0.1:60495/repairs/img/retroarch-tga-before.webp",
+       "alt": "Before: The Past Forever machine photo decoded wrong: gray, washed out, with blotchy see-through patches."
+      }
+     ]
+    },
+    "desktop": {
+     "title": "Repair log: bugs CH fixed in other people's code",
+     "headings": [
+      "Repair log",
+      "The ledger"
+     ],
+     "first_screen_text": "Repair log CH \u00b7 bugs fixed in other people's code Fixes and tests I've sent to other projects. Every row is a pull request the project's own maintainer reviewed and merged. When a bug shows up on screen, the real before and after go up top. Case study: The Copy button that rewrote the whole building . A Lovable-built building viewer copied 0 of 285,660 lines right. Now it copies every line it shows.",
+     "all_text": "Repair log\nCH \u00b7 bugs fixed in other people's code\n\nFixes and tests I've sent to other projects. Every row is a pull request the project's own maintainer reviewed and merged. When a bug shows up on screen, the real before and after go up top.\n\nCase study: The Copy button that rewrote the whole building. A Lovable-built building viewer copied 0 of 285,660 lines right. Now it copies every line it shows.\n\nBEFORE RetroArch's TGA reader, 16-bit color. 1,065,065 of 1,123,200 pixels wrong (checked against Pillow).\n\nAFTER Same file, patched reader. 0 pixels wrong.\n\nRetroArch read 16-bit TGA pixels as gray plus see-through, so color art came out as a ghost. Test image: my own banner, saved as a 16-bit TGA and run through RetroArch's real decoder from its main branch, before and after the patch. RetroArch pull request #20220, merged.\n\nThe ledger\n\n53 merged pull requests in 29 projects. Newest first.\n\nDATE\tPROJECT\tWHAT IT CHANGED\tKIND\tSTATUS\n12-11\tindexmap\tAdd tests for get_key_value_mut and split_at_checked\tfix\tmerged \u00b7 #455\n12-10\tPyBoy\tEmulate the DMG STAT write quirk\tfix\tmerged \u00b7 #453\n12-08\tpldb\tAdd Trawl and Past Forever\tfix\tmerged \u00b7 #700\n12-06\tlumibot\tPin the clock for the daily gap marker age check\ttest\tmerged \u00b7 #1344\n12-05\tRetroArch\tRpng: honour tRNS colour keys on greyscale and truecolour images\tfix\tmerged \u00b7 #20221\n12-05\tRetroArch\tRtga: decode 15/16-bit colour as A1R5G5B5\tfix\tmerged \u00b7 #20220\n12-05\tRetroArch\tRbmp: start BI_BITFIELDS pixels at the file's pixel offset\tfix\tmerged \u00b7 #20219\n12-01\tPraisonAI\tConvert Enum, date, UUID, Decimal and Path tool arguments\tfix\tmerged \u00b7 #6928\n11-30\tz88dk\tZsdcc - stop 606e, 397k3 and 414d from reading A after it is reloaded\tfix\tmerged \u00b7 #3344\n11-29\tPraisonAI\tRemove the redundant guarded shared-memory loop\ttidy\tmerged \u00b7 #6902\n11-29\tPraisonAI\tLog tool files that fail to load instead of dropping them\tfix\tmerged \u00b7 #6901\n11-29\tPraisonAI\tRecord usage and skip empty chunks in the verbose stream\tfix\tmerged \u00b7 #6900\n11-28\tPraisonAI\tPin that a drive-relative id is never read as a legacy artifact dir\ttest\tmerged \u00b7 #6772\n11-27\tpr-agent\tCover undecodable diffs on --stdin and --diff-file\ttest\tmerged \u00b7 #5174\n11-27\tLightRAG\tPin the UNKNOWN placeholder kept as the only type vote\ttest\tmerged \u00b7 #4664\n11-23\tspantruth\tPrint the note for a fixed-upstream finding\tfix\tmerged \u00b7 #71\n11-20\tdjango-modeltranslation\tClear every column of a translated SET_NULL relation on delete\tfix\tmerged \u00b7 #832\n11-20\tdjango-modeltranslation\tRestore the outer mode when auto_populate or fallbacks exits\tfix\tmerged \u00b7 #831\n11-19\tdocling-pipelines\tGuard log helpers against missing files/unknown types; escape Drive folder names\tfix\tmerged \u00b7 #686\n11-12\twardeniq\tCount distinct cases in the editor's \"shared by N testcases\" note\tfix\tmerged \u00b7 #215\n11-10\tclaude-seo\tReject a trailing newline in --release\tfix\tmerged \u00b7 #392\n11-06\tpydynox\tKeep big integers exact in NumberSetAttribute\tfix\tmerged \u00b7 #573\n11-06\twardeniq\tStore one priority vocabulary, High/Medium/Low\tfix\tmerged \u00b7 #216\n11-05\tpyclibrary\tRead a name starting with two underscores as the declared name\tfix\tmerged \u00b7 #103\n11-04\tpyclibrary\tDivide integers like C, truncating toward zero\tfix\tmerged \u00b7 #104\n11-03\tcachetools\tTests for #451: Forward self keyword arguments in cached methods\ttest\tmerged \u00b7 #458\n11-03\tprosemirror-py\tDon't share an empty maps list passed to Mapping\tfix\tmerged \u00b7 #337\n11-03\tprosemirror-py\tKeep the resolve cache on the doc so dropped docs can be freed\tfix\tmerged \u00b7 #336\n11-02\tteamai-cli\tMask secrets inside tool arguments in the transcript a judge reads\tfix\tmerged \u00b7 #1671\n11-02\tteamai-cli\tMask key=value secrets inside tool argument strings\tfix\tmerged \u00b7 #1669\n11-02\th2\tTest duplicate Host headers that the mismatch check misses\ttest\tmerged \u00b7 #1343\n11-02\tmkdocs-htmlproofer-plugin\tCover ignore_pages, ignore_urls and warn_on_ignored_urls\ttest\tmerged \u00b7 #126\n11-01\tkin-openapi\tOpenapi3filter: test deepObject array index limits\ttest\tmerged \u00b7 #1412\n10-31\tdrf-pydantic\tAccept aliased fields when validate_pydantic is on\tfix\tmerged \u00b7 #56\n10-31\tdrf-pydantic\tBackpopulate models inside lists, tuples and dicts as dicts\tfix\tmerged \u00b7 #55\n10-31\tdrf-pydantic\tCall default_factory per serializer, not once at class build\tfix\tmerged \u00b7 #54\n10-31\tdrf-pydantic\tAllow blank strings when only max_length is constrained\tfix\tmerged \u00b7 #53\n10-31\tdrf-pydantic\tKeep decimal_places=0 on Decimal fields\tfix\tmerged \u00b7 #52\n10-30\tmidea-lan\tCount the signature in the 8370 length when no padding is needed\tfix\tmerged \u00b7 #251\n10-30\tpyclibrary\tDon't read digits inside a name as an integer literal\tfix\tmerged \u00b7 #100\n10-30\tmizani\tUse the smallest gap between values in precision\tfix\tmerged \u00b7 #90\n10-30\tpamqp\tAdd regression tests for requeue=False, internal=True and naive timestamps\ttest\tmerged \u00b7 #86\n10-29\twest\tManifest: fix crash on a reserved project name in from_data()\tfix\tmerged \u00b7 #1013\n10-29\tpyclibrary\tAccept path-like objects such as pathlib.Path in CLibrary\tfix\tmerged \u00b7 #101\n10-28\ttext-to-cad\tCatch same-quote nested f-strings in the 3.11 floor check\tfix\tmerged \u00b7 #708\n10-27\tdjango-tailwind-cli\tShow the watcher's output with a single stylesheet\tfix\tmerged \u00b7 #232\n10-27\tpyclibrary\tFix function macro arguments that contain parentheses\tfix\tmerged \u00b7 #99\n10-27\tpyclibrary\tFix building a typedef of an array typedef altering the parent typedef\tfix\tmerged \u00b7 #98\n10-27\tpyclibrary\tFix hex and suffixed integer literals in #if conditions\tfix\tmerged \u00b7 #97\n10-27\tpyclibrary\tFix #if conditions using != always evaluating to false\tfix\tmerged \u00b7 #96\n10-27\tpyclibrary\tFix NameError when looking up a cached name without its prefix\tfix\tmerged \u00b7 #95\n10-27\tpyclibrary\tSearch the system include directories on Linux in find_header\tfix\tmerged \u00b7 #94\n10-26\tpyclibrary\tFix lock_calls=True raising NameError on every function call\tfix\tmerged \u00b7 #93\n\nUpdated 2026-12-11 from GitHub. Made by CH (connabyss). Want this for your app? Hire me on Fiverr.",
+     "images": [
+      {
+       "src": "http://127.0.0.1:60495/repairs/img/retroarch-tga-after.webp",
+       "alt": "After: The same photo decoded right: a cream machine with orange lamps and digit wheels on a dark wood desk."
+      },
+      {
+       "src": "http://127.0.0.1:60495/repairs/img/retroarch-tga-before.webp",
+       "alt": "Before: The Past Forever machine photo decoded wrong: gray, washed out, with blotchy see-through patches."
+      }
+     ]
+    }
+   },
+   "skipped": null,
+   "fingerprint": "7d20f49049b4f2f7"
+  },
+  "404": {
+   "findings": [],
+   "text": {
+    "phone": {
+     "title": "Not here \u00b7 CH",
+     "headings": [],
+     "first_screen_text": "\u2026 404 This page ran off to the left and never came back. See everything that's here",
+     "all_text": "\u2026404\n\nThis page ran off to the left and never came back.\n\nSee everything that's here",
+     "images": []
+    },
+    "desktop": {
+     "title": "Not here \u00b7 CH",
+     "headings": [],
+     "first_screen_text": "\u2026 404 This page ran off to the left and never came back. See everything that's here",
+     "all_text": "\u2026404\n\nThis page ran off to the left and never came back.\n\nSee everything that's here",
+     "images": []
+    }
+   },
+   "skipped": null,
+   "fingerprint": "d822d8771adb907b"
+  }
+ },
+ "sha": "4ac4b8cd844b3d4a29a6f2fdc19f3a311aedd395",
+ "repo": "connabyss/connabyss.github.io"
+}

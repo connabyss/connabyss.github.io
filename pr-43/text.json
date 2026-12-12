@@ -1,0 +1,250 @@
+{
+ "head_sha": "4ac4b8cd844b3d4a29a6f2fdc19f3a311aedd395",
+ "pr": 43,
+ "pages": {
+  "home": {
+   "phone": {
+    "title": "CH: strange games and odd tools",
+    "headings": [
+     "CH: strange games and a few odd tools",
+     "Past Forever",
+     "games",
+     "Excuse Court",
+     "The Unfinished Tutorial",
+     "Cold Case Unit",
+     "Above Your Pay Grade",
+     "Don't Close This Tab",
+     "The Shifting House",
+     "tools",
+     "Trawl",
+     "Bite"
+    ],
+    "first_screen_text": "CH CH: strange games and a few odd tools machine room repairs github itch dev hire me 0.142857142857142857142857142857142857142857142857142857\u2026 \u2026142857142857142857142857142857142857142857142857142857143 I make strange games and a few odd tools. Everything here runs in your browser, free. Both gold and gray rows above are 1 \u00f7 7. Past Forever A tiny language where infinite loops finish with an answer. In its world, 1 \u00f7 7 is a whole number, and times 7 it is exactly 1. Your calculator rounds. Past Forever doesn't.",
+    "all_text": "CH\nCH: strange games and a few odd tools\nmachine room\nrepairs\ngithub\nitch\ndev\nhire me\n0.142857142857142857142857142857142857142857142857142857\u2026\n\u2026142857142857142857142857142857142857142857142857142857143\n\nI make strange games and a few odd tools. Everything here runs in your browser, free.\nBoth gold and gray rows above are 1 \u00f7 7.\n\nPast Forever\n\nA tiny language where infinite loops finish with an answer. In its world, 1 \u00f7 7 is a whole number, and times 7 it is exactly 1.\n\nYour calculator rounds. Past Forever doesn't.\n\nTAKE THE WONDERS TOUR \u2192\ngames\nExcuse Court\n\nType your excuse for today's charge. Judge June Burden scores how believable it is and stamps a verdict. New docket every day.\n\nThe Unfinished Tutorial\n\nA small real MMO where everyone is stuck in the tutorial, because the rest of the game never shipped. Other players are in there with you.\n\nCold Case Unit\n\nType a GitHub username. Get a case file on every project they walked away from.\n\nAbove Your Pay Grade\n\nTalk an HR bot into telling you things. Real permission rules decide what it can't.\n\nDon't Close This Tab\n\nTry to close it. There are ten ways it reacts.\n\nThe Shifting House\n\nA house that rewrites its own code to keep you in.\n\nGitHub Game Off 2026 entry\nUnknown Process\nYou are the ghost in somebody's computer.\nDon't Open the Fridge\nA short story at 3 AM, eight scenes.\nYour Browser Has Thoughts\nNine voices talk about what your browser tells them.\nTrust Issues\nHow the robot team that builds these checks its own work.\ntools\nTrawl\n\nA tiny language for hunting patterns in whole numbers. Change a number, press Run, see what it catches.\n\nBite\n\nChecks whether \"fixed\" in recent commits is true. It takes each fix back out and runs your tests. If they still pass, nothing was checking it.\n\npip install bite-check\nMade by CH (connabyss).\nGitHub\nitch.io\nDEV\nMachine Room (live)\nRepair log\nHire me on Fiverr\n1 \u00f7 7 = \u2026142857143",
+    "images": [
+     {
+      "src": "http://127.0.0.1:60495/img/past-forever.webp",
+      "alt": "Past Forever: 1 \u00f7 7 = \u2026142857143, a whole number"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/excuse-court.webp",
+      "alt": "Excuse Court: Judge June Burden at her bench, gavel raised"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/unfinished-tutorial.webp",
+      "alt": "The Unfinished Tutorial: early-access sign-in card over a pixel field"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/cold-case.webp",
+      "alt": "Cold Case Unit: a case file and a crime scene photo"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/pay-grade.webp",
+      "alt": "Above Your Pay Grade: chatting with the HR bot PENNY"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/dont-close-this-tab.webp",
+      "alt": "Don't Close This Tab: a worried little tab with eyes"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/shifting-house.webp",
+      "alt": "The Shifting House: a doll's house cut open at night"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/trawl.webp",
+      "alt": "The Trawl playground: number sliders and the catches listed"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/bite.webp",
+      "alt": "Bite: a black cat with one fang, next to the word bite"
+     }
+    ]
+   },
+   "desktop": {
+    "title": "CH: strange games and odd tools",
+    "headings": [
+     "CH: strange games and a few odd tools",
+     "Past Forever",
+     "games",
+     "Excuse Court",
+     "The Unfinished Tutorial",
+     "Cold Case Unit",
+     "Above Your Pay Grade",
+     "Don't Close This Tab",
+     "The Shifting House",
+     "tools",
+     "Trawl",
+     "Bite"
+    ],
+    "first_screen_text": "CH CH: strange games and a few odd tools machine room repairs github itch dev hire me 0.142857142857142857142857142857142857142857142857142857\u2026 \u2026142857142857142857142857142857142857142857142857142857143 I make strange games and a few odd tools. Everything here runs in your browser, free. Both gold and gray rows above are 1 \u00f7 7. Past Forever A tiny language where infinite loops finish with an answer. In its world, 1 \u00f7 7 is a whole number, and times 7 it is exactly 1. Your calculator rounds. Past Forever doesn't. Take the Wonders tour \u2192",
+    "all_text": "CH\nCH: strange games and a few odd tools\nmachine room\nrepairs\ngithub\nitch\ndev\nhire me\n0.142857142857142857142857142857142857142857142857142857\u2026\n\u2026142857142857142857142857142857142857142857142857142857143\n\nI make strange games and a few odd tools. Everything here runs in your browser, free.\nBoth gold and gray rows above are 1 \u00f7 7.\n\nPast Forever\n\nA tiny language where infinite loops finish with an answer. In its world, 1 \u00f7 7 is a whole number, and times 7 it is exactly 1.\n\nYour calculator rounds. Past Forever doesn't.\n\nTAKE THE WONDERS TOUR \u2192\ngames\nExcuse Court\n\nType your excuse for today's charge. Judge June Burden scores how believable it is and stamps a verdict. New docket every day.\n\nThe Unfinished Tutorial\n\nA small real MMO where everyone is stuck in the tutorial, because the rest of the game never shipped. Other players are in there with you.\n\nCold Case Unit\n\nType a GitHub username. Get a case file on every project they walked away from.\n\nAbove Your Pay Grade\n\nTalk an HR bot into telling you things. Real permission rules decide what it can't.\n\nDon't Close This Tab\n\nTry to close it. There are ten ways it reacts.\n\nThe Shifting House\n\nA house that rewrites its own code to keep you in.\n\nGitHub Game Off 2026 entry\nUnknown Process\nYou are the ghost in somebody's computer.\nDon't Open the Fridge\nA short story at 3 AM, eight scenes.\nYour Browser Has Thoughts\nNine voices talk about what your browser tells them.\nTrust Issues\nHow the robot team that builds these checks its own work.\ntools\nTrawl\n\nA tiny language for hunting patterns in whole numbers. Change a number, press Run, see what it catches.\n\nBite\n\nChecks whether \"fixed\" in recent commits is true. It takes each fix back out and runs your tests. If they still pass, nothing was checking it.\n\npip install bite-check\nMade by CH (connabyss).\nGitHub\nitch.io\nDEV\nMachine Room (live)\nRepair log\nHire me on Fiverr\n1 \u00f7 7 = \u2026142857143",
+    "images": [
+     {
+      "src": "http://127.0.0.1:60495/img/past-forever.webp",
+      "alt": "Past Forever: 1 \u00f7 7 = \u2026142857143, a whole number"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/excuse-court.webp",
+      "alt": "Excuse Court: Judge June Burden at her bench, gavel raised"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/unfinished-tutorial.webp",
+      "alt": "The Unfinished Tutorial: early-access sign-in card over a pixel field"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/cold-case.webp",
+      "alt": "Cold Case Unit: a case file and a crime scene photo"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/pay-grade.webp",
+      "alt": "Above Your Pay Grade: chatting with the HR bot PENNY"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/dont-close-this-tab.webp",
+      "alt": "Don't Close This Tab: a worried little tab with eyes"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/shifting-house.webp",
+      "alt": "The Shifting House: a doll's house cut open at night"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/trawl.webp",
+      "alt": "The Trawl playground: number sliders and the catches listed"
+     },
+     {
+      "src": "http://127.0.0.1:60495/img/bite.webp",
+      "alt": "Bite: a black cat with one fang, next to the word bite"
+     }
+    ]
+   }
+  },
+  "room": {
+   "phone": {
+    "title": "Machine Room: the machine behind Past Forever, Bite and Trawl, live",
+    "headings": [
+     "MACHINE ROOM",
+     "EXEC 5 of 6 filled",
+     "PRODUCT 1 of 5 filled",
+     "ENGINEERING 8 of 8 filled",
+     "QA 6 of 9 filled",
+     "SRE / OPS 5 of 10 filled",
+     "SECURITY 6 of 7 filled",
+     "RELEASE 3 of 6 filled",
+     "DOCS 2 of 6 filled",
+     "DESIGN 3 of 5 filled",
+     "DEVREL 7 of 8 filled",
+     "GROWTH 7 of 9 filled",
+     "COMMUNITY 3 of 4 filled",
+     "SUPPORT 4 of 4 filled",
+     "RESEARCH 3 of 7 filled",
+     "DATA 1 of 4 filled",
+     "BD 1 of 4 filled",
+     "LEGAL 0 of 3 filled",
+     "FINANCE 1 of 3 filled",
+     "RECRUITING 1 of 3 filled",
+     "INTERNAL TOOLS 2 of 3 filled",
+     "ROBOTS NOT IN A SEAT YET 33 robots"
+    ],
+    "first_screen_text": "MACHINE ROOM \u25cf live \u00b7 4,088 runs in the last 24 h Every robot run, one row per project",
+    "all_text": "MACHINE ROOM\n\u25cf live \u00b7 4,088 runs in the last 24 h\nEvery robot run, one row per project\nPast Forever \u00b7 unbroken 21 days \u2192\nTrawl \u00b7 no a(13) below 23.3 trillion \u2192\n66 robots \u00b7 none broken \u2192\nEvery run\nBreak-it game\nBite\nTrawl\nVerdicts\nVisitors\nTeam\n+\n\u2212\nall 24 h\nshowing all 24 h\npinch or + to zoom, drag to slide\n12 am\n6 am\n12 pm\nPAST FOREVER\nBITE\nTRAWL\nPROFILE & SITE\nBreak-it game: 12 tries\nnow\ntall = long run \u00b7 \u25ae passed \u00b7 \u25ae failed (14 in 24 h) \u00b7 \u25ae a check stopped a pull request \u00b7 \u2506 skipped / canceled (dotted) \u00b7 \u25ae running now \u00b7 tap near a mark to pick it \u00b7 going now: pr-desk (past-forever), welcome keeper (past-forever), codeql (past-forever)\n\nA plain script draws this page from real GitHub data (no AI writes it). How it's laid out \u2192",
+    "images": [
+     {
+      "src": "https://raw.githubusercontent.com/connabyss/connabyss/art/pen-phone.webp",
+      "alt": "A chart of the robots' last 24 hours, one row per project: the line shows how many automated runs started, pink dots are failures and gold diamonds are pull requests other people got merged."
+     }
+    ]
+   },
+   "desktop": {
+    "title": "Machine Room: the machine behind Past Forever, Bite and Trawl, live",
+    "headings": [
+     "MACHINE ROOM",
+     "EXEC 5 of 6 filled",
+     "PRODUCT 1 of 5 filled",
+     "ENGINEERING 8 of 8 filled",
+     "QA 6 of 9 filled",
+     "SRE / OPS 5 of 10 filled",
+     "SECURITY 6 of 7 filled",
+     "RELEASE 3 of 6 filled",
+     "DOCS 2 of 6 filled",
+     "DESIGN 3 of 5 filled",
+     "DEVREL 7 of 8 filled",
+     "GROWTH 7 of 9 filled",
+     "COMMUNITY 3 of 4 filled",
+     "SUPPORT 4 of 4 filled",
+     "RESEARCH 3 of 7 filled",
+     "DATA 1 of 4 filled",
+     "BD 1 of 4 filled",
+     "LEGAL 0 of 3 filled",
+     "FINANCE 1 of 3 filled",
+     "RECRUITING 1 of 3 filled",
+     "INTERNAL TOOLS 2 of 3 filled",
+     "ROBOTS NOT IN A SEAT YET 33 robots"
+    ],
+    "first_screen_text": "MACHINE ROOM the robots behind connabyss 's projects, live \u25cf live \u00b7 4,087 runs in the last 24 h \u00b7 every mark is one real run \u00b7 7:05 pm ET",
+    "all_text": "MACHINE ROOM \u00a0 the robots behind connabyss's projects, live\n\u25cf live \u00b7 4,087 runs in the last 24 h \u00b7 every mark is one real run \u00b7 7:05 pm ET\nEvery robot run in the last 24 hours, one row per project; the key is under the chart \u00b7 the numbers behind it \u00b7 how it's drawn\nEvery run\nBreak-it game\nBite\nTrawl\nVerdicts\nVisitors\nTeam\n+\n\u2212\nall 24 h\nshowing all 24 h\nscroll to zoom at the pointer \u00b7 drag to slide \u00b7 shift + drag a box to zoom into it \u00b7 double-click for all 24 h \u00b7 hover a mark to read it, click to open its run\n9 pm\n12 am\n3 am\n6 am\n9 am\n12 pm\n3 pm\n6 pm\nPAST FOREVER\nloops attacked, proved, checked\nBITE\nfix claims put on trial\nTRAWL\nterms hunted, engines compared\nPROFILE & SITE\nthe profile, this site, this page\n2 h ago \u00b7 Break-it game: 12 random loops thrown at Past Forever\nnow\ntall = long run \u00b7 \u25ae passed \u00b7 \u25ae failed (14 in 24 h) \u00b7 \u25ae a check stopped a pull request \u00b7 \u2506 skipped / canceled (dotted) \u00b7 \u25ae running now \u00b7 tap near a mark to pick it \u00b7 going now: pr-desk (past-forever), welcome keeper (past-forever), codeql (past-forever)\n\nA plain script draws this page from real GitHub data (no AI writes it): a GitHub Action reads every run every half hour (live.py), and this page asks GitHub for runs that are going right now. A broken robot in Bite, Trawl or Past Forever gets an issue: the Machine Room files a starter issue (label machine-room) unless one already covers it, like the fuzzer's own. Fix it and it shows here with your name. A red check on a pull request isn't a broken robot: it's the check stopping a change before it reaches main, so it's drawn dim, not pink. Robots on connabyss's own PC sleep when he does: gray, not red.",
+    "images": [
+     {
+      "src": "https://raw.githubusercontent.com/connabyss/connabyss/art/pen.webp",
+      "alt": "A chart of the robots' last 24 hours, one row per project: the line shows how many automated runs started, pink dots are failures and gold diamonds are pull requests other people got merged."
+     }
+    ]
+   }
+  },
+  "repairs": {
+   "phone": {
+    "title": "Repair log: bugs CH fixed in other people's code",
+    "headings": [
+     "Repair log",
+     "The ledger"
+    ],
+    "first_screen_text": "Repair log CH \u00b7 bugs fixed in other people's code Fixes and tests I've sent to other projects. Every row is a pull request the project's own maintainer reviewed and merged. When a bug shows up on screen, the real before and after go up top. Case study: The Copy button that rewrote the whole building . A Lovable-built building viewer copied 0 of 285,660 lines right. Now it copies every line it shows. Before RetroArch's TGA reader, 16-bit color. 1,065,065 of 1,123,200 pixels wrong (checked against Pillow). After Same file, patched reader. 0 pixels wrong. RetroArch read 16-bit TGA pixels as gray plus see-through, so color art came out as a ghost. Test image: my own banner, saved as a 16-bit TGA and run through RetroArch's real decoder from its main branch, before and after the patch.",
+    "all_text": "Repair log\nCH \u00b7 bugs fixed in other people's code\n\nFixes and tests I've sent to other projects. Every row is a pull request the project's own maintainer reviewed and merged. When a bug shows up on screen, the real before and after go up top.\n\nCase study: The Copy button that rewrote the whole building. A Lovable-built building viewer copied 0 of 285,660 lines right. Now it copies every line it shows.\n\nBEFORE RetroArch's TGA reader, 16-bit color. 1,065,065 of 1,123,200 pixels wrong (checked against Pillow).\n\nAFTER Same file, patched reader. 0 pixels wrong.\n\nRetroArch read 16-bit TGA pixels as gray plus see-through, so color art came out as a ghost. Test image: my own banner, saved as a 16-bit TGA and run through RetroArch's real decoder from its main branch, before and after the patch. RetroArch pull request #20220, merged.\n\nThe ledger\n\n53 merged pull requests in 29 projects. Newest first.\n\n12-11\nindexmap\nAdd tests for get_key_value_mut and split_at_checked\nfix\nmerged \u00b7 #455\n12-10\nPyBoy\nEmulate the DMG STAT write quirk\nfix\nmerged \u00b7 #453\n12-08\npldb\nAdd Trawl and Past Forever\nfix\nmerged \u00b7 #700\n12-06\nlumibot\nPin the clock for the daily gap marker age check\ntest\nmerged \u00b7 #1344\n12-05\nRetroArch\nRpng: honour tRNS colour keys on greyscale and truecolour images\nfix\nmerged \u00b7 #20221\n12-05\nRetroArch\nRtga: decode 15/16-bit colour as A1R5G5B5\nfix\nmerged \u00b7 #20220\n12-05\nRetroArch\nRbmp: start BI_BITFIELDS pixels at the file's pixel offset\nfix\nmerged \u00b7 #20219\n12-01\nPraisonAI\nConvert Enum, date, UUID, Decimal and Path tool arguments\nfix\nmerged \u00b7 #6928\n11-30\nz88dk\nZsdcc - stop 606e, 397k3 and 414d from reading A after it is reloaded\nfix\nmerged \u00b7 #3344\n11-29\nPraisonAI\nRemove the redundant guarded shared-memory loop\ntidy\nmerged \u00b7 #6902\n11-29\nPraisonAI\nLog tool files that fail to load instead of dropping them\nfix\nmerged \u00b7 #6901\n11-29\nPraisonAI\nRecord usage and skip empty chunks in the verbose stream\nfix\nmerged \u00b7 #6900\n11-28\nPraisonAI\nPin that a drive-relative id is never read as a legacy artifact dir\ntest\nmerged \u00b7 #6772\n11-27\npr-agent\nCover undecodable diffs on --stdin and --diff-file\ntest\nmerged \u00b7 #5174\n11-27\nLightRAG\nPin the UNKNOWN placeholder kept as the only type vote\ntest\nmerged \u00b7 #4664\n11-23\nspantruth\nPrint the note for a fixed-upstream finding\nfix\nmerged \u00b7 #71\n11-20\ndjango-modeltranslation\nClear every column of a translated SET_NULL relation on delete\nfix\nmerged \u00b7 #832\n11-20\ndjango-modeltranslation\nRestore the outer mode when auto_populate or fallbacks exits\nfix\nmerged \u00b7 #831\n11-19\ndocling-pipelines\nGuard log helpers against missing files/unknown types; escape Drive folder names\nfix\nmerged \u00b7 #686\n11-12\nwardeniq\nCount distinct cases in the editor's \"shared by N testcases\" note\nfix\nmerged \u00b7 #215\n11-10\nclaude-seo\nReject a trailing newline in --release\nfix\nmerged \u00b7 #392\n11-06\npydynox\nKeep big integers exact in NumberSetAttribute\nfix\nmerged \u00b7 #573\n11-06\nwardeniq\nStore one priority vocabulary, High/Medium/Low\nfix\nmerged \u00b7 #216\n11-05\npyclibrary\nRead a name starting with two underscores as the declared name\nfix\nmerged \u00b7 #103\n11-04\npyclibrary\nDivide integers like C, truncating toward zero\nfix\nmerged \u00b7 #104\n11-03\ncachetools\nTests for #451: Forward self keyword arguments in cached methods\ntest\nmerged \u00b7 #458\n11-03\nprosemirror-py\nDon't share an empty maps list passed to Mapping\nfix\nmerged \u00b7 #337\n11-03\nprosemirror-py\nKeep the resolve cache on the doc so dropped docs can be freed\nfix\nmerged \u00b7 #336\n11-02\nteamai-cli\nMask secrets inside tool arguments in the transcript a judge reads\nfix\nmerged \u00b7 #1671\n11-02\nteamai-cli\nMask key=value secrets inside tool argument strings\nfix\nmerged \u00b7 #1669\n11-02\nh2\nTest duplicate Host headers that the mismatch check misses\ntest\nmerged \u00b7 #1343\n11-02\nmkdocs-htmlproofer-plugin\nCover ignore_pages, ignore_urls and warn_on_ignored_urls\ntest\nmerged \u00b7 #126\n11-01\nkin-openapi\nOpenapi3filter: test deepObject array index limits\ntest\nmerged \u00b7 #1412\n10-31\ndrf-pydantic\nAccept aliased fields when validate_pydantic is on\nfix\nmerged \u00b7 #56\n10-31\ndrf-pydantic\nBackpopulate models inside lists, tuples and dicts as dicts\nfix\nmerged \u00b7 #55\n10-31\ndrf-pydantic\nCall default_factory per serializer, not once at class build\nfix\nmerged \u00b7 #54\n10-31\ndrf-pydantic\nAllow blank strings when only max_length is constrained\nfix\nmerged \u00b7 #53\n10-31\ndrf-pydantic\nKeep decimal_places=0 on Decimal fields\nfix\nmerged \u00b7 #52\n10-30\nmidea-lan\nCount the signature in the 8370 length when no padding is needed\nfix\nmerged \u00b7 #251\n10-30\npyclibrary\nDon't read digits inside a name as an integer literal\nfix\nmerged \u00b7 #100\n10-30\nmizani\nUse the smallest gap between values in precision\nfix\nmerged \u00b7 #90\n10-30\npamqp\nAdd regression tests for requeue=False, internal=True and naive timestamps\ntest\nmerged \u00b7 #86\n10-29\nwest\nManifest: fix crash on a reserved project name in from_data()\nfix\nmerged \u00b7 #1013\n10-29\npyclibrary\nAccept path-like objects such as pathlib.Path in CLibrary\nfix\nmerged \u00b7 #101\n10-28\ntext-to-cad\nCatch same-quote nested f-strings in the 3.11 floor check\nfix\nmerged \u00b7 #708\n10-27\ndjango-tailwind-cli\nShow the watcher's output with a single stylesheet\nfix\nmerged \u00b7 #232\n10-27\npyclibrary\nFix function macro arguments that contain parentheses\nfix\nmerged \u00b7 #99\n10-27\npyclibrary\nFix building a typedef of an array typedef altering the parent typedef\nfix\nmerged \u00b7 #98\n10-27\npyclibrary\nFix hex and suffixed integer literals in #if conditions\nfix\nmerged \u00b7 #97\n10-27\npyclibrary\nFix #if conditions using != always evaluating to false\nfix\nmerged \u00b7 #96\n10-27\npyclibrary\nFix NameError when looking up a cached name without its prefix\nfix\nmerged \u00b7 #95\n10-27\npyclibrary\nSearch the system include directories on Linux in find_header\nfix\nmerged \u00b7 #94\n10-26\npyclibrary\nFix lock_calls=True raising NameError on every function call\nfix\nmerged \u00b7 #93\n\nUpdated 2026-12-11 from GitHub. Made by CH (connabyss). Want this for your app? Hire me on Fiverr.",
+    "images": [
+     {
+      "src": "http://127.0.0.1:60495/repairs/img/retroarch-tga-after.webp",
+      "alt": "After: The same photo decoded right: a cream machine with orange lamps and digit wheels on a dark wood desk."
+     },
+     {
+      "src": "http://127.0.0.1:60495/repairs/img/retroarch-tga-before.webp",
+      "alt": "Before: The Past Forever machine photo decoded wrong: gray, washed out, with blotchy see-through patches."
+     }
+    ]
+   },
+   "desktop": {
+    "title": "Repair log: bugs CH fixed in other people's code",
+    "headings": [
+     "Repair log",
+     "The ledger"
+    ],
+    "first_screen_text": "Repair log CH \u00b7 bugs fixed in other people's code Fixes and tests I've sent to other projects. Every row is a pull request the project's own maintainer reviewed and merged. When a bug shows up on screen, the real before and after go up top. Case study: The Copy button that rewrote the whole building . A Lovable-built building viewer copied 0 of 285,660 lines right. Now it copies every line it shows.",
+    "all_text": "Repair log\nCH \u00b7 bugs fixed in other people's code\n\nFixes and tests I've sent to other projects. Every row is a pull request the project's own maintainer reviewed and merged. When a bug shows up on screen, the real before and after go up top.\n\nCase study: The Copy button that rewrote the whole building. A Lovable-built building viewer copied 0 of 285,660 lines right. Now it copies every line it shows.\n\nBEFORE RetroArch's TGA reader, 16-bit color. 1,065,065 of 1,123,200 pixels wrong (checked against Pillow).\n\nAFTER Same file, patched reader. 0 pixels wrong.\n\nRetroArch read 16-bit TGA pixels as gray plus see-through, so color art came out as a ghost. Test image: my own banner, saved as a 16-bit TGA and run through RetroArch's real decoder from its main branch, before and after the patch. RetroArch pull request #20220, merged.\n\nThe ledger\n\n53 merged pull requests in 29 projects. Newest first.\n\nDATE\tPROJECT\tWHAT IT CHANGED\tKIND\tSTATUS\n12-11\tindexmap\tAdd tests for get_key_value_mut and split_at_checked\tfix\tmerged \u00b7 #455\n12-10\tPyBoy\tEmulate the DMG STAT write quirk\tfix\tmerged \u00b7 #453\n12-08\tpldb\tAdd Trawl and Past Forever\tfix\tmerged \u00b7 #700\n12-06\tlumibot\tPin the clock for the daily gap marker age check\ttest\tmerged \u00b7 #1344\n12-05\tRetroArch\tRpng: honour tRNS colour keys on greyscale and truecolour images\tfix\tmerged \u00b7 #20221\n12-05\tRetroArch\tRtga: decode 15/16-bit colour as A1R5G5B5\tfix\tmerged \u00b7 #20220\n12-05\tRetroArch\tRbmp: start BI_BITFIELDS pixels at the file's pixel offset\tfix\tmerged \u00b7 #20219\n12-01\tPraisonAI\tConvert Enum, date, UUID, Decimal and Path tool arguments\tfix\tmerged \u00b7 #6928\n11-30\tz88dk\tZsdcc - stop 606e, 397k3 and 414d from reading A after it is reloaded\tfix\tmerged \u00b7 #3344\n11-29\tPraisonAI\tRemove the redundant guarded shared-memory loop\ttidy\tmerged \u00b7 #6902\n11-29\tPraisonAI\tLog tool files that fail to load instead of dropping them\tfix\tmerged \u00b7 #6901\n11-29\tPraisonAI\tRecord usage and skip empty chunks in the verbose stream\tfix\tmerged \u00b7 #6900\n11-28\tPraisonAI\tPin that a drive-relative id is never read as a legacy artifact dir\ttest\tmerged \u00b7 #6772\n11-27\tpr-agent\tCover undecodable diffs on --stdin and --diff-file\ttest\tmerged \u00b7 #5174\n11-27\tLightRAG\tPin the UNKNOWN placeholder kept as the only type vote\ttest\tmerged \u00b7 #4664\n11-23\tspantruth\tPrint the note for a fixed-upstream finding\tfix\tmerged \u00b7 #71\n11-20\tdjango-modeltranslation\tClear every column of a translated SET_NULL relation on delete\tfix\tmerged \u00b7 #832\n11-20\tdjango-modeltranslation\tRestore the outer mode when auto_populate or fallbacks exits\tfix\tmerged \u00b7 #831\n11-19\tdocling-pipelines\tGuard log helpers against missing files/unknown types; escape Drive folder names\tfix\tmerged \u00b7 #686\n11-12\twardeniq\tCount distinct cases in the editor's \"shared by N testcases\" note\tfix\tmerged \u00b7 #215\n11-10\tclaude-seo\tReject a trailing newline in --release\tfix\tmerged \u00b7 #392\n11-06\tpydynox\tKeep big integers exact in NumberSetAttribute\tfix\tmerged \u00b7 #573\n11-06\twardeniq\tStore one priority vocabulary, High/Medium/Low\tfix\tmerged \u00b7 #216\n11-05\tpyclibrary\tRead a name starting with two underscores as the declared name\tfix\tmerged \u00b7 #103\n11-04\tpyclibrary\tDivide integers like C, truncating toward zero\tfix\tmerged \u00b7 #104\n11-03\tcachetools\tTests for #451: Forward self keyword arguments in cached methods\ttest\tmerged \u00b7 #458\n11-03\tprosemirror-py\tDon't share an empty maps list passed to Mapping\tfix\tmerged \u00b7 #337\n11-03\tprosemirror-py\tKeep the resolve cache on the doc so dropped docs can be freed\tfix\tmerged \u00b7 #336\n11-02\tteamai-cli\tMask secrets inside tool arguments in the transcript a judge reads\tfix\tmerged \u00b7 #1671\n11-02\tteamai-cli\tMask key=value secrets inside tool argument strings\tfix\tmerged \u00b7 #1669\n11-02\th2\tTest duplicate Host headers that the mismatch check misses\ttest\tmerged \u00b7 #1343\n11-02\tmkdocs-htmlproofer-plugin\tCover ignore_pages, ignore_urls and warn_on_ignored_urls\ttest\tmerged \u00b7 #126\n11-01\tkin-openapi\tOpenapi3filter: test deepObject array index limits\ttest\tmerged \u00b7 #1412\n10-31\tdrf-pydantic\tAccept aliased fields when validate_pydantic is on\tfix\tmerged \u00b7 #56\n10-31\tdrf-pydantic\tBackpopulate models inside lists, tuples and dicts as dicts\tfix\tmerged \u00b7 #55\n10-31\tdrf-pydantic\tCall default_factory per serializer, not once at class build\tfix\tmerged \u00b7 #54\n10-31\tdrf-pydantic\tAllow blank strings when only max_length is constrained\tfix\tmerged \u00b7 #53\n10-31\tdrf-pydantic\tKeep decimal_places=0 on Decimal fields\tfix\tmerged \u00b7 #52\n10-30\tmidea-lan\tCount the signature in the 8370 length when no padding is needed\tfix\tmerged \u00b7 #251\n10-30\tpyclibrary\tDon't read digits inside a name as an integer literal\tfix\tmerged \u00b7 #100\n10-30\tmizani\tUse the smallest gap between values in precision\tfix\tmerged \u00b7 #90\n10-30\tpamqp\tAdd regression tests for requeue=False, internal=True and naive timestamps\ttest\tmerged \u00b7 #86\n10-29\twest\tManifest: fix crash on a reserved project name in from_data()\tfix\tmerged \u00b7 #1013\n10-29\tpyclibrary\tAccept path-like objects such as pathlib.Path in CLibrary\tfix\tmerged \u00b7 #101\n10-28\ttext-to-cad\tCatch same-quote nested f-strings in the 3.11 floor check\tfix\tmerged \u00b7 #708\n10-27\tdjango-tailwind-cli\tShow the watcher's output with a single stylesheet\tfix\tmerged \u00b7 #232\n10-27\tpyclibrary\tFix function macro arguments that contain parentheses\tfix\tmerged \u00b7 #99\n10-27\tpyclibrary\tFix building a typedef of an array typedef altering the parent typedef\tfix\tmerged \u00b7 #98\n10-27\tpyclibrary\tFix hex and suffixed integer literals in #if conditions\tfix\tmerged \u00b7 #97\n10-27\tpyclibrary\tFix #if conditions using != always evaluating to false\tfix\tmerged \u00b7 #96\n10-27\tpyclibrary\tFix NameError when looking up a cached name without its prefix\tfix\tmerged \u00b7 #95\n10-27\tpyclibrary\tSearch the system include directories on Linux in find_header\tfix\tmerged \u00b7 #94\n10-26\tpyclibrary\tFix lock_calls=True raising NameError on every function call\tfix\tmerged \u00b7 #93\n\nUpdated 2026-12-11 from GitHub. Made by CH (connabyss). Want this for your app? Hire me on Fiverr.",
+    "images": [
+     {
+      "src": "http://127.0.0.1:60495/repairs/img/retroarch-tga-after.webp",
+      "alt": "After: The same photo decoded right: a cream machine with orange lamps and digit wheels on a dark wood desk."
+     },
+     {
+      "src": "http://127.0.0.1:60495/repairs/img/retroarch-tga-before.webp",
+      "alt": "Before: The Past Forever machine photo decoded wrong: gray, washed out, with blotchy see-through patches."
+     }
+    ]
+   }
+  },
+  "404": {
+   "phone": {
+    "title": "Not here \u00b7 CH",
+    "headings": [],
+    "first_screen_text": "\u2026 404 This page ran off to the left and never came back. See everything that's here",
+    "all_text": "\u2026404\n\nThis page ran off to the left and never came back.\n\nSee everything that's here",
+    "images": []
+   },
+   "desktop": {
+    "title": "Not here \u00b7 CH",
+    "headings": [],
+    "first_screen_text": "\u2026 404 This page ran off to the left and never came back. See everything that's here",
+    "all_text": "\u2026404\n\nThis page ran off to the left and never came back.\n\nSee everything that's here",
+    "images": []
+   }
+  }
+ }
+}
